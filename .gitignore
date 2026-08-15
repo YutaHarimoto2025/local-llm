@@ -1,0 +1,19 @@
+*.gguf
+*.crdownload
+*.AppImage
+*.AppImage.zsync
+models/
+
+# Local runtime and generated data
+resources/*.gguf
+logs/
+*.log
+
+# Secrets and local databases
+.env
+.env.*
+*.sqlite
+*.sqlite3
+*.db
+
+.vscode/
