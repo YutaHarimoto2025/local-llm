@@ -17,3 +17,7 @@ logs/
 *.db
 
 .vscode/
+.venv/
+__pycache__/
+*.py[cod]
+sandbox/
