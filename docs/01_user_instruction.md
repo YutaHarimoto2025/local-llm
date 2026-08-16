@@ -234,6 +234,8 @@ opencode --model lmstudio/<MODEL_IDENTIFIER>
 ```bash
 ~/Applications/LM-Studio-0.4.21-2-x64.AppImage
 lms load <MODEL_KEY> --context-length 16384 --gpu 0.60 --identifier <MODEL_IDENTIFIER> --ttl 86400 --yes
+or 
+lms load --context-length 16384 --gpu 0.60 --ttl 86400 --yes
 ```
 
 OpenCodeを使う場合:
