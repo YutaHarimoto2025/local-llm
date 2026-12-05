@@ -24,4 +24,4 @@ model = "qwen4-35b-a3b"
 shared = true
 gpus = [0, 1]
 gpu_count = 2
-vram_mb = [13000, 15650]   # measured footprint per GPU at 384K context
+vram_mb = [12000, 15600]   # measured per GPU at 384K; GPU0=4080, GPU1=5060 Ti

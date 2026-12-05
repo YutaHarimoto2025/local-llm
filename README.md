@@ -14,11 +14,11 @@ Qwen4-35B-A3B を LM Studio 上で共有し、OpenCode 以外の Agent からも
 | コンテキスト | 393,216 |
 | 並列 | 4（unified KV を共有） |
 | KV Cache | Q4_0 / Q4_0 |
-| GPU 分散 | 0.4 / 0.6 |
+| GPU 分散 | 0.38 / 0.62（4080 / 5060 Ti） |
 | Batch / Microbatch | 1024 / 256 |
 | Flash Attention | 有効 |
 | Vision | 有効（BF16 mmproj） |
-| JIT / TTL | 有効 / 300 秒（更新後に再設定） |
+| JIT / TTL | 有効 / 3600 秒（1 時間） |
 | 思考 | off / high のみ（high が既定） |
 | 出力上限 | 8192 |
 
@@ -117,6 +117,7 @@ GPU ごとのピーク VRAM と、同一時刻の合計ピークは別項目で�
 - `configs/gpu-rm.toml`: GPU Resource Manager のジョブ定義
 - `configs/local-llm.toml`: 直接 API の既定値
 - `configs/lmstudio/`: LM Studio 設定のスナップショット（ライブ設定はアプリ管理）
+- `configs/systemd/gpu-rm.service`: gpu-rm の systemd ユニット（`~/.config/systemd/user/gpu-rm.service` から symlink）
 - `benchmarks/results/`: 測定記録
 
 ## 既知の制約

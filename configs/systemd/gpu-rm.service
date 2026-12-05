@@ -1,0 +1,15 @@
+[Unit]
+Description=GPU Resource Manager (admission control for shared GPUs)
+After=graphical-session.target
+
+[Service]
+Type=simple
+Environment=PYTHONPATH=%h/workspace/local-llm/src
+Environment=GPU_RM_CONFIG=%h/workspace/local-llm/configs/gpu-rm.toml
+Environment=PATH=%h/.lmstudio/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -m local_llm.gpu_rm.daemon
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

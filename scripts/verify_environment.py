@@ -71,12 +71,12 @@ def jit_load() -> str:
 def ttl() -> str:
     settings = json.loads((Path.home() / ".lmstudio" / "settings.json").read_text())
     ttl_value = settings.get("developer", {}).get("jitModelTTL", {})
-    if ttl_value.get("ttlSeconds") != 300:
+    if ttl_value.get("ttlSeconds") != 3600:
         raise RuntimeError(f"jitModelTTL={ttl_value}")
     for _ in range(10):
         ps = subprocess.run([LMS, "ps"], check=True, capture_output=True, text=True, timeout=60).stdout
-        if "5m / 5m" in ps:
-            return "300s"
+        if "/ 1h" in ps:
+            return "3600s"
         time.sleep(0.5)
     raise RuntimeError(f"TTL not reported: {ps[:200]}")
 
@@ -86,7 +86,7 @@ def eviction() -> str:
     client = LocalLLMClient()
     subprocess.Popen(
         [shutil.which("gpu-rm") or "gpu-rm", "run", "--job", "gpu-compute",
-         "--gpu-count", "2", "--vram", "13000,15650", "--", "sleep", "8"],
+         "--gpu-count", "2", "--vram", "12000,15600", "--", "sleep", "8"],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
     deadline = time.time() + 15

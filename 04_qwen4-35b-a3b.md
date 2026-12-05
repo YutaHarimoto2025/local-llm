@@ -36,11 +36,11 @@ LM Studio のモデル別設定（`~/.lmstudio/.internal/user-concrete-model-def
 | Unified KV | true | llm.load.useUnifiedKvCache |
 | K/V Cache | q4_0 / q4_0 | llm.load.llama.k/vCacheQuantizationType |
 | Flash Attention | true | llm.load.llama.flashAttention |
-| GPU 分散 | 0.4 / 0.6 | load.gpuSplitConfig (custom) |
+| GPU 分散 | 0.38 / 0.62（4080 / 5060 Ti） | load.gpuSplitConfig (custom) |
 | Batch / Microbatch | 1024 / 256 | llm.load.llama.eval/physicalBatchSize |
 | Offload | 1.0（全層） | llm.load.llama.acceleration.offloadRatio |
 
-実測 VRAM は 4080 約 15.3 GiB、5060 Ti 約 15.6 GiB。追加の余裕は 1 GiB 未満です。
+実測 VRAM はモデル分で 4080 約 11.4 GiB、5060 Ti 約 15.1 GiB。5060 Ti はほぼ上限まで使い、4080 は残りを担当します。比率を 0.65 以上にすると KV キャッシュの確保に失敗するため、0.62 が実用上の上限です。
 
 ## 思考エフォート
 
@@ -62,13 +62,13 @@ LM Studio のモデル別設定（`~/.lmstudio/.internal/user-concrete-model-def
 - 構造化出力は `response_format` の `json_schema` に対応。`json_object` は 400 になる
 - `chat_template_kwargs` は LM Studio が無視するため使用しない
 - JIT ロード: 未ロード状態のリクエストで自動ロード（数秒）
-- Idle TTL: 300 秒（0.4.30 更新時に 3600 秒へ戻ったため再設定済み）
+- Idle TTL: 3600 秒（1 時間）
 
 ## GPU Resource Manager
 
 - 実装: `src/local_llm/gpu_rm/`（サービス `gpu-rm` が使用）
 - 設定: `configs/gpu-rm.toml`
-- Qwen4: priority=20、preemptible=true、shared=true、予約 13000 / 15650 MiB
+- Qwen4: priority=20、preemptible=true、shared=true、予約 12000 / 15600 MiB
 - GPU 計算: priority=100、preemptible=false
 - 直接 API は共有リースを取得し、GPU 計算中は待機・タイムアウトする
 
@@ -88,8 +88,8 @@ LM Studio のモデル別設定（`~/.lmstudio/.internal/user-concrete-model-def
 | 128K | 約 6,540 tok/s |
 | 256K | 約 5,350 tok/s |
 
-4 並列時のピーク VRAM は 4080 15,477 MiB、5060 Ti 15,627 MiB（空き 899 / 684 MiB）。
-同一時刻の合計ピークは 31,278 MiB（4080 15,651 + 5060 Ti 15,627、2026-12-06 測定）。
+4 並列時のピーク VRAM は 4080 14,253 MiB（うちモデル分 11,716）、5060 Ti 15,457 MiB（うちモデル分 15,436、空き 854 MiB）。
+同一時刻のモデル分合計は 27,152 MiB（4080 11,716 + 5060 Ti 15,436、2026-12-06 測定、比率 0.38/0.62）。
 GPU ごとのピークと合計ピークは別項目として記録します。
 
 ## MTP（調査結果）
@@ -107,7 +107,7 @@ GPU ごとのピークと合計ピークは別項目として記録します。
 
 ## 検証スクリプト
 
-- `scripts/verify_environment.py`: autostart、API、GPU RM、JIT、TTL 300 秒、GPU 計算による退避を確認。再起動は行いません。
+- `scripts/verify_environment.py`: autostart、API、GPU RM、JIT、TTL 3600 秒、GPU 計算による退避を確認。再起動は行いません。
 - `scripts/verify_mixed_parallel.py`: OpenCode 2 件と直接 CLI 2 件を同時実行し、エンジンの parallel=4 と共有リースを確認。
 - ベンチマークの生成コードは bubblewrap（ro-bind の /usr、unshare-net、unshare-pid）で実行。
 

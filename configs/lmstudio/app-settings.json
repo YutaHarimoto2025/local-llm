@@ -1,0 +1,9 @@
+{
+  "developer": {
+    "jitModelTTL": {
+      "enabled": true,
+      "ttlSeconds": 3600
+    },
+    "unloadPreviousJITModelOnLoad": true
+  }
+}

@@ -58,8 +58,8 @@
           "disabledGpus": [],
           "priority": [],
           "customRatio": [
-            0.4,
-            0.6
+            0.38,
+            0.62
           ]
         }
       }
