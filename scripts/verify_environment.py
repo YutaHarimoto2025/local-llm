@@ -84,7 +84,7 @@ def ttl() -> str:
 def eviction() -> str:
     config = load_settings()
     client = LocalLLMClient()
-    subprocess.Popen(
+    proc = subprocess.Popen(
         [shutil.which("gpu-rm") or "gpu-rm", "run", "--job", "gpu-compute",
          "--gpu-count", "2", "--vram", "12000,15600", "--", "sleep", "8"],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -104,8 +104,14 @@ def eviction() -> str:
     if "qwen4-35b-a3b" in ps:
         raise RuntimeError("model reloaded during GPU compute")
     time.sleep(10)
-    result = client.ask("Say OK.", effort="off", max_tokens=8, timeout=60)
-    return f"blocked then recovered ({result.text.strip()[:12]})"
+    try:
+        result = client.ask("Say OK.", effort="off", max_tokens=8, timeout=60)
+        return f"blocked then recovered ({result.text.strip()[:12]})"
+    finally:
+        try:
+            proc.wait(timeout=20)
+        except subprocess.TimeoutExpired:
+            proc.kill()
 
 
 def main() -> int:
