@@ -62,13 +62,13 @@ LM Studio のモデル別設定（`~/.lmstudio/.internal/user-concrete-model-def
 - 構造化出力は `response_format` の `json_schema` に対応。`json_object` は 400 になる
 - `chat_template_kwargs` は LM Studio が無視するため使用しない
 - JIT ロード: 未ロード状態のリクエストで自動ロード（数秒）
-- Idle TTL: 300 秒
+- Idle TTL: 300 秒（0.4.30 更新時に 3600 秒へ戻ったため再設定済み）
 
 ## GPU Resource Manager
 
 - 実装: `src/local_llm/gpu_rm/`（サービス `gpu-rm` が使用）
-- 設定: `~/.config/gpu-resource-manager/config.toml`
-- Qwen4: priority=20、preemptible=true、shared=true、予約 13000 / 15600 MiB
+- 設定: `configs/gpu-rm.toml`
+- Qwen4: priority=20、preemptible=true、shared=true、予約 13000 / 15650 MiB
 - GPU 計算: priority=100、preemptible=false
 - 直接 API は共有リースを取得し、GPU 計算中は待機・タイムアウトする
 
@@ -89,6 +89,8 @@ LM Studio のモデル別設定（`~/.lmstudio/.internal/user-concrete-model-def
 | 256K | 約 5,350 tok/s |
 
 4 並列時のピーク VRAM は 4080 15,477 MiB、5060 Ti 15,627 MiB（空き 899 / 684 MiB）。
+同一時刻の合計ピークは 31,278 MiB（4080 15,651 + 5060 Ti 15,627、2026-12-06 測定）。
+GPU ごとのピークと合計ピークは別項目として記録します。
 
 ## MTP（調査結果）
 
@@ -102,6 +104,12 @@ LM Studio のモデル別設定（`~/.lmstudio/.internal/user-concrete-model-def
 - 4並列（短入力）のピークは 4080 15,477 MiB、5060 Ti 15,627 MiB（空き 899 / 684 MiB）。
 - 4並列で各 88K 入力（合計 352K）の測定は、空き VRAM が 1.5 GB 未満のため安全側で中止しました。
 - 単一入力では 16K / 64K / 128K / 256K まで測定済みです。
+
+## 検証スクリプト
+
+- `scripts/verify_environment.py`: autostart、API、GPU RM、JIT、TTL 300 秒、GPU 計算による退避を確認。再起動は行いません。
+- `scripts/verify_mixed_parallel.py`: OpenCode 2 件と直接 CLI 2 件を同時実行し、エンジンの parallel=4 と共有リースを確認。
+- ベンチマークの生成コードは bubblewrap（ro-bind の /usr、unshare-net、unshare-pid）で実行。
 
 ## 復旧手順
 

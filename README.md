@@ -18,7 +18,7 @@ Qwen4-35B-A3B を LM Studio 上で共有し、OpenCode 以外の Agent からも
 | Batch / Microbatch | 1024 / 256 |
 | Flash Attention | 有効 |
 | Vision | 有効（BF16 mmproj） |
-| JIT / TTL | 有効 / 300 秒 |
+| JIT / TTL | 有効 / 300 秒（更新後に再設定） |
 | 思考 | off / high のみ（high が既定） |
 | 出力上限 | 8192 |
 
@@ -88,7 +88,7 @@ gpu-rm status
 gpu-rm run --job gpu-compute --vram 12000 -- <command>
 ```
 
-ジョブ定義は `~/.config/gpu-resource-manager/config.toml`。Qwen4 は共有ジョブとして
+ジョブ定義はリポジトリ内の `configs/gpu-rm.toml`。Qwen4 は共有ジョブとして
 登録され、複数の直接 API 呼び出しが 1 つの予約を共有します。
 
 ## ベンチマーク
@@ -103,7 +103,21 @@ local-llm benchmark --suite parallel --detailed
 ```
 
 結果は `benchmarks/results/` に JSON と Markdown で保存され、比較用に Git 管理します。
-4並列の最大 VRAM と、16K–256K の Prefill 速度も記録されます。
+GPU ごとのピーク VRAM と、同一時刻の合計ピークは別項目で記録されます。
+16K–256K の Prefill 速度も記録されます。生成コードは bubblewrap で
+ファイルシステム・ネットワーク・PID を隔離した一時環境で実行します。
+
+## 環境検証
+
+    scripts/verify_environment.py       # 起動・API・RM・JIT・TTL・退避（再起動しない）
+    scripts/verify_mixed_parallel.py    # OpenCode 2 + CLI 2 の同時実行
+
+## 設定の正本
+
+- `configs/gpu-rm.toml`: GPU Resource Manager のジョブ定義
+- `configs/local-llm.toml`: 直接 API の既定値
+- `configs/lmstudio/`: LM Studio 設定のスナップショット（ライブ設定はアプリ管理）
+- `benchmarks/results/`: 測定記録
 
 ## 既知の制約
 

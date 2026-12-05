@@ -1,12 +1,16 @@
 """Configuration loading for the GPU Resource Manager."""
 from __future__ import annotations
 
+import os
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-DEFAULT_PATH = Path.home() / ".config" / "gpu-resource-manager" / "config.toml"
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+DEFAULT_PATH = Path(
+    os.environ.get("GPU_RM_CONFIG", str(_REPO_ROOT / "configs" / "gpu-rm.toml"))
+).expanduser()
 
 
 class ConfigError(ValueError):

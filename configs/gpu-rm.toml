@@ -1,0 +1,27 @@
+# GPU Resource Manager configuration.
+# Priorities are integers: higher wins. preemptible is independent of priority.
+
+[daemon]
+socket = "~/.cache/gpu-resource-manager/rm.sock"
+poll_interval = 1.0
+
+# Existing GPU compute (GA, cuRobo, Isaac Sim, ...). Non-preemptible.
+[jobs.gpu-compute]
+priority = 100
+preemptible = false
+adapter = "external"
+hold_reservation = true
+gpus = [0, 1]
+gpu_count = 1
+vram_mb = 0            # must be supplied at request time with --vram
+
+# Shared local LLM. Lowest priority so it yields to compute.
+[jobs.qwen4]
+priority = 20
+preemptible = true
+adapter = "lmstudio"
+model = "qwen4-35b-a3b"
+shared = true
+gpus = [0, 1]
+gpu_count = 2
+vram_mb = [13000, 15650]   # measured footprint per GPU at 384K context

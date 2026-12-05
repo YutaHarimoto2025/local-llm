@@ -1,0 +1,68 @@
+{
+  "preset": "",
+  "operation": {
+    "fields": []
+  },
+  "load": {
+    "fields": [
+      {
+        "key": "llm.load.contextLength",
+        "value": 393216
+      },
+      {
+        "key": "llm.load.numParallelSessions",
+        "value": 4
+      },
+      {
+        "key": "llm.load.useUnifiedKvCache",
+        "value": true
+      },
+      {
+        "key": "llm.load.llama.flashAttention",
+        "value": true
+      },
+      {
+        "key": "llm.load.llama.kCacheQuantizationType",
+        "value": {
+          "checked": true,
+          "value": "q4_0"
+        }
+      },
+      {
+        "key": "llm.load.llama.vCacheQuantizationType",
+        "value": {
+          "checked": true,
+          "value": "q4_0"
+        }
+      },
+      {
+        "key": "llm.load.llama.acceleration.offloadRatio",
+        "value": 1
+      },
+      {
+        "key": "llm.load.llama.offloadKvCacheToGpu",
+        "value": true
+      },
+      {
+        "key": "llm.load.llama.evalBatchSize",
+        "value": 1024
+      },
+      {
+        "key": "llm.load.llama.physicalBatchSize",
+        "value": 256
+      },
+      {
+        "key": "load.gpuSplitConfig",
+        "value": {
+          "strategy": "custom",
+          "disabledGpus": [],
+          "priority": [],
+          "customRatio": [
+            0.4,
+            0.6
+          ]
+        }
+      }
+    ]
+  }
+}

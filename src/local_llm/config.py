@@ -7,7 +7,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-DEFAULT_CONFIG = Path.home() / ".config" / "local-llm" / "config.toml"
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_CONFIG = Path(
+    os.environ.get("LOCAL_LLM_CONFIG", str(_REPO_ROOT / "configs" / "local-llm.toml"))
+).expanduser()
 
 # Qwen4 model card recommendations.
 # Thinking: temperature=1.0, top_p=0.95, top_k=20, min_p=0, presence=0, repetition=1.0

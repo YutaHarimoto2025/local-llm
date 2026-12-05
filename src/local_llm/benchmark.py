@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import statistics
 import subprocess
 import sys
@@ -40,6 +41,7 @@ class CaseResult:
     output_tokens: int | None = None
     reasoning_tokens: int | None = None
     detail: str = ""
+    sandbox: str = ""
 
 
 def _load_cases(suite: str) -> list[dict[str, Any]]:
@@ -88,7 +90,26 @@ def _extract_code(text: str, entry: str) -> str:
     return candidate.strip()
 
 
-def _run_code(code: str, tests: str, timeout: float = 6.0) -> tuple[bool, str]:
+BWRAP = shutil.which("bwrap")
+
+
+def _sandbox_command(root: Path) -> list[str]:
+    return [
+        str(BWRAP), "--die-with-parent", "--new-session", "--unshare-all",
+        "--ro-bind", "/usr", "/usr",
+        "--ro-bind", "/etc/ld.so.cache", "/etc/ld.so.cache",
+        "--symlink", "usr/lib", "/lib",
+        "--symlink", "usr/lib64", "/lib64",
+        "--symlink", "usr/bin", "/bin",
+        "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
+        "--bind", str(root), str(root), "--chdir", str(root),
+        "--clearenv", "--setenv", "PATH", "/usr/bin:/bin",
+        "--setenv", "HOME", str(root), "--setenv", "LANG", "C.UTF-8",
+        "/usr/bin/python3", "-I", "test_solution.py",
+    ]
+
+
+def _run_code(code: str, tests: str, timeout: float = 6.0) -> tuple[bool, str, str]:
     with tempfile.TemporaryDirectory(prefix="local-llm-bench-") as directory:
         root = Path(directory)
         (root / "solution.py").write_text(code + "\n")
@@ -97,10 +118,17 @@ def _run_code(code: str, tests: str, timeout: float = 6.0) -> tuple[bool, str]:
             "sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\n"
             "from solution import *\n\n" + tests + "\n"
         )
-        env = {"PATH": "/usr/bin:/bin", "HOME": directory, "LANG": "C.UTF-8"}
+        if BWRAP:
+            command = _sandbox_command(root)
+            env = None
+            sandbox = "bwrap"
+        else:
+            command = [sys.executable, "-I", "test_solution.py"]
+            env = {"PATH": "/usr/bin:/bin", "HOME": directory, "LANG": "C.UTF-8"}
+            sandbox = "degraded"
         try:
             proc = subprocess.run(
-                [sys.executable, "-I", "test_solution.py"],
+                command,
                 cwd=directory,
                 env=env,
                 capture_output=True,
@@ -108,10 +136,10 @@ def _run_code(code: str, tests: str, timeout: float = 6.0) -> tuple[bool, str]:
                 timeout=timeout,
             )
         except subprocess.TimeoutExpired:
-            return False, "timeout"
+            return False, "timeout", sandbox
         if proc.returncode == 0:
-            return True, "tests passed"
-        return False, (proc.stderr or proc.stdout).strip()[-300:]
+            return True, "tests passed", sandbox
+        return False, (proc.stderr or proc.stdout).strip()[-300:], sandbox
 
 
 def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, suite: str) -> CaseResult:
@@ -128,9 +156,10 @@ def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, 
     format_ok = bool(text.strip())
     ok = False
     detail = ""
+    sandbox = ""
     if kind == "code":
         code = _extract_code(text, case["entry"])
-        ok, detail = _run_code(code, case["tests"])
+        ok, detail, sandbox = _run_code(code, case["tests"])
         format_ok = "def " in code and "```" not in text
     elif kind == "json":
         try:
@@ -163,6 +192,7 @@ def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, 
         output_tokens=result.usage.completion_tokens,
         reasoning_tokens=result.usage.reasoning_tokens,
         detail=detail,
+        sandbox=sandbox,
     )
 
 
@@ -184,7 +214,7 @@ def run_suite(
     return results
 
 
-def _sampler(stop: threading.Event, samples: list[dict[str, int]]) -> None:
+def _sampler(stop: threading.Event, samples: list[dict[str, Any]]) -> None:
     while not stop.is_set():
         try:
             out = subprocess.check_output(
@@ -192,11 +222,19 @@ def _sampler(stop: threading.Event, samples: list[dict[str, int]]) -> None:
                  "--format=csv,noheader,nounits"],
                 text=True, timeout=3,
             )
+            gpus: dict[int, dict[str, Any]] = {}
             for line in out.strip().splitlines():
                 index, used, total, util, power = (part.strip() for part in line.split(","))
-                samples.append({"gpu": int(index), "used": int(used), "total": int(total),
-                                "util": int(util) if util.isdigit() else None,
-                                "power": float(power) if power.replace(".", "").isdigit() else None})
+                gpus[int(index)] = {
+                    "used": int(used), "total": int(total),
+                    "util": int(util) if util.isdigit() else None,
+                    "power": float(power) if power.replace(".", "").isdigit() else None,
+                }
+            samples.append({
+                "t": time.monotonic(),
+                "gpus": gpus,
+                "total_used": sum(info["used"] for info in gpus.values()),
+            })
         except Exception:  # noqa: BLE001 - sampling is best effort
             pass
         time.sleep(0.5)
@@ -261,12 +299,21 @@ def run_parallel(
         thread.join(timeout=3)
     peak: dict[int, dict[str, Any]] = {}
     for sample in samples:
-        entry = peak.setdefault(sample["gpu"], {"used_max": 0, "total": sample["total"], "min_free": sample["total"],
-                                                "util_max": 0, "power_max": 0.0})
-        entry["used_max"] = max(entry["used_max"], sample["used"])
-        entry["min_free"] = min(entry["min_free"], sample["total"] - sample["used"])
-        entry["util_max"] = max(entry["util_max"], sample["util"] or 0)
-        entry["power_max"] = max(entry["power_max"], sample["power"] or 0.0)
+        for index, info in sample["gpus"].items():
+            entry = peak.setdefault(index, {"used_max": 0, "total": info["total"], "min_free": info["total"],
+                                            "util_max": 0, "power_max": 0.0})
+            entry["used_max"] = max(entry["used_max"], info["used"])
+            entry["min_free"] = min(entry["min_free"], info["total"] - info["used"])
+            entry["util_max"] = max(entry["util_max"], info["util"] or 0)
+            entry["power_max"] = max(entry["power_max"], info["power"] or 0.0)
+    peak_total: dict[str, Any] | None = None
+    if samples:
+        busiest = max(samples, key=lambda item: item["total_used"])
+        peak_total = {
+            "used_mb": busiest["total_used"],
+            "at_s": round(busiest["t"] - samples[0]["t"], 1),
+            "per_gpu": {str(index): info["used"] for index, info in busiest["gpus"].items()},
+        }
     lengths: list[dict[str, Any]] = []
     near_capacity: list[dict[str, Any]] = []
     if detailed:
@@ -292,7 +339,13 @@ def run_parallel(
                 near_capacity = [{"wall_s": round(wall, 2), "requests": near_capacity}]
             except Exception as exc:  # noqa: BLE001
                 near_capacity = [{"error": str(exc)}]
-    return {"parallel": rows, "peak_vram": peak, "context_lengths": lengths, "near_capacity_4x88k": near_capacity}
+    return {
+        "parallel": rows,
+        "peak_vram": peak,
+        "peak_total_vram": peak_total,
+        "context_lengths": lengths,
+        "near_capacity_4x88k": near_capacity,
+    }
 
 
 def _free_vram() -> dict[int, int] | None:
@@ -434,5 +487,8 @@ def run_benchmark(
             print(f"{row['effort']} parallel={row['parallel']} wall={row['wall_s']}s agg={row['aggregate_tps']} tok/s")
         for gpu, value in performance["peak_vram"].items():
             print(f"GPU{gpu} peak={value['used_max']}MiB min_free={value['min_free']}MiB")
+        if performance.get("peak_total_vram"):
+            total = performance["peak_total_vram"]
+            print(f"same-time total peak={total['used_mb']}MiB at {total['at_s']}s {total['per_gpu']}")
     print(f"total {payload['duration_s']}s")
     return {"ok": True, "json": str(json_path), "md": str(md_path), "summary": payload["summary"]}
