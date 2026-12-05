@@ -1,0 +1,213 @@
+{
+ "meta": {
+  "timestamp": "2026-12-05T19:20:08",
+  "model": "qwen4-35b-a3b",
+  "base_url": "http://127.0.0.1:1234/v1",
+  "sampling": {
+   "high": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0
+   },
+   "off": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+   }
+  },
+  "lmstudio_version": "0.4.30 Build 2",
+  "gpus": [
+   "0, NVIDIA GeForce RTX 4080, 16376 MiB",
+   "1, NVIDIA GeForce RTX 5060 Ti, 16311 MiB"
+  ],
+  "context_length": 393216,
+  "parallel": 4,
+  "kv_cache": {
+   "k": "q4_0",
+   "v": "q4_0",
+   "unified": true
+  }
+ },
+ "summary": {
+  "coding:high": {
+   "n": 10,
+   "accuracy": 1.0,
+   "format_rate": 1.0,
+   "mean_seconds": 5.41,
+   "mean_output_tokens": 497.6,
+   "mean_reasoning_tokens": 426,
+   "max_repetition": 0.062,
+   "hit_max_tokens": 0
+  }
+ },
+ "results": [
+  {
+   "suite": "coding",
+   "case": "predict-output",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.04,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.98,
+   "prompt_tokens": 77,
+   "output_tokens": 74,
+   "reasoning_tokens": 20,
+   "detail": "all expected tokens found"
+  },
+  {
+   "suite": "coding",
+   "case": "predict-output",
+   "effort": "high",
+   "run": 1,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.062,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.61,
+   "prompt_tokens": 77,
+   "output_tokens": 51,
+   "reasoning_tokens": 47,
+   "detail": "all expected tokens found"
+  },
+  {
+   "suite": "coding",
+   "case": "implement-clamp",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.003,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 21.44,
+   "prompt_tokens": 55,
+   "output_tokens": 1975,
+   "reasoning_tokens": 1715,
+   "detail": "tests passed"
+  },
+  {
+   "suite": "coding",
+   "case": "implement-clamp",
+   "effort": "high",
+   "run": 1,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.002,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 13.91,
+   "prompt_tokens": 55,
+   "output_tokens": 1314,
+   "reasoning_tokens": 1111,
+   "detail": "tests passed"
+  },
+  {
+   "suite": "coding",
+   "case": "fix-average",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.016,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 1.26,
+   "prompt_tokens": 63,
+   "output_tokens": 104,
+   "reasoning_tokens": 88,
+   "detail": "tests passed"
+  },
+  {
+   "suite": "coding",
+   "case": "fix-average",
+   "effort": "high",
+   "run": 1,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.023,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.9,
+   "prompt_tokens": 63,
+   "output_tokens": 76,
+   "reasoning_tokens": 59,
+   "detail": "tests passed"
+  },
+  {
+   "suite": "coding",
+   "case": "safe-divide",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.004,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 7.85,
+   "prompt_tokens": 59,
+   "output_tokens": 731,
+   "reasoning_tokens": 667,
+   "detail": "tests passed"
+  },
+  {
+   "suite": "coding",
+   "case": "safe-divide",
+   "effort": "high",
+   "run": 1,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.008,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 3.79,
+   "prompt_tokens": 59,
+   "output_tokens": 355,
+   "reasoning_tokens": 301,
+   "detail": "tests passed"
+  },
+  {
+   "suite": "coding",
+   "case": "json-output",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.011,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 1.71,
+   "prompt_tokens": 58,
+   "output_tokens": 145,
+   "reasoning_tokens": 123,
+   "detail": "{\"name\": \"qwen4\", \"parameters\": 35, \"vision\": true}"
+  },
+  {
+   "suite": "coding",
+   "case": "json-output",
+   "effort": "high",
+   "run": 1,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.01,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 1.69,
+   "prompt_tokens": 58,
+   "output_tokens": 151,
+   "reasoning_tokens": 129,
+   "detail": "{\"name\": \"qwen4\", \"parameters\": 35, \"vision\": true}"
+  }
+ ],
+ "performance": null,
+ "duration_s": 54.7
+}

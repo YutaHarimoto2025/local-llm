@@ -1,0 +1,11 @@
+# Optional runtime overrides. Environment variables (LOCAL_LLM_*) win.
+[local_llm]
+base_url = "http://127.0.0.1:1234/v1"
+model = "qwen4-35b-a3b"
+default_effort = "high"
+max_parallel = 4
+request_timeout = 600.0
+connect_timeout = 10.0
+max_output_tokens = 8192
+require_gpu_manager = true
+rm_socket = "~/.cache/gpu-resource-manager/rm.sock"

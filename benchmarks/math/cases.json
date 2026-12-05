@@ -1,0 +1,33 @@
+[
+ {
+  "id": "average-speed",
+  "answer": 60,
+  "prompt": "A train travels 120 km at 80 km/h, then 90 km at 45 km/h. What is the average speed in km/h? End with ANSWER: <number>."
+ },
+ {
+  "id": "recurrence",
+  "answer": 67,
+  "prompt": "A sequence has a1=2 and a(n+1)=3*a(n)+1. What is a4? End with ANSWER: <number>."
+ },
+ {
+  "id": "dice-seven",
+  "answer": 0.1667,
+  "tolerance": 0.001,
+  "prompt": "Two fair six-sided dice are rolled. What is the probability that the sum is 7? Give a decimal to four places. End with ANSWER: <number>."
+ },
+ {
+  "id": "determinant",
+  "answer": 5,
+  "prompt": "What is the determinant of the matrix [[2,1],[3,4]]? End with ANSWER: <number>."
+ },
+ {
+  "id": "nested-loops",
+  "answer": 900,
+  "prompt": "A nested loop runs for i in range(30): for j in range(30). How many times is the inner loop body executed? End with ANSWER: <number>."
+ },
+ {
+  "id": "max-product",
+  "answer": 25,
+  "prompt": "Maximize x*(10-x) for real x. What is the maximum value? End with ANSWER: <number>."
+ }
+]

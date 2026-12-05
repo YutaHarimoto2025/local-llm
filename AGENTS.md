@@ -17,3 +17,12 @@
 - `lms` と標準的なLinuxコマンドを優先し、不要なwrapperスクリプトを追加しません。
 - モデルキー、識別子、GPU offload率、context lengthは`lms`の引数または環境変数で指定します。
 - シェルスクリプトを追加した場合は、変更後に `bash -n` で検証します。
+
+## ローカル LLM 委譲
+
+- 直接利用は local-llm コマンド（ask / batch / benchmark / status）。
+- 思考は off / high のみ。low / xhigh は LM Studio が無視するため指定しない。
+- GPU 計算が優先される。ResourceBusy / Preempted は再試行せず呼び出し元で処理する。
+- GPU Resource Manager は src/local_llm/gpu_rm にあり、systemd user の gpu-rm が動かす。
+- テスト: cd ~/workspace/local-llm && PYTHONPATH=src python3 -m pytest -q tests
+- 変更後は local-llm benchmark --quick で品質と速度の退行を確認する。

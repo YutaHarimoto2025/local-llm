@@ -1,0 +1,41 @@
+[
+ {
+  "id": "predict-output",
+  "kind": "text",
+  "prompt": "What is the output of this Python code? Print only the number.\n\ntotal = 0\nfor i in range(1, 6):\n    if i % 2 == 0:\n        continue\n    total += i * i\nprint(total)",
+  "expect_all": [
+   "35"
+  ]
+ },
+ {
+  "id": "implement-clamp",
+  "kind": "code",
+  "prompt": "Write a Python function clamp(value, low, high) that returns value limited to [low, high]. Use type hints. Output only code, no markdown fences.",
+  "entry": "clamp",
+  "tests": "assert clamp(5, 1, 10) == 5\nassert clamp(-3, 0, 10) == 0\nassert clamp(99, 0, 10) == 10"
+ },
+ {
+  "id": "fix-average",
+  "kind": "code",
+  "prompt": "Fix this Python function so it returns the correct float average. Output only the corrected code, no markdown fences.\n\ndef average(values):\n    return sum(values) / len(values) - 1\n",
+  "entry": "average",
+  "tests": "assert abs(average([2,4,6]) - 4.0) < 1e-9\nassert abs(average([1,2]) - 1.5) < 1e-9"
+ },
+ {
+  "id": "safe-divide",
+  "kind": "code",
+  "prompt": "Write a Python function safe_divide(a, b) that returns a / b, or None when b == 0. Use type hints. Output only code, no markdown fences.",
+  "entry": "safe_divide",
+  "tests": "assert safe_divide(6, 3) == 2\nassert safe_divide(1, 0) is None"
+ },
+ {
+  "id": "json-output",
+  "kind": "json",
+  "prompt": "Return a JSON object only, no prose and no markdown fences, with keys name (string 'qwen4'), parameters (integer 35), and vision (boolean true).",
+  "json_keys": {
+   "name": "qwen4",
+   "parameters": 35,
+   "vision": true
+  }
+ }
+]

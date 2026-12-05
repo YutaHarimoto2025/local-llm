@@ -1,0 +1,355 @@
+{
+ "meta": {
+  "timestamp": "2026-12-05T19:08:40",
+  "model": "qwen4-35b-a3b",
+  "base_url": "http://127.0.0.1:1234/v1",
+  "sampling": {
+   "high": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0
+   },
+   "off": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+   }
+  },
+  "lmstudio_version": "0.4.30 Build 2",
+  "gpus": [
+   "0, NVIDIA GeForce RTX 4080, 16376 MiB",
+   "1, NVIDIA GeForce RTX 5060 Ti, 16311 MiB"
+  ],
+  "context_length": 393216,
+  "parallel": 4,
+  "kv_cache": {
+   "k": "q4_0",
+   "v": "q4_0",
+   "unified": true
+  }
+ },
+ "summary": {},
+ "results": [],
+ "performance": {
+  "parallel": [
+   {
+    "effort": "off",
+    "parallel": 1,
+    "wall_s": 1.53,
+    "aggregate_tps": 83.6,
+    "per_request": [
+     {
+      "ttft_s": 0.177,
+      "total_s": 1.528,
+      "prompt_tokens": 35,
+      "completion_tokens": 128,
+      "ttft_tps": 198.0,
+      "decode_tps": 94.8,
+      "text_head": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, "
+     }
+    ]
+   },
+   {
+    "effort": "off",
+    "parallel": 2,
+    "wall_s": 2.01,
+    "aggregate_tps": 127.3,
+    "per_request": [
+     {
+      "ttft_s": 0.109,
+      "total_s": 1.976,
+      "prompt_tokens": 35,
+      "completion_tokens": 128,
+      "ttft_tps": 320.0,
+      "decode_tps": 68.6,
+      "text_head": "Here are the first 40 prime numbers:\n\n2,"
+     },
+     {
+      "ttft_s": 0.213,
+      "total_s": 2.01,
+      "prompt_tokens": 35,
+      "completion_tokens": 128,
+      "ttft_tps": 164.0,
+      "decode_tps": 71.2,
+      "text_head": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, "
+     }
+    ]
+   },
+   {
+    "effort": "off",
+    "parallel": 3,
+    "wall_s": 2.48,
+    "aggregate_tps": 155.1,
+    "per_request": [
+     {
+      "ttft_s": 0.281,
+      "total_s": 2.475,
+      "prompt_tokens": 35,
+      "completion_tokens": 128,
+      "ttft_tps": 125.0,
+      "decode_tps": 58.3,
+      "text_head": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, "
+     },
+     {
+      "ttft_s": 0.133,
+      "total_s": 2.431,
+      "prompt_tokens": 35,
+      "completion_tokens": 128,
+      "ttft_tps": 263.0,
+      "decode_tps": 55.7,
+      "text_head": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, "
+     },
+     {
+      "ttft_s": 0.26,
+      "total_s": 2.462,
+      "prompt_tokens": 35,
+      "completion_tokens": 128,
+      "ttft_tps": 134.0,
+      "decode_tps": 58.1,
+      "text_head": "Here are the first 40 prime numbers:\n\n2,"
+     }
+    ]
+   },
+   {
+    "effort": "off",
+    "parallel": 4,
+    "wall_s": 2.76,
+    "aggregate_tps": 185.6,
+    "per_request": [
+     {
+      "ttft_s": 0.277,
+      "total_s": 2.758,
+      "prompt_tokens": 35,
+      "completion_tokens": 128,
+      "ttft_tps": 126.0,
+      "decode_tps": 51.6,
+      "text_head": "Here are the first 40 prime numbers:\n\n2,"
+     },
+     {
+      "ttft_s": 0.079,
+      "total_s": 2.692,
+      "prompt_tokens": 35,
+      "completion_tokens": 128,
+      "ttft_tps": 440.0,
+      "decode_tps": 49.0,
+      "text_head": "Here are the first 40 prime numbers:\n\n2,"
+     },
+     {
+      "ttft_s": 0.254,
+      "total_s": 2.745,
+      "prompt_tokens": 35,
+      "completion_tokens": 128,
+      "ttft_tps": 138.0,
+      "decode_tps": 51.4,
+      "text_head": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, "
+     },
+     {
+      "ttft_s": 0.278,
+      "total_s": 2.743,
+      "prompt_tokens": 35,
+      "completion_tokens": 128,
+      "ttft_tps": 126.0,
+      "decode_tps": 51.9,
+      "text_head": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, "
+     }
+    ]
+   },
+   {
+    "effort": "high",
+    "parallel": 1,
+    "wall_s": 1.52,
+    "aggregate_tps": 84.4,
+    "per_request": [
+     {
+      "ttft_s": 0.141,
+      "total_s": 1.516,
+      "prompt_tokens": 34,
+      "completion_tokens": 128,
+      "ttft_tps": 241.0,
+      "decode_tps": 1.5,
+      "text_head": ""
+     }
+    ]
+   },
+   {
+    "effort": "high",
+    "parallel": 2,
+    "wall_s": 2.02,
+    "aggregate_tps": 126.8,
+    "per_request": [
+     {
+      "ttft_s": 0.104,
+      "total_s": 1.993,
+      "prompt_tokens": 34,
+      "completion_tokens": 128,
+      "ttft_tps": 328.0,
+      "decode_tps": 8.5,
+      "text_head": ""
+     },
+     {
+      "ttft_s": 0.172,
+      "total_s": 2.018,
+      "prompt_tokens": 34,
+      "completion_tokens": 128,
+      "ttft_tps": 197.0,
+      "decode_tps": null,
+      "text_head": ""
+     }
+    ]
+   },
+   {
+    "effort": "high",
+    "parallel": 3,
+    "wall_s": 2.44,
+    "aggregate_tps": 157.1,
+    "per_request": [
+     {
+      "ttft_s": 0.15,
+      "total_s": 2.411,
+      "prompt_tokens": 34,
+      "completion_tokens": 128,
+      "ttft_tps": 227.0,
+      "decode_tps": 0.9,
+      "text_head": ""
+     },
+     {
+      "ttft_s": 0.241,
+      "total_s": 2.443,
+      "prompt_tokens": 34,
+      "completion_tokens": 128,
+      "ttft_tps": 141.0,
+      "decode_tps": 7.7,
+      "text_head": ""
+     },
+     {
+      "ttft_s": 0.269,
+      "total_s": 2.444,
+      "prompt_tokens": 34,
+      "completion_tokens": 128,
+      "ttft_tps": 127.0,
+      "decode_tps": 0.9,
+      "text_head": ""
+     }
+    ]
+   },
+   {
+    "effort": "high",
+    "parallel": 4,
+    "wall_s": 2.97,
+    "aggregate_tps": 172.1,
+    "per_request": [
+     {
+      "ttft_s": 0.349,
+      "total_s": 2.974,
+      "prompt_tokens": 34,
+      "completion_tokens": 128,
+      "ttft_tps": 97.0,
+      "decode_tps": 6.1,
+      "text_head": ""
+     },
+     {
+      "ttft_s": 0.158,
+      "total_s": 2.921,
+      "prompt_tokens": 34,
+      "completion_tokens": 128,
+      "ttft_tps": 216.0,
+      "decode_tps": 6.2,
+      "text_head": ""
+     },
+     {
+      "ttft_s": 0.325,
+      "total_s": 2.958,
+      "prompt_tokens": 34,
+      "completion_tokens": 128,
+      "ttft_tps": 105.0,
+      "decode_tps": 6.5,
+      "text_head": ""
+     },
+     {
+      "ttft_s": 0.354,
+      "total_s": 2.959,
+      "prompt_tokens": 34,
+      "completion_tokens": 128,
+      "ttft_tps": 96.0,
+      "decode_tps": 6.5,
+      "text_head": ""
+     }
+    ]
+   }
+  ],
+  "peak_vram": {
+   "0": {
+    "used_max": 15484,
+    "total": 16376,
+    "min_free": 892,
+    "util_max": 35,
+    "power_max": 70.07
+   },
+   "1": {
+    "used_max": 15627,
+    "total": 16311,
+    "min_free": 684,
+    "util_max": 63,
+    "power_max": 93.21
+   }
+  },
+  "context_lengths": [
+   {
+    "target_tokens": 16000,
+    "ttft_s": 4.476,
+    "total_s": 5.462,
+    "prompt_tokens": 17355,
+    "completion_tokens": 64,
+    "ttft_tps": 3878.0,
+    "decode_tps": null,
+    "text_head": ""
+   },
+   {
+    "target_tokens": 64000,
+    "ttft_s": 14.364,
+    "total_s": 16.088,
+    "prompt_tokens": 69363,
+    "completion_tokens": 59,
+    "ttft_tps": 4829.0,
+    "decode_tps": 20.9,
+    "text_head": "The input consists of the same sentence "
+   },
+   {
+    "target_tokens": 128000,
+    "ttft_s": 21.215,
+    "total_s": 24.232,
+    "prompt_tokens": 138696,
+    "completion_tokens": 64,
+    "ttft_tps": 6538.0,
+    "decode_tps": 16.2,
+    "text_head": "This message consists of the single sent"
+   },
+   {
+    "target_tokens": 256000,
+    "ttft_s": 51.845,
+    "total_s": 56.875,
+    "prompt_tokens": 277362,
+    "completion_tokens": 61,
+    "ttft_tps": 5350.0,
+    "decode_tps": 4.8,
+    "text_head": "An inspection log is kept recording rout"
+   }
+  ],
+  "near_capacity_4x88k": [
+   {
+    "skipped": "insufficient free VRAM",
+    "free_mb": {
+     "0": 949,
+     "1": 672
+    }
+   }
+  ]
+ },
+ "duration_s": 120.9
+}

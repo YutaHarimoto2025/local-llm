@@ -1,0 +1,4 @@
+#!/bin/sh
+# Install as ~/.local/bin/local-llm
+export PYTHONPATH="/home/ofam-hari/workspace/local-llm/src${PYTHONPATH:+:${PYTHONPATH}}"
+exec /usr/bin/python3 -m local_llm.cli "$@"

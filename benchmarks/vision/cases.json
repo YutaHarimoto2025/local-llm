@@ -1,0 +1,42 @@
+[
+ {
+  "id": "shape-color",
+  "image": "shapes.png",
+  "prompt": "A red circle and a blue square are on a white background. What color is the circle? Answer with one word.",
+  "expect_all": [
+   "red"
+  ]
+ },
+ {
+  "id": "error-code",
+  "image": "text503.png",
+  "prompt": "Read the text in the image. Extract only the numeric error code.",
+  "expect_all": [
+   "503"
+  ]
+ },
+ {
+  "id": "ui-message",
+  "image": "ui.png",
+  "prompt": "What error message is shown in the banner? Quote it briefly.",
+  "expect_all": [
+   "connection failed"
+  ]
+ },
+ {
+  "id": "table-value",
+  "image": "table.png",
+  "prompt": "In the table, what is the Q2 value for the East region? Answer with the number only.",
+  "expect_all": [
+   "42"
+  ]
+ },
+ {
+  "id": "spatial",
+  "image": "spatial.png",
+  "prompt": "Is the blue square to the left or right of the green circle? Answer left or right.",
+  "expect_all": [
+   "left"
+  ]
+ }
+]

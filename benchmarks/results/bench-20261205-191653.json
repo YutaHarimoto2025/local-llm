@@ -1,0 +1,213 @@
+{
+ "meta": {
+  "timestamp": "2026-12-05T19:16:53",
+  "model": "qwen4-35b-a3b",
+  "base_url": "http://127.0.0.1:1234/v1",
+  "sampling": {
+   "high": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0
+   },
+   "off": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+   }
+  },
+  "lmstudio_version": "0.4.30 Build 2",
+  "gpus": [
+   "0, NVIDIA GeForce RTX 4080, 16376 MiB",
+   "1, NVIDIA GeForce RTX 5060 Ti, 16311 MiB"
+  ],
+  "context_length": 393216,
+  "parallel": 4,
+  "kv_cache": {
+   "k": "q4_0",
+   "v": "q4_0",
+   "unified": true
+  }
+ },
+ "summary": {
+  "vision:high": {
+   "n": 10,
+   "accuracy": 1.0,
+   "format_rate": 1.0,
+   "mean_seconds": 1.04,
+   "mean_output_tokens": 69.8,
+   "mean_reasoning_tokens": 65.4,
+   "max_repetition": 0.038,
+   "hit_max_tokens": 0
+  }
+ },
+ "results": [
+  {
+   "suite": "vision",
+   "case": "shape-color",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.019,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 2.49,
+   "prompt_tokens": 168,
+   "output_tokens": 71,
+   "reasoning_tokens": 68,
+   "detail": "all expected tokens found"
+  },
+  {
+   "suite": "vision",
+   "case": "shape-color",
+   "effort": "high",
+   "run": 1,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.026,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.67,
+   "prompt_tokens": 168,
+   "output_tokens": 56,
+   "reasoning_tokens": 53,
+   "detail": "all expected tokens found"
+  },
+  {
+   "suite": "vision",
+   "case": "error-code",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.031,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.83,
+   "prompt_tokens": 178,
+   "output_tokens": 56,
+   "reasoning_tokens": 51,
+   "detail": "all expected tokens found"
+  },
+  {
+   "suite": "vision",
+   "case": "error-code",
+   "effort": "high",
+   "run": 1,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.038,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.58,
+   "prompt_tokens": 178,
+   "output_tokens": 50,
+   "reasoning_tokens": 45,
+   "detail": "all expected tokens found"
+  },
+  {
+   "suite": "vision",
+   "case": "ui-message",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.024,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.93,
+   "prompt_tokens": 257,
+   "output_tokens": 60,
+   "reasoning_tokens": 54,
+   "detail": "all expected tokens found"
+  },
+  {
+   "suite": "vision",
+   "case": "ui-message",
+   "effort": "high",
+   "run": 1,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.022,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.79,
+   "prompt_tokens": 257,
+   "output_tokens": 67,
+   "reasoning_tokens": 59,
+   "detail": "all expected tokens found"
+  },
+  {
+   "suite": "vision",
+   "case": "table-value",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.019,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 1.15,
+   "prompt_tokens": 189,
+   "output_tokens": 86,
+   "reasoning_tokens": 82,
+   "detail": "all expected tokens found"
+  },
+  {
+   "suite": "vision",
+   "case": "table-value",
+   "effort": "high",
+   "run": 1,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.02,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.98,
+   "prompt_tokens": 189,
+   "output_tokens": 85,
+   "reasoning_tokens": 81,
+   "detail": "all expected tokens found"
+  },
+  {
+   "suite": "vision",
+   "case": "spatial",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.015,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 1.09,
+   "prompt_tokens": 171,
+   "output_tokens": 83,
+   "reasoning_tokens": 80,
+   "detail": "all expected tokens found"
+  },
+  {
+   "suite": "vision",
+   "case": "spatial",
+   "effort": "high",
+   "run": 1,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.019,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.94,
+   "prompt_tokens": 171,
+   "output_tokens": 84,
+   "reasoning_tokens": 81,
+   "detail": "all expected tokens found"
+  }
+ ],
+ "performance": null,
+ "duration_s": 11.0
+}
