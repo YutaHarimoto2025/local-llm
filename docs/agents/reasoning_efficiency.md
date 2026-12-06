@@ -209,8 +209,13 @@ OpenCode V2 では  ctx.session.hook("context")  の  event.system  に追記す
 ## 実測レポート
 
   benchmarks/results/reasoning/20261206/report.html  に、Phase 1–4のグラフ付きHTML報告を保存しています。
-レポートの入口は  docs/report/index.html  です。Phase別サンプリングの可否は
+レポートの入口は  docs/report/index.html  です。総合報告は  docs/report/20261206-final.html  で、
+Prefill/Decode、Agent、サンプリング、モデル選択の実測結論をまとめています。Phase別サンプリングの可否は
 [@docs/agents/phase_sampling.md](phase_sampling.md) に記録しています。
+
+2026-12-06 の追加評価では、temperature 0.85 は5ケース×5試行で既定を上回らず、
+日本語指示は日本語比率とループ率を改善しました。Agent では YASAKANI low が high より
+高速で、xhigh はタイムアウトとループが出ました。既定値は変更していません。
 
 ## 安全制御
 

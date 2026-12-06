@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-date" content="2026-12-06">
+<title>Agentタスク比較: 4種類×6構成</title>
+<style>
+:root{--bg:#232323;--text:#ededed;--table:#303030;--head:#3d3d3d;--link:#9eceff;--good:#85d6bf;--warn:#e0b685;--bad:#ef9696;--muted:#a6abb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .8rem;border-left:4px solid var(--link);padding-left:.6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.7rem 0}
+a{color:var(--link)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:var(--table);font-size:.92rem}
+th,td{border:1px solid #4a4a4a;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code,pre{background:#1b1b1b;color:#e6e6e6;border-radius:4px}
+code{padding:.1rem .3rem}
+pre{padding:.8rem 1rem;overflow:auto}
+.note{color:var(--muted);font-size:.88rem}
+.good{color:var(--good)}
+.warn{color:var(--warn)}
+.bad{color:var(--bad)}
+.lead{border-left:4px solid var(--good);background:#293a36;padding:.8rem 1rem;margin:1.2rem 0}
+.crumbs{font-size:.85rem;margin-bottom:1.4rem}
+</style>
+</head>
+<body><main>
+<nav class="crumbs"><a href="index.html">レポート一覧</a></nav>
+<h1>Agentタスク比較: 4種類×6構成</h1>
+<p class="note">2026-12-06</p>
+<div class="lead">LM Studio の off/high と YASAKANI の off/low/high/xhigh を、設定編集・バグ修正・リポジトリ調査・ドキュメント生成の4タスクで比較した。全構成が大半を完了し、xhigh だけが1件タイムアウトした。low は high より速く、xhigh は遅くループが出た。</div>
+<h2>測定条件</h2>
+<p>各タスクを独立したサンドボックスで OpenCode に実行させ、ファイル変更とテストで採点した。1構成あたり4タスク、各1回。タスクは次の4種類。</p><ul><li>設定編集: TOML の配分比を 0.40/0.60 に変更しテストを通す</li><li>バグ修正: スロット割当の off-by-one を直す。テストは変更禁止</li><li>リポジトリ調査: 上書き後の実効値を ANSWER.txt に書く</li><li>ドキュメント生成: argparse の全オプションを Markdown 表にする</li></ul><p>トークン数は OpenCode のセッション記録から取得した。</p>
+<h2>成功率・時間・トークン</h2>
+<table><thead><tr><th>構成</th><th>成功</th><th>平均秒</th><th>出力tok</th><th>思考tok</th><th>ループ</th></tr></thead><tbody><tr><td>LM Studio off</td><td>4/4</td><td>13.5</td><td>302</td><td>0</td><td>0</td></tr><tr><td>LM Studio high</td><td>4/4</td><td>12.8</td><td>284</td><td>88</td><td>0</td></tr><tr><td>YASAKANI off</td><td>4/4</td><td>21.4</td><td>348</td><td>0</td><td>0</td></tr><tr><td>YASAKANI low</td><td>4/4</td><td>14.8</td><td>289</td><td>11</td><td>0</td></tr><tr><td>YASAKANI high</td><td>4/4</td><td>16.1</td><td>393</td><td>106</td><td>0</td></tr><tr><td>YASAKANI xhigh</td><td>3/4</td><td>86.1</td><td>372</td><td>125</td><td>2</td></tr></tbody></table>
+<p class="note">xhigh の平均秒は300秒タイムアウト1件を含む。ループは検出器の semantic 判定。</p>
+<h2>タスク別の所要時間</h2>
+<table><thead><tr><th>構成</th><th>設定編集</th><th>バグ修正</th><th>調査</th><th>文書生成</th></tr></thead><tbody><tr><td>LM off</td><td>12.5</td><td>20.6</td><td>7.0</td><td>14.0</td></tr><tr><td>LM high</td><td>13.9</td><td>10.7</td><td>17.6</td><td>9.0</td></tr><tr><td>YA off</td><td>38.2</td><td>13.4</td><td>22.7</td><td>11.2</td></tr><tr><td>YA low</td><td>11.8</td><td>13.5</td><td>21.8</td><td>12.0</td></tr><tr><td>YA high</td><td>14.5</td><td>18.1</td><td>13.7</td><td>17.9</td></tr><tr><td>YA xhigh</td><td>14.2</td><td>14.2</td><td>16.1</td><td>300.0（失敗）</td></tr></tbody></table>
+<p class="note">単位は秒。YASAKANI off の設定編集は初回ロードの影響を含む可能性がある。</p>
+<h2>読み取れること</h2>
+<p>普段のコーディングでは LM Studio の off または high が安定して速い。YASAKANI は low が最も効率的で、high と同等の成功率を保ちながら思考トークンを約10分の1に抑えた。xhigh は思考が長くなり、文書生成で300秒に達した。タスク完了時間とループ率の両面で xhigh を常用する根拠はない。</p><p>4タスクは小規模で、成功率は天井に近い。差が出たのは速度とループ率であり、品質の優劣を断定できる標本数ではない。</p>
+<h2>制約</h2>
+<ul><li>各タスク1回のみで、分散は測っていない。</li><li>タスクの難易度が低く、成功率は飽和している。</li><li>LM Studio はベンチマーク用の 262K / 1並列ロードで実行した。</li></ul>
+<p class="note">生データ: benchmarks/results/20261206_agent_tasks_lmstudio.json、20261206_agent_tasks_yasakani.json、20261206_agent_tasks_yasakani_lowxhigh.json</p>
+</main></body></html>

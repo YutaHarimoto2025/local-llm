@@ -44,6 +44,11 @@ LM Studio のモデル別設定（ ~/.lmstudio/.internal/user-concrete-model-def
 4080 が残りを担当します。比率を 0.65 以上にすると KV キャッシュの確保に失敗するため、
 0.62 が実用上の上限です。
 
+デスクトップが GPU0 を使用している状態では、再ロードが
+  unable to allocate CUDA0 buffer  で失敗することがあります。ベンチマークでは
+ lms load qwen4-35b-a3b -c 262144 --parallel 1 --gpu max  で回避できました。
+これは一時設定であり、通常運用の 393216 / 4並列は変更していません。
+
 ## 思考エフォート
 
 - 有効:  off （reasoning_effort=none）、 high （LM Studio の reasoning on）

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-date" content="2026-12-06">
+<title>モデルロード時間と Prefix Cache の再利用</title>
+<style>
+:root{--bg:#232323;--text:#ededed;--table:#303030;--head:#3d3d3d;--link:#9eceff;--good:#85d6bf;--warn:#e0b685;--bad:#ef9696;--muted:#a6abb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .8rem;border-left:4px solid var(--link);padding-left:.6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.7rem 0}
+a{color:var(--link)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:var(--table);font-size:.92rem}
+th,td{border:1px solid #4a4a4a;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code,pre{background:#1b1b1b;color:#e6e6e6;border-radius:4px}
+code{padding:.1rem .3rem}
+pre{padding:.8rem 1rem;overflow:auto}
+.note{color:var(--muted);font-size:.88rem}
+.good{color:var(--good)}
+.warn{color:var(--warn)}
+.bad{color:var(--bad)}
+.lead{border-left:4px solid var(--good);background:#293a36;padding:.8rem 1rem;margin:1.2rem 0}
+.crumbs{font-size:.85rem;margin-bottom:1.4rem}
+</style>
+</head>
+<body><main>
+<nav class="crumbs"><a href="index.html">レポート一覧</a></nav>
+<h1>モデルロード時間と Prefix Cache の再利用</h1>
+<p class="note">2026-12-06</p>
+<div class="lead">LM Studio のロードは初回 11.2 秒、OS キャッシュ利用時 4.7 秒だった。Prefix Cache は同じ16Kプロンプトの TTFT を 2.52 秒から 0.08 秒へ短縮した。YASAKANI は同じ条件で TTFT が変わらず、Prefix Cache の再利用を確認できなかった。</div>
+<h2>ロード時間</h2>
+<table><thead><tr><th>バックエンド</th><th>条件</th><th>時間</th><th>備考</th></tr></thead><tbody><tr><td>LM Studio</td><td>アンロード直後</td><td>11.2 s</td><td>重み 34.4 GiB、262K/1並列</td></tr><tr><td>LM Studio</td><td>再ロード（OSキャッシュ）</td><td>4.7 s</td><td>同じ設定で連続ロード</td></tr><tr><td>YASAKANI Speed-Light</td><td>起動〜ready</td><td>11〜12 s</td><td>ログの model ready 値</td></tr><tr><td>YASAKANI Quality</td><td>起動〜ready</td><td>12.4 s</td><td>32K、DFlash2 無効</td></tr></tbody></table>
+<p class="note">OS ページキャッシュを明示的に破棄した冷間測定は行っていない。LM の初回値は当日のウォーム状態を含む。</p>
+<h2>Prefix Cache（16K トークン、同一プロンプト）</h2>
+<table><thead><tr><th>バックエンド</th><th>初回 TTFT</th><th>2回目 TTFT</th><th>末尾変更 TTFT</th></tr></thead><tbody><tr><td>LM Studio</td><td>2.520 s</td><td>0.080 s</td><td>0.214 s</td></tr><tr><td>YASAKANI</td><td>3.098 s</td><td>3.098 s</td><td>3.103 s</td></tr></tbody></table>
+<p class="note">末尾だけ変えた3回目は、共通部分の再利用量を反映する。YASAKANI は差がなく、キャッシュ未使用と判断できる。</p>
+<h2>読み取れること</h2>
+<p>LM Studio は同一プレフィックスの再利用が効き、長いシステムプロンプトや会話履歴を使う Agent 運用で有利である。YASAKANI は現行設定では毎回フル Prefill するため、長い履歴を繰り返し送る用途では不利になる。</p><p>モデル切替は LM Studio が約5〜11秒、YASAKANI が約12秒で、頻繁な切替はどちらもコストになる。GPU RM の排他制御で切替回数を抑える設計は妥当である。</p>
+<h2>制約</h2>
+<ul><li>Prefix Cache は1回の測定で、キャッシュ容量や履歴長を変えていない。</li><li>YASAKANI の <code>--prefix-cache-mb</code> は既定のまま。明示的に有効化した場合は未評価。</li><li>冷間ロードは測っていない。</li></ul>
+<p class="note">生データ: benchmarks/results/20261206_prefix_lmstudio.json、20261206_prefix_yasakani.json</p>
+</main></body></html>

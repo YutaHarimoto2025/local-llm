@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-date" content="2026-12-06">
+<title>Prefill・Decode・投機的デコードの比較</title>
+<style>
+:root{--bg:#232323;--text:#ededed;--table:#303030;--head:#3d3d3d;--link:#9eceff;--good:#85d6bf;--warn:#e0b685;--bad:#ef9696;--muted:#a6abb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .8rem;border-left:4px solid var(--link);padding-left:.6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.7rem 0}
+a{color:var(--link)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:var(--table);font-size:.92rem}
+th,td{border:1px solid #4a4a4a;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code,pre{background:#1b1b1b;color:#e6e6e6;border-radius:4px}
+code{padding:.1rem .3rem}
+pre{padding:.8rem 1rem;overflow:auto}
+.note{color:var(--muted);font-size:.88rem}
+.good{color:var(--good)}
+.warn{color:var(--warn)}
+.bad{color:var(--bad)}
+.lead{border-left:4px solid var(--good);background:#293a36;padding:.8rem 1rem;margin:1.2rem 0}
+.crumbs{font-size:.85rem;margin-bottom:1.4rem}
+</style>
+</head>
+<body><main>
+<nav class="crumbs"><a href="index.html">レポート一覧</a></nav>
+<h1>Prefill・Decode・投機的デコードの比較</h1>
+<p class="note">2026-12-06</p>
+<div class="lead">LM Studio は Prefill が速く、YASAKANI は Decode が速い。ただし YASAKANI の 340 tok/s は DFlash2 が効いた定型出力の値で、散文では 80〜100 tok/s に落ちる。実用 Decode は 16K 入力で LM Studio 71 tok/s、YASAKANI 87 tok/s、256K 入力で 19 tok/s 対 79 tok/s だった。</div>
+<h2>測定条件</h2>
+<p>同一のダミープロンプトに同じタスク文を付け、<code>effort=off</code>、<code>temperature=0.0</code> で実行した。LM Studio は CUDA0 割当不足を避けるため、ベンチマーク中だけ <code>context=262144</code>、<code>parallel=1</code>、GPU自動配置でロードした。通常運用の 393216 / 4並列設定は変更していない。</p><ul><li>定型出力: 「1から400まで数える」で <code>max_tokens=512</code>。投機的デコードが効きやすい。</li><li>散文: 灯台の情景を400語で書かせる。<code>max_tokens=700</code>、多くは自然終了。</li><li>Decode は <code>(completion_tokens-1)/(total-TTFT)</code>。最初のトークンを含めない。</li></ul>
+<h2>Prefill は LM Studio が長文で 3.6 倍速い</h2>
+<table><thead><tr><th>実トークン</th><th>LM Prefill</th><th>YA Prefill</th><th>LM TTFT</th><th>YA TTFT</th></tr></thead><tbody><tr><td>634</td><td>1,330</td><td>3,421</td><td>0.48 s</td><td>0.19 s</td></tr><tr><td>2,471</td><td>3,764</td><td>3,449</td><td>0.66 s</td><td>0.72 s</td></tr><tr><td>9,797</td><td>6,982</td><td>2,679</td><td>1.40 s</td><td>3.66 s</td></tr><tr><td>39,134</td><td>6,806</td><td>2,140</td><td>5.75 s</td><td>18.3 s</td></tr><tr><td>78,250</td><td>6,883</td><td>1,925</td><td>11.4 s</td><td>40.7 s</td></tr><tr><td>156,471</td><td>6,075</td><td>1,680</td><td>25.8 s</td><td>93.2 s</td></tr></tbody></table>
+<p class="note">単位は tok/s。600トークン級の短入力だけ YASAKANI が上回る。</p>
+<h2>定型出力の Decode は DFlash2 込みで YASAKANI が圧倒する</h2>
+<table><thead><tr><th>入力トークン</th><th>LM Studio</th><th>YASAKANI (DFlash2 ON)</th><th>YASAKANI (OFF)</th></tr></thead><tbody><tr><td>2,487</td><td>90.8</td><td>360.6</td><td>110.9</td></tr><tr><td>9,813</td><td>73.9</td><td>308.4</td><td>104.3</td></tr><tr><td>39,150</td><td>46.2</td><td>388.1</td><td>—</td></tr><tr><td>78,266</td><td>30.5（自然終了197tok）</td><td>309.0</td><td>—</td></tr><tr><td>156,487</td><td>19.5</td><td>340.2</td><td>95.4</td></tr></tbody></table>
+<p class="note">単位は tok/s。定型出力では DFlash2 が約3.5倍の見かけ速度を出す。</p>
+<h2>散文の Decode では差が縮む</h2>
+<table><thead><tr><th>入力トークン</th><th>LM Studio</th><th>YASAKANI (DFlash2 ON)</th><th>YASAKANI (OFF)</th></tr></thead><tbody><tr><td>653</td><td>82.2</td><td>26.9（ロード混入）</td><td>—</td></tr><tr><td>9,816</td><td>71.0</td><td>87.3</td><td>97.3</td></tr><tr><td>39,153</td><td>44.5</td><td>97.9</td><td>—</td></tr><tr><td>156,490</td><td>18.9</td><td>78.5</td><td>88.4</td></tr></tbody></table>
+<p class="note">単位は tok/s。自然な文章では DFlash2 の効果はほぼない。長文入力では LM Studio の Decode が大きく落ちる。</p>
+<h2>読み取れること</h2>
+<p>大量入力の処理は LM Studio、長い回答の生成は YASAKANI が向く。短い入力で少量を返す用途では両者の差は小さい。YASAKANI の優位は入力長が伸びるほど大きくなり、156K トークンでは Decode が約4倍になる。</p><p>DFlash2 の速度向上は反復的・定型的な出力に限定される。ベンチマークで定型出力だけを見ると YASAKANI を過大評価する。</p>
+<h2>制約</h2>
+<ul><li>各条件1回の測定で、信頼区間はない。</li><li>LM Studio はベンチマーク専用の 262K / 1並列で測定した。通常の 393K / 4並列とは Prefill 特性が異なる。</li><li>78K 入力の LM Studio は 197 トークンで自然終了した。Decode 値は参考値。</li><li>YASAKANI の DFlash2 OFF は 2.5K・9.8K・156K のみ測定した。</li></ul>
+<p class="note">生データ: benchmarks/results/20261206_common_conditions.json、20261206_decode_common.json、20261206_decode_prose_*.json、20261206_decode_*_nodraft.json</p>
+</main></body></html>

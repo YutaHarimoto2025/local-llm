@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-date" content="2026-12-06">
+<title>総合報告: LM Studio と YASAKANI の使い分け</title>
+<style>
+:root{--bg:#232323;--text:#ededed;--table:#303030;--head:#3d3d3d;--link:#9eceff;--good:#85d6bf;--warn:#e0b685;--bad:#ef9696;--muted:#a6abb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .8rem;border-left:4px solid var(--link);padding-left:.6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.7rem 0}
+a{color:var(--link)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:var(--table);font-size:.92rem}
+th,td{border:1px solid #4a4a4a;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code,pre{background:#1b1b1b;color:#e6e6e6;border-radius:4px}
+code{padding:.1rem .3rem}
+pre{padding:.8rem 1rem;overflow:auto}
+.note{color:var(--muted);font-size:.88rem}
+.good{color:var(--good)}
+.warn{color:var(--warn)}
+.bad{color:var(--bad)}
+.lead{border-left:4px solid var(--good);background:#293a36;padding:.8rem 1rem;margin:1.2rem 0}
+.crumbs{font-size:.85rem;margin-bottom:1.4rem}
+</style>
+</head>
+<body><main>
+<nav class="crumbs"><a href="index.html">レポート一覧</a></nav>
+<h1>総合報告: LM Studio と YASAKANI の使い分け</h1>
+<p class="note">2026-12-06</p>
+<div class="lead">同一条件の実測から、大量入力は LM Studio、長い生成は YASAKANI が適する。普段のコーディングは LM Studio の off か high、YASAKANI を使うなら low が最も効率的である。temperature 0.85 と anti-loop 指示単独は既定を上回らず、xhigh はタイムアウトとループのリスクがある。通常運用の既定値は変更していない。</div>
+<h2>結論</h2>
+<table><thead><tr><th>用途</th><th>推奨</th><th>根拠</th></tr></thead><tbody><tr><td>普段のコーディング</td><td>LM Studio off / high</td><td>4タスクを7〜21秒で完了。Prefill と Prefix Cache が速い</td></tr><tr><td>複雑な推論</td><td>YASAKANI high</td><td>数学・コーディング 100%。512K 入力と長い Decode に強い</td></tr><tr><td>大量入力</td><td>LM Studio</td><td>156K トークンで Prefill 6,075 tok/s。YASAKANI の3.6倍</td></tr><tr><td>大量出力</td><td>YASAKANI</td><td>散文 Decode 79〜98 tok/s。LM Studio の2〜4倍</td></tr><tr><td>複数 Agent</td><td>LM Studio 4並列</td><td>4並列で合計185.6 tok/s。YASAKANI は直列92.5 tok/s</td></tr><tr><td>32K 以内で品質優先</td><td>YASAKANI Quality 16GB</td><td>正答率は同等。ただし1.5〜1.8倍遅い</td></tr><tr><td>512K 近い長文</td><td>YASAKANI Speed-Light</td><td>506,540 トークンで needle 正解</td></tr><tr><td>GPU 計算と共存</td><td>両方</td><td>GPU RM の排他・Preempted を使用</td></tr></tbody></table>
+<h2>性能の実測</h2>
+<p>Prefill は LM Studio が長文で約3.6倍速い。Decode は YASAKANI が速く、156K 入力の散文で 78.5 tok/s 対 18.9 tok/s だった。定型出力では DFlash2 が約3.5倍の見かけ速度を出すため、ベンチマークの解釈には注意が要る。</p><p>LM Studio は同一プレフィックスの TTFT を 2.52 秒から 0.08 秒に短縮した。YASAKANI は 3.10 秒のままで、Prefix Cache の再利用を確認できなかった。</p>
+<p class="note">詳細: <a href="20261206-performance.html">Prefill・Decode 比較</a>、<a href="20261206-load-prefix.html">ロードと Prefix Cache</a></p>
+<h2>Agent とエフォート</h2>
+<p>4種類のタスクでは、LM Studio off/high と YASAKANI off/low/high が全件成功した。YASAKANI low は平均14.8秒で、high の16.1秒より速く、思考トークンは11対106だった。xhigh は4件中1件が300秒でタイムアウトし、2件でループを検出した。</p><p>複雑な推論では high の品質が確認できているが、xhigh を常用する根拠はない。off は思考トークンがゼロで、定型作業に向く。</p>
+<p class="note">詳細: <a href="20261206-agent-tasks.html">Agent タスク比較</a></p>
+<h2>サンプリングと指示</h2>
+<p>5ケース×5試行では、temperature 0.85 は正答率0.80・ループ率0.32で、既定の0.84・0.24を下回った。repetition 1.05 と presence 0.5 も改善しなかった。既定 sampling を変える根拠はない。</p><p>日本語指示は日本語比率を0から0.56へ上げ、ループ率を0.36から0.24へ下げた。anti-loop 指示単独ではループ率が変わらず、日本語指示との併用は平均時間を増やした。日本語出力が必要な場面では japanese 単独を使う。</p>
+<p class="note">詳細: <a href="20261206-sampling-instructions.html">サンプリングと日本語指示</a></p>
+<h2>モデル選択</h2>
+<p>Quality 16GB は 32K コンテキストで動作し、64K は VRAM 不足で起動しない。12問の品質ケースでは Speed-Light と同じ 100% で、速度は1.5〜1.8倍遅い。長文を扱う通常運用では Speed-Light が適する。Quality は32K以内で品質を優先する例外的な選択に限る。</p>
+<p class="note">詳細: <a href="20261206-quality16.html">Quality 16GB 比較</a></p>
+<h2>明確に劣る構成</h2>
+<ul><li>YASAKANI xhigh: 300秒タイムアウト1件、ループ2件。常用不適。</li><li>temperature 0.85（T1）: 5ケースで既定を下回る。採用しない。</li><li>anti-loop 指示単独: ループ率が変わらない。</li><li>Quality 16GB の長文利用: 32K 上限で実用外。</li><li>定型出力だけで YASAKANI の Decode を評価すること: DFlash2 で3.5倍過大に見える。</li></ul>
+<h2>運用への反映</h2>
+<p>通常運用の既定値は変更していない。推奨は「LM Studio を既定、長文生成と512K入力は YASAKANI、YASAKANI のエフォートは low または high」である。LM Studio の 393216 / 4並列設定は維持する。CUDA0 割当不足は、ベンチマーク時だけ 262144 / 1並列に下げることで回避できた。恒常設定を下げるかは、デスクトップの VRAM 使用量を測ったうえで別途判断する。</p>
+<h2>未測定・不確実な範囲</h2>
+<ul><li>Agent タスクは各1回で、成功率は飽和している。品質差の検出力は低い。</li><li>品質ケースは12問で、モデル間の品質差を断定できない。</li><li>Hybrid Lookup は無効化する CLI がなく、ON 固定でしか測れていない。</li><li>冷間ロードと OS キャッシュ破棄後の測定は未実施。</li><li>LM Studio の通常設定（393216 / 4並列）での同一条件再測定は CUDA0 制約で未実施。</li><li>Phase-aware sampling は API 非対応のため対象外。</li></ul>
+</main></body></html>

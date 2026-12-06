@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-date" content="2026-12-06">
+<title>サンプリングと日本語指示の本評価</title>
+<style>
+:root{--bg:#232323;--text:#ededed;--table:#303030;--head:#3d3d3d;--link:#9eceff;--good:#85d6bf;--warn:#e0b685;--bad:#ef9696;--muted:#a6abb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .8rem;border-left:4px solid var(--link);padding-left:.6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.7rem 0}
+a{color:var(--link)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:var(--table);font-size:.92rem}
+th,td{border:1px solid #4a4a4a;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code,pre{background:#1b1b1b;color:#e6e6e6;border-radius:4px}
+code{padding:.1rem .3rem}
+pre{padding:.8rem 1rem;overflow:auto}
+.note{color:var(--muted);font-size:.88rem}
+.good{color:var(--good)}
+.warn{color:var(--warn)}
+.bad{color:var(--bad)}
+.lead{border-left:4px solid var(--good);background:#293a36;padding:.8rem 1rem;margin:1.2rem 0}
+.crumbs{font-size:.85rem;margin-bottom:1.4rem}
+</style>
+</head>
+<body><main>
+<nav class="crumbs"><a href="index.html">レポート一覧</a></nav>
+<h1>サンプリングと日本語指示の本評価</h1>
+<p class="note">2026-12-06</p>
+<div class="lead">5ケース×5試行では、temperature 0.85 を含むどの候補も既定 B0 を上回らなかった。B0 が正答率 0.84・ループ率 0.24 で最良である。日本語指示は日本語比率を 0 から 0.56 に上げ、ループ率も 0.36 から 0.24 に下げた。anti-loop 指示単独の効果は確認できなかった。</div>
+<h2>サンプリング比較（YASAKANI high、5ケース×5試行）</h2>
+<table><thead><tr><th>設定</th><th>温度</th><th>presence</th><th>repetition</th><th>正答率</th><th>ループ率</th><th>平均秒</th><th>思考tok</th></tr></thead><tbody><tr><td>B0</td><td>1.00</td><td>0.0</td><td>1.00</td><td>0.84</td><td>0.24</td><td>3.21</td><td>309</td></tr><tr><td>T1</td><td>0.85</td><td>0.0</td><td>1.00</td><td>0.80</td><td>0.32</td><td>2.54</td><td>312</td></tr><tr><td>R2</td><td>1.00</td><td>0.0</td><td>1.05</td><td>0.80</td><td>0.28</td><td>2.40</td><td>278</td></tr><tr><td>P2</td><td>1.00</td><td>0.5</td><td>1.00</td><td>0.80</td><td>0.28</td><td>2.77</td><td>347</td></tr></tbody></table>
+<p class="note">ケースは算術・単位変換・コード読解など5件。冗長率は全設定で 0.014〜0.019 と差が小さい。</p>
+<h2>日本語指示の効果（YASAKANI high、5ケース×5試行）</h2>
+<table><thead><tr><th>条件</th><th>正答率</th><th>ループ率</th><th>日本語比率</th><th>混在率</th><th>自然さ代理</th><th>平均秒</th></tr></thead><tbody><tr><td>なし</td><td>0.80</td><td>0.36</td><td>0.000</td><td>0.880</td><td>0.080</td><td>2.47</td></tr><tr><td>anti-loop</td><td>0.80</td><td>0.36</td><td>0.000</td><td>0.840</td><td>0.118</td><td>2.37</td></tr><tr><td>japanese</td><td>0.84</td><td>0.24</td><td>0.559</td><td>0.321</td><td>0.590</td><td>2.38</td></tr><tr><td>both</td><td>0.80</td><td>0.36</td><td>0.587</td><td>0.333</td><td>0.581</td><td>2.83</td></tr></tbody></table>
+<p class="note">自然さ代理は文字種・文長などからの近似で、人手評価ではない。</p>
+<h2>読み取れること</h2>
+<p>温度 0.85 は先行の2ケース試験では有望だったが、5ケースでは正答率・ループ率とも既定を下回った。既定 temperature 1.0 を変更する根拠はない。repetition 1.05 と presence 0.5 も改善を示さなかった。</p><p>日本語指示は出力言語の統一に明確な効果がある。一方、anti-loop 指示はこのケース群ではループ率を下げず、日本語指示との併用で平均時間が増えた。指示は japanese 単独が最も効率的である。</p>
+<h2>制約</h2>
+<ul><li>5ケースは数学・コード中心で、長文生成や対話を含まない。</li><li>自然さは代理指標で、人間の評価ではない。</li><li>temperature は1リクエスト1値であり、思考と回答で分ける phase-aware sampling は現行APIでは未対応。</li></ul>
+<p class="note">生データ: benchmarks/results/reasoning/20261206/yasakani_sampling_sweep_5cases.json、yasakani_instruction_sweep_5cases.json</p>
+</main></body></html>

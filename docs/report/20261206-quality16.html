@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-date" content="2026-12-06">
+<title>Quality 16GB v2 と Speed-Light 12GB v2 の比較</title>
+<style>
+:root{--bg:#232323;--text:#ededed;--table:#303030;--head:#3d3d3d;--link:#9eceff;--good:#85d6bf;--warn:#e0b685;--bad:#ef9696;--muted:#a6abb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .8rem;border-left:4px solid var(--link);padding-left:.6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.7rem 0}
+a{color:var(--link)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:var(--table);font-size:.92rem}
+th,td{border:1px solid #4a4a4a;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code,pre{background:#1b1b1b;color:#e6e6e6;border-radius:4px}
+code{padding:.1rem .3rem}
+pre{padding:.8rem 1rem;overflow:auto}
+.note{color:var(--muted);font-size:.88rem}
+.good{color:var(--good)}
+.warn{color:var(--warn)}
+.bad{color:var(--bad)}
+.lead{border-left:4px solid var(--good);background:#293a36;padding:.8rem 1rem;margin:1.2rem 0}
+.crumbs{font-size:.85rem;margin-bottom:1.4rem}
+</style>
+</head>
+<body><main>
+<nav class="crumbs"><a href="index.html">レポート一覧</a></nav>
+<h1>Quality 16GB v2 と Speed-Light 12GB v2 の比較</h1>
+<p class="note">2026-12-06</p>
+<div class="lead">Quality 16GB は 32K コンテキストで動作し、64K は VRAM 不足で起動できなかった。数学・コーディングの正答率は Speed-Light と同じ 100% で、速度は 1.5〜1.8 倍遅い。512K コンテキストが必要なら Speed-Light 一択である。</div>
+<h2>実用コンテキスト</h2>
+<p>Quality 16GB v2 は 14.59 GiB の重みを持ち、RTX 5060 Ti 16GB では 32K コンテキストが上限だった。64K は DFlash2 を無効にしても <code>cudaMalloc</code> で失敗した。Speed-Light は同じカードで 524K コンテキストを確保できる。</p>
+<table><thead><tr><th>項目</th><th>Quality 16GB v2</th><th>Speed-Light 12GB v2</th></tr></thead><tbody><tr><td>重み</td><td>14.59 GiB</td><td>10.84 GiB</td></tr><tr><td>実用コンテキスト</td><td>32K</td><td>512K</td></tr><tr><td>VRAM 使用</td><td>15.83 GiB</td><td>15.19 GiB</td></tr><tr><td>DFlash2</td><td>VRAM不足で無効</td><td>有効</td></tr><tr><td>ロード時間</td><td>12.4 s</td><td>11〜12 s</td></tr></tbody></table>
+<h2>品質（同一ケース、high）</h2>
+<table><thead><tr><th>スイート</th><th>Quality 正答率</th><th>Quality 平均秒</th><th>Speed-Light 正答率</th><th>Speed-Light 平均秒</th></tr></thead><tbody><tr><td>math</td><td>1.00</td><td>2.37</td><td>1.00</td><td>1.28</td></tr><tr><td>coding</td><td>1.00</td><td>3.23</td><td>1.00</td><td>2.26</td></tr></tbody></table>
+<p class="note">6問の数学とコーディングケース。Quality は DFlash2 無効、Speed-Light は有効という差を含む。</p>
+<h2>速度</h2>
+<table><thead><tr><th>入力トークン</th><th>Quality Prefill</th><th>Quality Decode（散文）</th><th>Speed-Light Prefill</th><th>Speed-Light Decode（散文）</th></tr></thead><tbody><tr><td>2,490</td><td>3,909</td><td>101.0</td><td>3,497</td><td>—</td></tr><tr><td>9,816</td><td>3,705</td><td>101.4</td><td>2,705</td><td>87.3</td></tr><tr><td>14,711</td><td>3,661</td><td>109.6</td><td>—</td><td>—</td></tr><tr><td>156,490</td><td>測定不可（32K上限）</td><td>—</td><td>1,682</td><td>88.4</td></tr></tbody></table>
+<p class="note">単位は tok/s。Quality は短〜中入力の Prefill が速いが、長文は扱えない。</p>
+<h2>判断</h2>
+<p>32K 以内のコーディングで、どうしても品質を優先したい場合だけ Quality を選ぶ余地がある。ただし今回の6+6ケースでは正答率に差がなく、速度だけが 1.5〜1.8 倍遅い。長文・大量入力を扱う通常運用では Speed-Light が適する。</p>
+<h2>制約</h2>
+<ul><li>品質ケースは12問で、差を検出する検出力は低い。</li><li>Quality は DFlash2 を無効にせざるを得ず、速度比較は投機的デコードの有無を含む。</li><li>64K コンテキストは起動失敗のみ確認し、縮小設定での品質は未評価。</li></ul>
+<p class="note">生データ: benchmarks/results/20261206_quality_decode_prose.json、20261206_quality_decode_counting.json、benchmarks/results/quality16/、benchmarks/results/speedlight/</p>
+</main></body></html>
