@@ -21,6 +21,13 @@
 - モデルキー、識別子、GPU offload率、context lengthは`lms`の引数または環境変数で指定します。
 - シェルスクリプトを追加した場合は、変更後に `bash -n` で検証します。
 
+## ベンチマーク報告
+
+- 新しい測定結果を出したら、必ず人間向けの HTML 報告を  docs/report/  に追加し、 index.html  から辿れるようにします。
+- 生成は  scripts/generate_benchmark_report.py  を使います。手順は [@docs/report/README.md](docs/report/README.md) にあります。
+- 過去の報告は上書きしません。訂正は新しい報告として追加します。
+- 報告には測定条件、生データのパス、未測定・未確定の範囲を明記します。
+
 ## ローカル LLM 委譲
 
 - 直接利用は local-llm コマンド（ask / batch / benchmark / status）。

@@ -8,6 +8,7 @@
 |---|---|---|
 |  docs/agents/  | 実装・運用上の確定事項 | 正本 |
 |  docs/humans/  | 人間向けの要点（HTML）。詳細は agents へリンク | 要点 |
+|  docs/report/  | ベンチマークの HTML 報告。入口は  index.html  | 測定記録 |
 |  docs/open/  | 将来入れたい機能の構想・設計案 | 正本でない |
 |  docs/issues/  | 後回しにした事項と、直近で対処する課題 | 正本でない |
 |  docs/archive/  | 完了した課題と旧版の記録 | 参照用 |

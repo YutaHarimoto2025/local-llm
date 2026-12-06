@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-date" content="2026-12-06">
+<title>同一条件での Prefill 比較: LM Studio vs YASAKANI</title>
+<style>
+:root{--bg:#232323;--text:#ededed;--table:#303030;--head:#3d3d3d;--link:#9eceff;--good:#85d6bf;--warn:#e0b685;--bad:#ef9696;--muted:#a6abb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .8rem;border-left:4px solid var(--link);padding-left:.6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.7rem 0}
+a{color:var(--link)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:var(--table);font-size:.92rem}
+th,td{border:1px solid #4a4a4a;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code,pre{background:#1b1b1b;color:#e6e6e6;border-radius:4px}
+code{padding:.1rem .3rem}
+pre{padding:.8rem 1rem;overflow:auto}
+.note{color:var(--muted);font-size:.88rem}
+.good{color:var(--good)}
+.warn{color:var(--warn)}
+.bad{color:var(--bad)}
+.lead{border-left:4px solid var(--good);background:#293a36;padding:.8rem 1rem;margin:1.2rem 0}
+.crumbs{font-size:.85rem;margin-bottom:1.4rem}
+</style>
+</head>
+<body><main>
+<nav class="crumbs"><a href="index.html">レポート一覧</a></nav>
+<h1>同一条件での Prefill 比較: LM Studio vs YASAKANI</h1>
+<p class="note">2026-12-06</p>
+<div class="lead">同じプロンプト長・同じ出力上限で測ると、LM Studio は 15.6万トークンで YASAKANI の約3.6倍の Prefill 速度だった。YASAKANI が勝つのは600トークン級の短い入力だけである。</div>
+<h2>測定条件</h2>
+<p>両バックエンドに同一のダミープロンプトを与え、<code>effort=off</code>、<code>temperature=0.0</code>、<code>max_tokens=32</code> で実行した。出力は「OK」で停止したため <code>completion_tokens</code> は2であり、Decode 速度は評価できない。Prefill は <code>prompt_tokens / TTFT</code> で算出した。</p><ul><li>LM Studio: Qwen4-35B-A3B Q4_K_M、2GPU、4並列設定</li><li>YASAKANI: Speed-Light 12GB v2、GPU1 単体、512K 設定</li><li>プロンプト長は目標文字数から生成したため、実際のトークン数は目標と一致しない</li></ul>
+<h2>Prefill 速度と TTFT</h2>
+<table><thead><tr><th>目標文字数</th><th>実トークン</th><th>LM Prefill (tok/s)</th><th>YA Prefill (tok/s)</th><th>LM TTFT (s)</th><th>YA TTFT (s)</th></tr></thead><tbody><tr><td>1,000</td><td>634</td><td>1,329.8</td><td>3,420.5</td><td>0.477</td><td>0.185</td></tr><tr><td>4,000</td><td>2,471</td><td>3,764.3</td><td>3,449.4</td><td>0.656</td><td>0.716</td></tr><tr><td>8,000</td><td>4,913</td><td>6,079.9</td><td>2,935.2</td><td>0.808</td><td>1.674</td></tr><tr><td>16,000</td><td>9,797</td><td>6,981.9</td><td>2,678.5</td><td>1.403</td><td>3.658</td></tr><tr><td>32,000</td><td>19,576</td><td>7,021.4</td><td>2,434.5</td><td>2.788</td><td>8.041</td></tr><tr><td>64,000</td><td>39,134</td><td>6,806.2</td><td>2,140.0</td><td>5.750</td><td>18.287</td></tr><tr><td>128,000</td><td>78,250</td><td>6,882.6</td><td>1,924.6</td><td>11.369</td><td>40.658</td></tr><tr><td>256,000</td><td>156,471</td><td>6,075.3</td><td>1,679.6</td><td>25.755</td><td>93.158</td></tr></tbody></table>
+<p class="note">YASAKANI の1,000文字条件は合計14.3秒で、モデルロードが混入した可能性がある。Prefill 値の解釈からは除外する。</p>
+<h2>読み取れること</h2>
+<p>LM Studio は約2万トークンで Prefill が7,000 tok/s に飽和し、15.6万トークンでも6,075 tok/s を維持する。YASAKANI は入力が長くなるほど単調に低下し、15.6万トークンでは1,680 tok/s になる。差は約3.6倍である。</p><p>短い入力では YASAKANI の TTFT が小さい。ただしこれは GPU1 単体で KV キャッシュを広く取れる構成の利点であり、長文では Prefill の絶対速度が支配する。</p><p>LM Studio のホストメモリピークは30.9 GiB、YASAKANI は38.1 GiBだった。YASAKANI は 512K 用にホスト側の余裕を多く使う。</p>
+<h2>制約</h2>
+<ul><li>Decode は出力2トークンのため未評価。既存の Phase 2 測定を参照する。</li><li>各条件1回の測定で、信頼区間はない。</li><li>LM Studio は4並列設定のまま単一リクエストを送っており、並列負荷時の値ではない。</li></ul>
+<p class="note">生データ: benchmarks/results/20261206_common_conditions.json</p>
+</main></body></html>
