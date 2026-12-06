@@ -540,6 +540,7 @@ def run_reasoning_efficiency(
     max_tokens: int,
     timeout: float | None,
     instructions: str = "none",
+    sampling_configs: list[str] | None = None,
 ) -> dict[str, Any]:
     directory = _reasoning_out_dir(out_dir)
     directory.mkdir(parents=True, exist_ok=True)
@@ -579,7 +580,7 @@ def run_reasoning_efficiency(
             payload = reasoning_live.run_sampling_sweep(
                 client, effort=effort, runs=case_runs, limit=case_limit,
                 max_tokens=max_tokens, timeout=timeout,
-                system_suffix=instruction_set.suffix(),
+                system_suffix=instruction_set.suffix(), configs=sampling_configs,
             )
             payload["detector"] = detector_config.__dict__
             json_path, _ = reasoning_live.save_payload(
@@ -653,6 +654,7 @@ def run_reasoning_benchmark(
     max_tokens: int = 2400,
     timeout: float | None = None,
     instructions: str = "none",
+    sampling_configs: list[str] | None = None,
 ) -> dict[str, Any]:
     if suite == "reasoning-detector":
         return run_reasoning_detector(trace_path=trace_path, out_dir=out_dir)
@@ -660,7 +662,7 @@ def run_reasoning_benchmark(
         return run_reasoning_efficiency(
             backend=backend, effort=effort, runs=runs, quick=quick, sweep=sweep,
             out_dir=out_dir, limit=limit, max_tokens=max_tokens, timeout=timeout,
-            instructions=instructions,
+            instructions=instructions, sampling_configs=sampling_configs,
         )
     if suite == "reasoning-agent":
         return run_reasoning_agent(

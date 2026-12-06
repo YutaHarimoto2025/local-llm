@@ -147,6 +147,7 @@ def cmd_benchmark(args: argparse.Namespace) -> int:
                 max_tokens=args.max_tokens,
                 timeout=args.timeout,
                 instructions=args.instructions,
+                sampling_configs=args.sampling_configs.split(",") if args.sampling_configs else None,
             )
         except LocalLLMError as exc:
             print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
@@ -255,6 +256,7 @@ def build_parser() -> argparse.ArgumentParser:
     bench.add_argument("--backend", default="lmstudio")
     bench.add_argument("--effort", choices=["off", "high"])
     bench.add_argument("--sweep", choices=["sampling", "instructions"])
+    bench.add_argument("--sampling-configs", help="comma-separated subset of B0,P2,R2,T1,...")
     bench.add_argument("--instructions", choices=["none", "anti-loop", "japanese", "both"], default="none")
     bench.add_argument("--limit", type=int)
     bench.add_argument("--max-tokens", type=int, default=2400)

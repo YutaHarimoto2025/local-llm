@@ -259,9 +259,11 @@ def run_sampling_sweep(
     max_tokens: int = 2400,
     timeout: float | None = None,
     system_suffix: str = "",
+    configs: list[str] | None = None,
 ) -> dict[str, Any]:
     rows: list[dict[str, Any]] = []
-    for name, sampling in SWEEP_SAMPLING.items():
+    for name in (configs or list(SWEEP_SAMPLING)):
+        sampling = SWEEP_SAMPLING[name]
         suite = run_suite(
             client, effort=effort, runs=runs, limit=limit, sampling=sampling,
             max_tokens=max_tokens, timeout=timeout, label=name,

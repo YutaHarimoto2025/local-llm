@@ -1,0 +1,2 @@
+[client]
+request_timeout = 240.0

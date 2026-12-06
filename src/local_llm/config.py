@@ -153,7 +153,8 @@ def load_settings(path: Path | None = None) -> Settings:
         request_timeout=float(pick("request_timeout", 600.0)),
         connect_timeout=float(pick("connect_timeout", 10.0)),
         max_output_tokens=int(pick("max_output_tokens", 8192)),
-        require_gpu_manager=bool(pick("require_gpu_manager", True)),
+        require_gpu_manager=str(pick("require_gpu_manager", True)).strip().lower()
+        in {"1", "true", "yes", "on"},
         default_backend=default_backend,
         backends=backends,
     )
