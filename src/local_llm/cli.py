@@ -163,6 +163,7 @@ def cmd_benchmark(args: argparse.Namespace) -> int:
             runs=args.runs,
             detailed=args.detailed,
             out_dir=out_dir,
+            effort=args.effort,
         )
         for name in names
     ]

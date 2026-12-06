@@ -677,14 +677,15 @@ def run_benchmark(
     runs: int = 1,
     detailed: bool = False,
     out_dir: Path | None = None,
+    effort: str | None = None,
 ) -> dict[str, Any]:
     results: list[CaseResult] = []
     performance: dict[str, Any] | None = None
     started = time.monotonic()
     if quick:
-        results += run_suite(client, "coding", limit=2)
-        results += run_suite(client, "math", limit=3)
-        results += run_suite(client, "vision", limit=2)
+        results += run_suite(client, "coding", limit=2, effort=effort)
+        results += run_suite(client, "math", limit=3, effort=effort)
+        results += run_suite(client, "vision", limit=2, effort=effort)
         for effort in ("off", "high"):
             results += run_suite(client, "math", effort=effort, limit=2)
     elif suite in ("parallel", "performance"):
@@ -698,7 +699,7 @@ def run_benchmark(
         for effort in ("off", "high"):
             results += run_suite(client, "math", effort=effort, runs=runs)
     elif suite:
-        results += run_suite(client, suite, runs=runs)
+        results += run_suite(client, suite, runs=runs, effort=effort)
     payload = {
         "meta": _meta(client),
         "summary": _summary(results),

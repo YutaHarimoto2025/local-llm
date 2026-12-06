@@ -1,0 +1,131 @@
+{
+ "meta": {
+  "timestamp": "2026-12-06T19:29:21",
+  "model": "qwen4-35b-a3b",
+  "base_url": "http://127.0.0.1:1234/v1",
+  "sampling": {
+   "high": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0
+   },
+   "off": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+   }
+  },
+  "lmstudio_version": "0.4.30 Build 2",
+  "gpus": [
+   "0, NVIDIA GeForce RTX 4080, 16376 MiB",
+   "1, NVIDIA GeForce RTX 5060 Ti, 16311 MiB"
+  ]
+ },
+ "summary": {
+  "vision:high": {
+   "n": 5,
+   "accuracy": 1.0,
+   "format_rate": 1.0,
+   "mean_seconds": 0.53,
+   "mean_output_tokens": 55.8,
+   "mean_reasoning_tokens": 51.2,
+   "max_repetition": 0.045,
+   "hit_max_tokens": 0
+  }
+ },
+ "results": [
+  {
+   "suite": "vision",
+   "case": "shape-color",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.03,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.66,
+   "prompt_tokens": 168,
+   "output_tokens": 49,
+   "reasoning_tokens": 46,
+   "detail": "all expected tokens found",
+   "sandbox": ""
+  },
+  {
+   "suite": "vision",
+   "case": "error-code",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.045,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.44,
+   "prompt_tokens": 178,
+   "output_tokens": 45,
+   "reasoning_tokens": 40,
+   "detail": "all expected tokens found",
+   "sandbox": ""
+  },
+  {
+   "suite": "vision",
+   "case": "ui-message",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.027,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.51,
+   "prompt_tokens": 257,
+   "output_tokens": 55,
+   "reasoning_tokens": 47,
+   "detail": "all expected tokens found",
+   "sandbox": ""
+  },
+  {
+   "suite": "vision",
+   "case": "table-value",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.031,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.5,
+   "prompt_tokens": 189,
+   "output_tokens": 57,
+   "reasoning_tokens": 53,
+   "detail": "all expected tokens found",
+   "sandbox": ""
+  },
+  {
+   "suite": "vision",
+   "case": "spatial",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.018,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.54,
+   "prompt_tokens": 171,
+   "output_tokens": 73,
+   "reasoning_tokens": 70,
+   "detail": "all expected tokens found",
+   "sandbox": ""
+  }
+ ],
+ "performance": null,
+ "duration_s": 3.0
+}

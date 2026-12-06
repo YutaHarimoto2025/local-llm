@@ -75,11 +75,19 @@ local-llm batch tasks.json --parallel 4</code></pre>
 <li>Python からは <code>LocalLLMClient</code> を使います。詳細は <a href="../agents/client.md">@docs/agents/client.md</a>。</li>
 </ul>
 
+<h2>YASAKANI バックエンド</h2>
+<p>5060 Ti 単体・単一リクエスト専用の第2バックエンドです。512K コンテキストでロードし、テキスト・日本語・Vision・Tool Calling・ストリーミング・複数ターン・キャンセルを実機確認しました。LM Studio とは排他で、同時に常駐するのは1モデルだけです。</p>
+<pre><code>local-llm ask --backend yasakani "質問"
+local-llm serve --backend yasakani   # 8766
+local-llm serve --backend lmstudio   # 1240</code></pre>
+<p>OpenCode には <code>yasakani/qwen4-yasakani</code> を追加済みです。詳細と未測定値は <a href="../agents/yasakani.md">@docs/agents/yasakani.md</a>。</p>
+
 <h2>推論ループの計測</h2>
 <pre><code>local-llm benchmark --suite reasoning-detector
 local-llm benchmark --suite reasoning-efficiency --backend lmstudio --effort high
 local-llm benchmark --suite reasoning-efficiency --backend all --sweep instructions</code></pre>
 <p>同じ計算・同じ結論・実行を伴わない計画・終了後の再検討を分けて検出します。合成データでの検出精度は、実ログへの一般化を意味しません。</p>
+<p>実測レポート: <a href="../../benchmarks/results/reasoning/20261206/report.html">2026-12-06 推論ベンチマーク報告</a></p>
 <p>反ループ指示と日本語出力指示は <code>configs/prompts/</code> にあり、OpenCode では <code>configs/reasoning-policy.json</code> の許可リストに一致する LM Studio / YASAKANI の Qwen4 にだけ追加されます。既定は無効です。詳細は <a href="../agents/reasoning_efficiency.md">@docs/agents/reasoning_efficiency.md</a>。</p>
 
 <h2>GPU 計算との共存</h2>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>local-llm 推論ベンチマーク報告</title>
+<style>
+:root{color-scheme:dark;--bg:#1f2223;--panel:#2a2e30;--text:#eceff1;--muted:#b7bec3;--line:#555;--link:#9eceff;--accent:#85d6bf}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Noto Sans JP",sans-serif;line-height:1.8}
+main{max-width:1080px;margin:0 auto;padding:2rem 1rem 4rem}
+h1,h2,h3{line-height:1.35} h2{margin-top:2.5rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+a{color:var(--link)} code{background:#363b3e;padding:.1em .3em;border-radius:3px}
+table{border-collapse:collapse;width:100%;margin:1rem 0;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:top}
+th{background:#34393c} .note{color:var(--muted)} .good{color:var(--accent)} .bad{color:#ff9b9b}
+.chart{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:.6rem 0}
+.grid{stroke:#444} .axis{fill:var(--muted);font-size:11px} .legend{font-size:12px}
+.lead{border-left:4px solid var(--accent);padding:.8rem 1rem;background:#293a36}
+</style></head><body><main>
+<h1>local-llm 推論ベンチマーク報告</h1>
+<p class="note">2026-12-06 / LM Studio Qwen4-35B-A3B Q4_K_M と YASAKANI Speed-Light 12GB v2</p>
+<p class="lead">YASAKANI は 5060 Ti 単体・単一リクエストで 512K まで動作した。LM Studio は 2GPU・4並列で Prefill が速く、YASAKANI は Decode が速い。現時点で通常運用の設定は変更しない。</p>
+
+<h2>Phase 1: GPU排他制御</h2>
+<table><thead><tr><th>ケース</th><th>結果</th><th>実測</th></tr></thead><tbody><tr><td>LM Studio推論中 → YASAKANI</td><td>PASS</td><td>YA待機、LM完了後に切替</td></tr><tr><td>YASAKANI推論中 → LM Studio</td><td>PASS</td><td>LM待機、YA完了後に切替</td></tr><tr><td>DRAINING / FIFO</td><td>PASS</td><td>resident draining=true、後続LMはYAの後</td></tr><tr><td>複数Agent同時要求</td><td>PASS</td><td>YASAKANI 3件、常駐最大1</td></tr><tr><td>キャンセル / 例外</td><td>PASS</td><td>Cancelled / 接続失敗後にリース解放</td></tr><tr><td>高優先度GPU計算</td><td>PASS</td><td>Preempted、計算後に復旧</td></tr><tr><td>孤立プロセス</td><td>PASS</td><td>adopt → 後続要求で解放</td></tr></tbody></table>
+<p class="note">最終連続実行は6/6 PASS。LM Studio は gpu-rm の cgroup 外で起動する必要がある。</p>
+
+<h2>Phase 2: 基本性能</h2>
+<h3>Prefill</h3><svg viewBox="0 0 760 300" role="img" class="chart"><line x1="62" y1="258.0" x2="740" y2="258.0" class="grid"/><text x="54" y="262.0" text-anchor="end" class="axis">0</text><line x1="62" y1="200.5" x2="740" y2="200.5" class="grid"/><text x="54" y="204.5" text-anchor="end" class="axis">1832</text><line x1="62" y1="143.0" x2="740" y2="143.0" class="grid"/><text x="54" y="147.0" text-anchor="end" class="axis">3664</text><line x1="62" y1="85.5" x2="740" y2="85.5" class="grid"/><text x="54" y="89.5" text-anchor="end" class="axis">5496</text><line x1="62" y1="28.0" x2="740" y2="28.0" class="grid"/><text x="54" y="32.0" text-anchor="end" class="axis">7328</text><text x="62.0" y="278" text-anchor="middle" class="axis">2,738</text><text x="740.0" y="278" text-anchor="middle" class="axis">506,540</text><polyline points="301.8,136.9 481.8,106.2 571.8,52.6 661.8,90.1" fill="none" stroke="#85d6bf" stroke-width="2.4"/><circle cx="301.8" cy="136.9" r="3" fill="#85d6bf"/><circle cx="481.8" cy="106.2" r="3" fill="#85d6bf"/><circle cx="571.8" cy="52.6" r="3" fill="#85d6bf"/><circle cx="661.8" cy="90.1" r="3" fill="#85d6bf"/><text x="70" y="42" class="legend" fill="#85d6bf">LM Studio Prefill</text><polyline points="62.0,155.3 203.6,173.6 383.1,189.1 473.1,195.9 563.1,203.4 650.0,212.0 740.0,222.8" fill="none" stroke="#9eceff" stroke-width="2.4"/><circle cx="62.0" cy="155.3" r="3" fill="#9eceff"/><circle cx="203.6" cy="173.6" r="3" fill="#9eceff"/><circle cx="383.1" cy="189.1" r="3" fill="#9eceff"/><circle cx="473.1" cy="195.9" r="3" fill="#9eceff"/><circle cx="563.1" cy="203.4" r="3" fill="#9eceff"/><circle cx="650.0" cy="212.0" r="3" fill="#9eceff"/><circle cx="740.0" cy="222.8" r="3" fill="#9eceff"/><text x="70" y="58" class="legend" fill="#9eceff">YASAKANI Prefill</text></svg>
+<h3>Decode</h3><svg viewBox="0 0 760 300" role="img" class="chart"><line x1="62" y1="258.0" x2="740" y2="258.0" class="grid"/><text x="54" y="262.0" text-anchor="end" class="axis">0</text><line x1="62" y1="200.5" x2="740" y2="200.5" class="grid"/><text x="54" y="204.5" text-anchor="end" class="axis">54</text><line x1="62" y1="143.0" x2="740" y2="143.0" class="grid"/><text x="54" y="147.0" text-anchor="end" class="axis">109</text><line x1="62" y1="85.5" x2="740" y2="85.5" class="grid"/><text x="54" y="89.5" text-anchor="end" class="axis">163</text><line x1="62" y1="28.0" x2="740" y2="28.0" class="grid"/><text x="54" y="32.0" text-anchor="end" class="axis">217</text><text x="62.0" y="278" text-anchor="middle" class="axis">2,738</text><text x="740.0" y="278" text-anchor="middle" class="axis">506,540</text><polyline points="301.8,191.1 481.8,222.0 571.8,235.6 661.8,245.2" fill="none" stroke="#85d6bf" stroke-width="2.4"/><circle cx="301.8" cy="191.1" r="3" fill="#85d6bf"/><circle cx="481.8" cy="222.0" r="3" fill="#85d6bf"/><circle cx="571.8" cy="235.6" r="3" fill="#85d6bf"/><circle cx="661.8" cy="245.2" r="3" fill="#85d6bf"/><text x="70" y="42" class="legend" fill="#85d6bf">LM Studio Decode</text><polyline points="62.0,73.3 203.6,52.6 383.1,122.4 473.1,74.2 563.1,132.6 650.0,147.5 740.0,169.3" fill="none" stroke="#9eceff" stroke-width="2.4"/><circle cx="62.0" cy="73.3" r="3" fill="#9eceff"/><circle cx="203.6" cy="52.6" r="3" fill="#9eceff"/><circle cx="383.1" cy="122.4" r="3" fill="#9eceff"/><circle cx="473.1" cy="74.2" r="3" fill="#9eceff"/><circle cx="563.1" cy="132.6" r="3" fill="#9eceff"/><circle cx="650.0" cy="147.5" r="3" fill="#9eceff"/><circle cx="740.0" cy="169.3" r="3" fill="#9eceff"/><text x="70" y="58" class="legend" fill="#9eceff">YASAKANI Decode</text></svg>
+<p class="note">LM Studio の値は 2026-12-05/06 の既存測定。YASAKANI は本日実測。プロンプト長は完全一致ではない。</p>
+<h3>1–4要求の合計スループット</h3><svg viewBox="0 0 760 280" role="img" class="chart"><line x1="52" y1="232.0" x2="740" y2="232.0" class="grid"/><text x="44" y="236.0" text-anchor="end" class="axis">0</text><line x1="52" y1="162.66666666666669" x2="740" y2="162.66666666666669" class="grid"/><text x="44" y="166.66666666666669" text-anchor="end" class="axis">71</text><line x1="52" y1="93.33333333333334" x2="740" y2="93.33333333333334" class="grid"/><text x="44" y="97.33333333333334" text-anchor="end" class="axis">142</text><line x1="52" y1="24.0" x2="740" y2="24.0" class="grid"/><text x="44" y="28.0" text-anchor="end" class="axis">213</text><rect x="86.4" y="150.5" width="36.5" height="81.5" fill="#9eceff"/><rect x="129.4" y="143.5" width="36.5" height="88.5" fill="#85d6bf"/><text x="129.4" y="252" text-anchor="middle" class="axis">1並列</text><rect x="258.4" y="107.9" width="36.5" height="124.1" fill="#9eceff"/><rect x="301.4" y="145.7" width="36.5" height="86.3" fill="#85d6bf"/><text x="301.4" y="252" text-anchor="middle" class="axis">2並列</text><rect x="430.4" y="80.9" width="36.5" height="151.1" fill="#9eceff"/><rect x="473.4" y="143.4" width="36.5" height="88.6" fill="#85d6bf"/><text x="473.4" y="252" text-anchor="middle" class="axis">3並列</text><rect x="602.4" y="51.1" width="36.5" height="180.9" fill="#9eceff"/><rect x="645.4" y="141.9" width="36.5" height="90.1" fill="#85d6bf"/><text x="645.4" y="252" text-anchor="middle" class="axis">4並列</text></svg>
+<p>YASAKANI は直列処理のため、4要求でも 92.5 tok/s。LM Studio 4並列は 185.6 tok/s で、YASAKANI は LM Studio の並列処理を上回らない。LM Studio 1並列 83.6 tok/s はわずかに上回る。</p>
+
+<h2>Phase 3: 思考ループ検出</h2>
+<table><thead><tr><th>指標</th><th>合成（調整用）</th><th>実ログ（最終評価）</th></tr></thead><tbody><tr><td>注釈区間</td><td>15</td><td>21</td></tr><tr><td>Recall</td><td>1.0</td><td>0.857</td></tr><tr><td>Precision</td><td>1.0</td><td>未確定（部分ラベル）</td></tr><tr><td>F1</td><td>1.0</td><td>0.923</td></tr><tr><td>正常ログFPR</td><td>0.000</td><td>0.0（正常6件）</td></tr><tr><td>注釈外候補</td><td>0</td><td>291</td></tr></tbody></table>
+<p>未検出3区間の原因は、記号式の計算、計画類似度の不足、数値アンカーの新規性である。実ログを見て閾値は変更していない。</p>
+
+<h2>Phase 4: 品質・指示・サンプリング</h2>
+<table><thead><tr><th>バックエンド</th><th>Coding</th><th>Math</th><th>Vision</th><th>Tool</th><th>Agent</th></tr></thead><tbody><tr><td>YASAKANI off</td><td>1.0</td><td>1.0</td><td>1.0</td><td>PASS</td><td>PASS 11.5s</td></tr><tr><td>YASAKANI high</td><td>1.0</td><td>1.0</td><td>1.0</td><td>PASS</td><td>未実施</td></tr><tr><td>LM Studio（過去）</td><td>1.0</td><td>1.0</td><td>1.0</td><td>未実施</td><td>未実施</td></tr></tbody></table>
+<h3>指示4条件（YASAKANI high、2ケース×3試行）</h3>
+<table><thead><tr><th>条件</th><th>正答率</th><th>ループ率</th><th>日本語文字比率</th><th>英字比率</th><th>自然さ代理</th></tr></thead><tbody><tr><td>none</td><td>1</td><td>0.167</td><td>0</td><td>1</td><td>0</td></tr><tr><td>anti-loop</td><td>1</td><td>0.167</td><td>0</td><td>1</td><td>0.1</td></tr><tr><td>japanese</td><td>1</td><td>0.167</td><td>0.525</td><td>0.475</td><td>0.671</td></tr><tr><td>both</td><td>1</td><td>0.333</td><td>0.592</td><td>0.409</td><td>0.701</td></tr></tbody></table>
+<h3>サンプリング本評価（2ケース×5試行）</h3>
+<table><thead><tr><th>設定</th><th>正答率</th><th>ループ率</th><th>平均秒</th><th>P95秒</th><th>思考トークン</th><th>冗長率</th></tr></thead><tbody><tr><td>B0</td><td>1</td><td>0.4</td><td>1.59</td><td>3.09</td><td>169.9</td><td>0.021</td></tr><tr><td>P2</td><td>1</td><td>0.3</td><td>1.51</td><td>3.51</td><td>146.7</td><td>0.021</td></tr><tr><td>R2</td><td>1</td><td>0.2</td><td>1.72</td><td>3.45</td><td>172.2</td><td>0.017</td></tr><tr><td>T1</td><td>1</td><td>0.1</td><td>1.53</td><td>3.13</td><td>159.6</td><td>0.003</td></tr></tbody></table>
+<p class="good">暫定候補: T1（temperature 0.85）はループ率0.1、正答率1.0。ただし2ケース×5試行であり、既定値にはしない。</p>
+<p class="bad">非推奨の暫定: P4（presence 1.5）と T3（temperature 1.15）は予備実験でループ率0.5。</p>
+
+<h2>ユースケース</h2>
+<table><thead><tr><th>用途</th><th>推奨</th><th>理由</th></tr></thead><tbody><tr><td>長文入力・2GPUを使いたい</td><td>LM Studio</td><td>Prefillが速く、4並列が使える</td></tr><tr><td>単一リクエストのDecode重視</td><td>YASAKANI</td><td>短〜中長文のDecodeが速い</td></tr><tr><td>512K近い長文</td><td>YASAKANI</td><td>506,540トークンでneedle正解</td></tr><tr><td>並列Agent</td><td>LM Studio</td><td>4並列の合計スループットが高い</td></tr><tr><td>GPU計算と共存</td><td>両方</td><td>GPU RMの排他とPreemptedを使用</td></tr></tbody></table>
+
+<h2>評価不足</h2>
+<ul>
+<li>LM Studioの同一セッション比較はCUDA0割当不足で未実施。</li>
+<li>Quality 16GB v2、DFlash2/Hybrid Lookup無効化は未実施。</li>
+<li>指示・サンプリングは2ケースのみで、Agent作業を代表しない。</li>
+<li>実ログのラベルは部分ラベルであり、Precisionは未確定。</li>
+<li>YASAKANIのlow/xhighは応答確認のみで、品質比較は未実施。</li>
+</ul>
+
+<h2>再現コマンド</h2>
+<pre><code>local-llm benchmark --suite reasoning-agent --backend yasakani --effort off
+local-llm benchmark --suite reasoning-efficiency --backend yasakani --effort high --sweep instructions --limit 2 --runs 3
+local-llm benchmark --suite reasoning-efficiency --backend yasakani --effort high --sweep sampling --limit 2 --runs 1
+python3 scripts/verify_phase1_exclusive.py</code></pre>
+<p class="note">生データ: benchmarks/results/20261206_phase1_exclusive.json、20261206_phase2_comparison.json、20261206_phase4_quality.json</p>
+</main></body></html>

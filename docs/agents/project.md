@@ -26,6 +26,7 @@
 | GPU RM ジョブ定義 |  configs/gpu-rm.toml  |
 | gpu-rm systemd ユニット |  configs/systemd/gpu-rm.service  （ ~/.config/systemd/user/gpu-rm.service  から symlink） |
 | 直接 API 既定値 |  configs/local-llm.toml  |
+| 受付プロキシ |  local-llm-proxy@lmstudio （1240） / local-llm-proxy@yasakani （8766） |
 | 推論ループ閾値 |  configs/reasoning-benchmark.toml  |
 | 指示文の正本 |  configs/prompts/  |
 | 指示の許可リスト |  configs/reasoning-policy.json  |
@@ -62,3 +63,4 @@ LM Studio のライブ設定（ ~/.lmstudio/settings.json  とモデル別設定
 - 直接 API と CLI: [@docs/agents/client.md](client.md)
 - ベンチマークと環境検証: [@docs/agents/benchmark.md](benchmark.md)
 - 推論ループ検出と reasoning-efficiency: [@docs/agents/reasoning_efficiency.md](reasoning_efficiency.md)
+- YASAKANI バックエンド: [@docs/agents/yasakani.md](yasakani.md)

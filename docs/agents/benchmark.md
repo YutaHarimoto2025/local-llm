@@ -28,9 +28,13 @@ bind し、 --unshare-all  でネットワーク・PID・IPC 等を分離し、�
     local-llm benchmark --suite reasoning-efficiency --backend all --quick
     local-llm benchmark --suite reasoning-efficiency --backend all --sweep sampling
     local-llm benchmark --suite reasoning-efficiency --backend all --sweep instructions
+    local-llm ask --backend yasakani --effort off "質問"
+    local-llm ask --backend lmstudio --effort high "質問"
 
 結果は  benchmarks/results/reasoning/YYYYMMDD/  に保存します。バックエンド定義は
  configs/local-llm.toml  を正本とし、GPU Resource Manager のリースを経由します。
+外部エージェントは 1240（LM Studio）または 8766（YASAKANI）の受付プロキシへ接続します。
+バックエンドの 1234 / 8790 は管理・診断用です。
 
 合成データによる検出器評価は小規模であり、実ログへの一般化を示しません。
   reasoning-agent  は sandbox の Agent 実行部が未実装のため、現状は明示的にエラーを返します。

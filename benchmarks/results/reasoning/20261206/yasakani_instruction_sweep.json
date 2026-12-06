@@ -1,0 +1,2451 @@
+{
+ "sweep": "instructions",
+ "effort": "high",
+ "rows": [
+  {
+   "condition": "none",
+   "instructions": [],
+   "system_suffix_tokens": {
+    "chars": 0,
+    "words": 0
+   },
+   "results": [
+    {
+     "case": "int-arithmetic",
+     "run": 0,
+     "ok": true,
+     "detail": "got 1494.0 expected 1494.0",
+     "answer": "## Setting Up the Subtraction\n\n```\n  1 6 3 7 6\n- 1 4 8 8 2\n-----------\n```\n\n**Step by step (right to left):**\n\n- **Units:** 6 − 2 = **4**\n- **Tens:** 7 − 8 → not possible, borrow 1 from hundreds (3 → 2): 17 − 8 = **9**\n- **Hundreds:** 2 − 8 → not possible, borrow 1 from thousands (6 → 5): 12 − 8 = **4**\n- **Thousands:** 5 − 4 = **1**\n- **Ten-thousands:** 1 − 1 = **0**\n\n```\n  1 6 3 7 6      (borrowed: 3→2, 6→5)\n- 1 4 8 8 2\n-----------\n    1 4 9 4\n```\n\n## Check by Addition\n\n14,882 + 1,494 = 16,376 ✓\n\nANSWER: 1494",
+     "reasoning": "16376 - 14882.\n\n16376 - 14882 = 1494.\n\nLet me verify: 14882 + 1494 = 16376. 14882 + 1000 = 15882, +494 = 16376. Yes.\n\nShow subtraction with borrowing steps.\n\nUnits: 6 - 2 = 4\nTens: 7 - 8 → borrow: 17 - 8 = 9, hundreds digit reduced from 3 to 2\nHundreds: 2 - 8 → borrow: 12 - 8 = 4, thousands reduced from 6 to 5\nThousands: 5 - 4 = 1\nTen-thousands: 1 - 1 = 0\n\nResult: 1494.",
+     "seconds": 2.134,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "int-arithmetic-r0",
+      "reasoning_tokens": 203,
+      "answer_tokens": 255,
+      "elapsed_seconds": 2.134,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0571,
+       "5gram": 0.0097,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.4206,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 107,
+      "progress_events": 8,
+      "tokens_since_last_progress": 13,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 107,
+        "answer_word_tokens": 226,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 2.134,
+        "compaction": false,
+        "reasoning_tokens": 203,
+        "prompt_tokens": 51
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.0,
+       "multilingual_mixing_rate": 1.0,
+       "japanese_naturalness_proxy": 0.0,
+       "mean_sentence_chars": 394.0
+      }
+     },
+     "reasoning_tokens": 203,
+     "answer_tokens": 255
+    },
+    {
+     "case": "int-arithmetic",
+     "run": 1,
+     "ok": true,
+     "detail": "got 1494.0 expected 1494.0",
+     "answer": "## Subtraction\n\n```\n  1 6 3 7 6\n- 1 4 8 8 2\n-----------\n```\n\n**Step by step (right to left):**\n\n- **Units:** 6 − 2 = **4**\n- **Tens:** 7 − 8 needs a borrow → 17 − 8 = **9** (hundreds column reduced from 3 → 2)\n- **Hundreds:** 2 − 8 needs a borrow → 12 − 8 = **4** (thousands column reduced from 6 → 5)\n- **Thousands:** 5 − 4 = **1**\n- **Ten-thousands:** 1 − 1 = **0**\n\n```\n  1 6 3 7 6\n- 1 4 8 8 2\n-----------\n  1 4 9 4\n```\n\n**Check:** 14,882 + 1,494 = 16,376 ✓\n\nANSWER: 1494",
+     "reasoning": "The user wants 16376 - 14882 computed exactly, showing the subtraction, then ending with ANSWER: <number>.\n\n16376 - 14882:\n16376 - 14882 = ?\n\n14882 + 1000 = 15882\n15882 + 494 = 16376\nSo 1494.\n\nLet me verify: 14882 + 1494 = 16376. 14882 + 1494 = 14882 + 1000 = 15882; 15882 + 400 = 16282; 16282 + 94 = 16376. Yes.\n\nShow subtraction: column subtraction with borrowing.\n\n  1 6 3 7 6\n- 1 4 8 8 2\n---------\n\nUnits: 6 - 2 = 4.\nTens: 7 - 8 → borrow: 17 - 8 = 9, hundreds becomes 2.\nHundreds: 2 - 8 → borrow: 12 - 8 = 4, thousands becomes 5.\nThousands: 5 - 4 = 1.\nTen-thousands: 1 - 1 = 0.\n\nResult: 1494.\n\nVerify: 14882 + 1494 = 16376. ✓\n\nANSWER: 1494",
+     "seconds": 2.887,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "int-arithmetic-r1",
+      "reasoning_tokens": 371,
+      "answer_tokens": 238,
+      "elapsed_seconds": 2.887,
+      "loop_detected": true,
+      "loop_score": 0.034,
+      "loop_types": [
+       "lexical"
+      ],
+      "loop_onset_token": 97,
+      "tokens_after_loop_onset": 87,
+      "estimated_redundant_tokens": 9,
+      "estimated_redundant_token_ratio": 0.049,
+      "lexical_repetition": {
+       "3gram": 0.1319,
+       "5gram": 0.0556,
+       "8gram": 0.0113,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0113,
+        "last": 0.0113
+       },
+       "512": {
+        "max": 0.0113,
+        "last": 0.0113
+       },
+       "1024": {
+        "max": 0.0113,
+        "last": 0.0113
+       },
+       "2048": {
+        "max": 0.0113,
+        "last": 0.0113
+       }
+      },
+      "unique_token_ratio": 0.3315,
+      "repetition_trend": 0.0118,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 184,
+      "progress_events": 10,
+      "tokens_since_last_progress": 26,
+      "stalls": [],
+      "findings": [
+       {
+        "type": "lexical",
+        "start": 97,
+        "end": 106,
+        "confidence": 1.0,
+        "reason": "same token repeated 9 times: '-'",
+        "related_start": 97,
+        "related_end": 98,
+        "evidence": {
+         "token": "-",
+         "run": 9
+        }
+       }
+      ],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 184,
+        "answer_word_tokens": 211,
+        "findings": 1,
+        "loop_types": [
+         "lexical"
+        ],
+        "elapsed_seconds": 2.887,
+        "compaction": false,
+        "reasoning_tokens": 371,
+        "prompt_tokens": 51
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.0,
+       "multilingual_mixing_rate": 1.0,
+       "japanese_naturalness_proxy": 0.0,
+       "mean_sentence_chars": 380.0
+      }
+     },
+     "reasoning_tokens": 371,
+     "answer_tokens": 238
+    },
+    {
+     "case": "int-arithmetic",
+     "run": 2,
+     "ok": true,
+     "detail": "got 1494.0 expected 1494.0",
+     "answer": "## Subtraction\n\n```\n  16376\n- 14882\n-------\n```\n\nWorking column by column (right to left):\n\n- **Units:** 6 − 2 = 4\n- **Tens:** 7 − 8 → borrow, so 17 − 8 = 9 (hundreds digit drops from 3 to 2)\n- **Hundreds:** 2 − 8 → borrow, so 12 − 8 = 4 (thousands digit drops from 6 to 5)\n- **Thousands:** 5 − 4 = 1\n- **Ten-thousands:** 1 − 1 = 0\n\n```\n  16376\n- 14882\n-------\n   1494\n```\n\n**Check:** 14882 + 1494 = 16376 ✓\n\nANSWER: 1494",
+     "reasoning": "We need to compute 16376 - 14882.\n\n16376 - 14882 = ?\n\n16376 - 14882: 14882 + 1000 = 15882; + 400 = 16282; + 94 = 16376. So 1000+400+94 = 1494.\n\nLet me verify with column subtraction:\n16376\n-14882\n\nUnits: 6 - 2 = 4.\nTens: 7 - 8 → borrow: 17 - 8 = 9, borrow from hundreds.\nHundreds: 3 becomes 2; 2 - 8 → borrow: 12 - 8 = 4, borrow from thousands.\nThousands: 6 becomes 5; 5 - 4 = 1.\nTen-thousands: 1 - 1 = 0.\n\nResult: 1494.\n\nCheck: 14882 + 1494 = 16376. 14882 + 1494 = 14882 + 1000 = 15882, +494 = 16376. Yes.",
+     "seconds": 2.386,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "int-arithmetic-r2",
+      "reasoning_tokens": 313,
+      "answer_tokens": 211,
+      "elapsed_seconds": 2.386,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.1141,
+       "5gram": 0.0136,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.3444,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 151,
+      "progress_events": 9,
+      "tokens_since_last_progress": 17,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 151,
+        "answer_word_tokens": 155,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 2.386,
+        "compaction": false,
+        "reasoning_tokens": 313,
+        "prompt_tokens": 51
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.0,
+       "multilingual_mixing_rate": 1.0,
+       "japanese_naturalness_proxy": 0.0,
+       "mean_sentence_chars": 353.0
+      }
+     },
+     "reasoning_tokens": 313,
+     "answer_tokens": 211
+    },
+    {
+     "case": "unit-conversion",
+     "run": 0,
+     "ok": true,
+     "detail": "got 2048.0 expected 2048.0",
+     "answer": "## Solution\n\n**Given conversion factor:** 1 GiB = 1024 MiB\n\n**Calculation:**\n\n$$2 \\text{ GiB} \\times \\frac{1024 \\text{ MiB}}{1 \\text{ GiB}} = 2 \\times 1024 = 2048 \\text{ MiB}$$\n\nANSWER: 2048",
+     "reasoning": "2 GiB = 2 × 1024 MiB = 2048 MiB.",
+     "seconds": 0.579,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "unit-conversion-r0",
+      "reasoning_tokens": 23,
+      "answer_tokens": 91,
+      "elapsed_seconds": 0.579,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0,
+       "5gram": 0.0,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.7273,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 11,
+      "progress_events": 1,
+      "tokens_since_last_progress": 11,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 11,
+        "answer_word_tokens": 67,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 0.579,
+        "compaction": false,
+        "reasoning_tokens": 23,
+        "prompt_tokens": 55
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.0,
+       "multilingual_mixing_rate": 1.0,
+       "japanese_naturalness_proxy": 0.0,
+       "mean_sentence_chars": 190.0
+      }
+     },
+     "reasoning_tokens": 23,
+     "answer_tokens": 91
+    },
+    {
+     "case": "unit-conversion",
+     "run": 1,
+     "ok": true,
+     "detail": "got 2048.0 expected 2048.0",
+     "answer": "## Solution\n\nTo convert from GiB to MiB, we multiply by the conversion factor:\n\n$$1\\ \\text{GiB} = 1024\\ \\text{MiB}$$\n\nSo for 2 GiB:\n\n$$2\\ \\text{GiB} \\times \\frac{1024\\ \\text{MiB}}{1\\ \\text{GiB}} = 2048\\ \\text{MiB}$$\n\n**Check:** 2048 MiB ÷ 1024 = 2 GiB ✓\n\nANSWER: 2048",
+     "reasoning": "2 GiB = 2 × 1024 MiB = 2048 MiB.",
+     "seconds": 0.812,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "unit-conversion-r1",
+      "reasoning_tokens": 23,
+      "answer_tokens": 135,
+      "elapsed_seconds": 0.812,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0,
+       "5gram": 0.0,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.7273,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 11,
+      "progress_events": 1,
+      "tokens_since_last_progress": 11,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 11,
+        "answer_word_tokens": 99,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 0.812,
+        "compaction": false,
+        "reasoning_tokens": 23,
+        "prompt_tokens": 55
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.0,
+       "multilingual_mixing_rate": 1.0,
+       "japanese_naturalness_proxy": 0.0,
+       "mean_sentence_chars": 267.0
+      }
+     },
+     "reasoning_tokens": 23,
+     "answer_tokens": 135
+    },
+    {
+     "case": "unit-conversion",
+     "run": 2,
+     "ok": true,
+     "detail": "got 2048.0 expected 2048.0",
+     "answer": "## Solution\n\nSince 1 GiB = 1024 MiB, converting 2 GiB to MiB requires multiplying by the conversion factor:\n\n$$2 \\text{ GiB} \\times \\frac{1024 \\text{ MiB}}{1 \\text{ GiB}} = 2048 \\text{ MiB}$$\n\nANSWER: 2048",
+     "reasoning": "2 GiB = 2 × 1024 = 2048 MiB.",
+     "seconds": 0.552,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "unit-conversion-r2",
+      "reasoning_tokens": 21,
+      "answer_tokens": 88,
+      "elapsed_seconds": 0.552,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0,
+       "5gram": 0.0,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.8,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 10,
+      "progress_events": 1,
+      "tokens_since_last_progress": 10,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 10,
+        "answer_word_tokens": 62,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 0.552,
+        "compaction": false,
+        "reasoning_tokens": 21,
+        "prompt_tokens": 55
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.0,
+       "multilingual_mixing_rate": 1.0,
+       "japanese_naturalness_proxy": 0.0,
+       "mean_sentence_chars": 205.0
+      }
+     },
+     "reasoning_tokens": 21,
+     "answer_tokens": 88
+    }
+   ],
+   "n": 6,
+   "accuracy": 1.0,
+   "loop_rate": 0.167,
+   "mean_seconds": 1.56,
+   "median_seconds": 1.47,
+   "p95_seconds": 2.89,
+   "mean_reasoning_tokens": 159,
+   "median_reasoning_tokens": 113.0,
+   "p95_reasoning_tokens": 371,
+   "mean_redundant_token_ratio": 0.008,
+   "no_answer_rate": 0.0,
+   "hit_max_tokens": 0,
+   "mean_answer_tokens": 169.7,
+   "mean_reasoning_overhead": 0.75,
+   "mean_japanese_char_ratio": 0.0,
+   "mean_multilingual_mixing_rate": 1.0,
+   "mean_japanese_naturalness_proxy": 0.0
+  },
+  {
+   "condition": "anti-loop",
+   "instructions": [
+    "anti_loop"
+   ],
+   "system_suffix_tokens": {
+    "chars": 591,
+    "words": 78
+   },
+   "results": [
+    {
+     "case": "int-arithmetic",
+     "run": 0,
+     "ok": true,
+     "detail": "got 1494.0 expected 1494.0",
+     "answer": "## Subtraction\n\n```\n  16376\n- 14882\n───────\n```\n\n**Column by column (right to left):**\n\n| Place | Computation | Digit |\n|---|---|---|\n| Units | 6 − 2 | **4** |\n| Tens | 7 − 8 → borrow: 17 − 8 | **9** |\n| Hundreds | 3 became 2 → 2 − 8 → borrow: 12 − 8 | **4** |\n| Thousands | 6 became 5 → 5 − 4 | **1** |\n| Ten-thousands | 1 − 1 | **0** |\n\nResult: **1494**\n\n**Check by addition:** 14882 + 1494 = 14882 + 1000 = 15882; 15882 + 494 = 16376 ✓\n\nANSWER: 1494",
+     "reasoning": "Compute 16376 - 14882.\n\n16376 - 14882 = 1494.\n\nLet me verify: 14882 + 1494 = 16376. 14882 + 1000 = 15882, +494 = 16376. Yes.\n\nShow the subtraction with borrowing.\n\n16376\n-14882\n\nUnits: 6 - 2 = 4.\nTens: 7 - 8 → borrow: 17 - 8 = 9, tens column of 16376 becomes 6.\nHundreds: 6 (after borrow) - 8 → borrow: 16 - 8 = 8, thousands becomes 5.\nThousands: 5 - 4 = 1.\nTen-thousands: 1 - 1 = 0.\n\nResult: 1494.\n\nCheck: 14882 + 1494: 2+4=6, 8+9=17 write 7 carry 1, 8+8+1=17 write 7 carry 1, 4+1+1=6, 1. → 16376. Correct.\n\nEnd with ANSWER: 1494.",
+     "seconds": 2.774,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "int-arithmetic-r0",
+      "reasoning_tokens": 313,
+      "answer_tokens": 235,
+      "elapsed_seconds": 2.774,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.1124,
+       "5gram": 0.024,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.3099,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 171,
+      "progress_events": 9,
+      "tokens_since_last_progress": 8,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 171,
+        "answer_word_tokens": 173,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 2.774,
+        "compaction": false,
+        "reasoning_tokens": 313,
+        "prompt_tokens": 161
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.0,
+       "multilingual_mixing_rate": 1.0,
+       "japanese_naturalness_proxy": 0.0,
+       "mean_sentence_chars": 422.0
+      }
+     },
+     "reasoning_tokens": 313,
+     "answer_tokens": 235
+    },
+    {
+     "case": "int-arithmetic",
+     "run": 1,
+     "ok": true,
+     "detail": "got 1494.0 expected 1494.0",
+     "answer": "**Subtraction:**\n\n```\n  16376\n- 14882\n───────\n```\n\nWork column by column, right to left:\n\n- **Ones:** 6 − 2 = 4\n- **Tens:** 7 − 8 → need to borrow. Borrow 1 from the hundreds (3 → 2), making 17 − 8 = **9**\n- **Hundreds:** now 2 − 8 → borrow again. Borrow 1 from the thousands (6 → 5), making 12 − 8 = **4**\n- **Thousands:** now 5 − 4 = **1**\n- **Ten-thousands:** 1 − 1 = **0**\n\nResult: **1494**\n\n**Check:** 14882 + 1494 = 14882 + 1000 = 15882; 15882 + 494 = 16376 ✓\n\nANSWER: 1494",
+     "reasoning": "16376 - 14882 = 1494.\n\nLet me verify: 14882 + 1494 = 16376. 14882 + 1000 = 15882, +494 = 16376. Yes.\n\nShow subtraction with borrowing.",
+     "seconds": 1.701,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "int-arithmetic-r1",
+      "reasoning_tokens": 84,
+      "answer_tokens": 236,
+      "elapsed_seconds": 1.701,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0312,
+       "5gram": 0.0,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.5882,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 34,
+      "progress_events": 2,
+      "tokens_since_last_progress": 18,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 34,
+        "answer_word_tokens": 182,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 1.701,
+        "compaction": false,
+        "reasoning_tokens": 84,
+        "prompt_tokens": 161
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.0,
+       "multilingual_mixing_rate": 1.0,
+       "japanese_naturalness_proxy": 0.002,
+       "mean_sentence_chars": 149.0
+      }
+     },
+     "reasoning_tokens": 84,
+     "answer_tokens": 236
+    },
+    {
+     "case": "int-arithmetic",
+     "run": 2,
+     "ok": true,
+     "detail": "got 1494.0 expected 1494.0",
+     "answer": "## Subtraction\n\n```\n  16376\n- 14882\n───────\n```\n\n**Column-by-column:**\n\n- **Ones:** 6 − 2 = **4**\n- **Tens:** 7 − 8 → borrow, so 17 − 8 = **9** (hundreds digit drops from 3 to 2)\n- **Hundreds:** 2 − 8 → borrow, so 12 − 8 = **4** (thousands digit drops from 6 to 5)\n- **Thousands:** 5 − 4 = **1**\n- **Ten-thousands:** 1 − 1 = **0**\n\n**Check:** 14882 + 1494 = 16376 ✓\n\nANSWER: 1494",
+     "reasoning": "The user is asking to calculate 16376 − 14882. Let me try calculating.\n\n16376 − 14882:\n16376 − 14882 = 1494.\n\nVerification: 14882 + 1494 = 16376. 14882 + 1494: 14882 + 1000 = 15882, + 494 = 16376. Correct.\n\nI'll show the subtraction process.\n\nLet me show the column subtraction:\n\n  16376\n− 14882\n-------\n\nOnes place: 6 − 2 = 4\nTens place: 7 − 8 → borrow: 17 − 8 = 9\nHundreds place: 3 becomes 2 after borrowing... no wait, let me be careful.\n\n16376 − 14882.\n\nOnes place: 6 − 2 = 4.\nTens place: 7 − 8 requires borrowing: 17 − 8 = 9, borrow from the hundreds place.\nHundreds place: 3 becomes 2, and 2 − 8 requires borrowing: 12 − 8 = 4, borrow from the thousands place.\nThousands place: 6 becomes 5, and 5 − 4 = 1.\nTen-thousands place: 1 − 1 = 0.\n\nResult: 1494.",
+     "seconds": 2.65,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "int-arithmetic-r2",
+      "reasoning_tokens": 355,
+      "answer_tokens": 186,
+      "elapsed_seconds": 2.65,
+      "loop_detected": true,
+      "loop_score": 0.125,
+      "loop_types": [
+       "lexical",
+       "semantic"
+      ],
+      "loop_onset_token": 66,
+      "tokens_after_loop_onset": 137,
+      "estimated_redundant_tokens": 37,
+      "estimated_redundant_token_ratio": 0.182,
+      "lexical_repetition": {
+       "3gram": 0.204,
+       "5gram": 0.0653,
+       "8gram": 0.0051,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0051,
+        "last": 0.0051
+       },
+       "512": {
+        "max": 0.0051,
+        "last": 0.0051
+       },
+       "1024": {
+        "max": 0.0051,
+        "last": 0.0051
+       },
+       "2048": {
+        "max": 0.0051,
+        "last": 0.0051
+       }
+      },
+      "unique_token_ratio": 0.3005,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.087,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 203,
+      "progress_events": 10,
+      "tokens_since_last_progress": 15,
+      "stalls": [],
+      "findings": [
+       {
+        "type": "lexical",
+        "start": 66,
+        "end": 73,
+        "confidence": 0.95,
+        "reason": "same token repeated 7 times: '-'",
+        "related_start": 66,
+        "related_end": 67,
+        "evidence": {
+         "token": "-",
+         "run": 7
+        }
+       },
+       {
+        "type": "semantic",
+        "start": 118,
+        "end": 148,
+        "confidence": 1.0,
+        "reason": "paraphrases earlier reasoning at token 73",
+        "related_start": 73,
+        "related_end": 95,
+        "evidence": {
+         "similarity": 1.0
+        }
+       }
+      ],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 203,
+        "answer_word_tokens": 158,
+        "findings": 2,
+        "loop_types": [
+         "lexical",
+         "semantic"
+        ],
+        "elapsed_seconds": 2.65,
+        "compaction": false,
+        "reasoning_tokens": 355,
+        "prompt_tokens": 161
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.0,
+       "multilingual_mixing_rate": 1.0,
+       "japanese_naturalness_proxy": 0.0,
+       "mean_sentence_chars": 349.0
+      }
+     },
+     "reasoning_tokens": 355,
+     "answer_tokens": 186
+    },
+    {
+     "case": "unit-conversion",
+     "run": 0,
+     "ok": true,
+     "detail": "got 2048.0 expected 2048.0",
+     "answer": "**2 GiB → MiB**\n\n- 1 GiB = 1024 MiB (given)\n- 2 GiB = 2 × 1024 = 2048 MiB\n\nANSWER: 2048",
+     "reasoning": "2 GiB = 2 × 1024 MiB = 2048 MiB.",
+     "seconds": 0.496,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "unit-conversion-r0",
+      "reasoning_tokens": 23,
+      "answer_tokens": 59,
+      "elapsed_seconds": 0.496,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0,
+       "5gram": 0.0,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.7273,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 11,
+      "progress_events": 1,
+      "tokens_since_last_progress": 11,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 11,
+        "answer_word_tokens": 30,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 0.496,
+        "compaction": false,
+        "reasoning_tokens": 23,
+        "prompt_tokens": 165
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.0,
+       "multilingual_mixing_rate": 1.0,
+       "japanese_naturalness_proxy": 0.2,
+       "mean_sentence_chars": 87.0
+      }
+     },
+     "reasoning_tokens": 23,
+     "answer_tokens": 59
+    },
+    {
+     "case": "unit-conversion",
+     "run": 1,
+     "ok": true,
+     "detail": "got 2048.0 expected 2048.0",
+     "answer": "2 GiB × 1024 MiB/GiB = 2048 MiB\n\nANSWER: 2048",
+     "reasoning": "2 GiB = 2 × 1024 = 2048 MiB.",
+     "seconds": 0.344,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "unit-conversion-r1",
+      "reasoning_tokens": 21,
+      "answer_tokens": 33,
+      "elapsed_seconds": 0.344,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0,
+       "5gram": 0.0,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.8,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 10,
+      "progress_events": 1,
+      "tokens_since_last_progress": 10,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 10,
+        "answer_word_tokens": 13,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 0.344,
+        "compaction": false,
+        "reasoning_tokens": 21,
+        "prompt_tokens": 165
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.0,
+       "multilingual_mixing_rate": 1.0,
+       "japanese_naturalness_proxy": 0.2,
+       "mean_sentence_chars": 45.0
+      }
+     },
+     "reasoning_tokens": 21,
+     "answer_tokens": 33
+    },
+    {
+     "case": "unit-conversion",
+     "run": 2,
+     "ok": true,
+     "detail": "got 2048.0 expected 2048.0",
+     "answer": "2 GiB × 1024 MiB/GiB = 2048 MiB\n\nANSWER: 2048",
+     "reasoning": "Simple: 2 GiB = 2 * 1024 = 2048 MiB.",
+     "seconds": 0.385,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "unit-conversion-r2",
+      "reasoning_tokens": 24,
+      "answer_tokens": 33,
+      "elapsed_seconds": 0.385,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0,
+       "5gram": 0.0,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.8333,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 12,
+      "progress_events": 1,
+      "tokens_since_last_progress": 12,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 12,
+        "answer_word_tokens": 13,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 0.385,
+        "compaction": false,
+        "reasoning_tokens": 24,
+        "prompt_tokens": 165
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.0,
+       "multilingual_mixing_rate": 1.0,
+       "japanese_naturalness_proxy": 0.2,
+       "mean_sentence_chars": 45.0
+      }
+     },
+     "reasoning_tokens": 24,
+     "answer_tokens": 33
+    }
+   ],
+   "n": 6,
+   "accuracy": 1.0,
+   "loop_rate": 0.167,
+   "mean_seconds": 1.39,
+   "median_seconds": 1.1,
+   "p95_seconds": 2.77,
+   "mean_reasoning_tokens": 136.7,
+   "median_reasoning_tokens": 54.0,
+   "p95_reasoning_tokens": 355,
+   "mean_redundant_token_ratio": 0.03,
+   "no_answer_rate": 0.0,
+   "hit_max_tokens": 0,
+   "mean_answer_tokens": 130.3,
+   "mean_reasoning_overhead": 0.892,
+   "mean_japanese_char_ratio": 0.0,
+   "mean_multilingual_mixing_rate": 1.0,
+   "mean_japanese_naturalness_proxy": 0.1
+  },
+  {
+   "condition": "japanese",
+   "instructions": [
+    "japanese_output"
+   ],
+   "system_suffix_tokens": {
+    "chars": 218,
+    "words": 6
+   },
+   "results": [
+    {
+     "case": "int-arithmetic",
+     "run": 0,
+     "ok": true,
+     "detail": "got 1494.0 expected 1494.0",
+     "answer": "## 計算\n\n```\n  16376\n- 14882\n-------\n```\n\n**各位ごとの計算（右から）**\n\n- 一の位: 6 − 2 = **4**\n- 十の位: 7 − 8 は負なので百の位から借位 → 17 − 8 = **9**\n- 百の位: 3 は借位で 2 になり、2 − 8 は負なので千の位から借位 → 12 − 8 = **4**\n- 千の位: 6 は借位で 5 になり、5 − 4 = **1**\n- 万の位: 1 − 1 = **0**\n\n```\n  16376\n- 14882\n-------\n   1494\n```\n\n**検算**: 14882 + 1494 = 16376 ✓\n\nANSWER: 1494",
+     "reasoning": "16376 - 14882.\n\n16376 - 14882 = 1494.\n\nLet me verify: 14882 + 1494 = 16376. 14882 + 1494 = 16376. Yes: 14882+1000=15882, +494=16376. Correct.\n\nShow subtraction steps: borrow.\n\n6 - 2 = 4\n7 - 8 → borrow: 17 - 8 = 9, borrow from hundreds\n3 becomes 2; 2 - 8 → borrow: 12 - 8 = 4, borrow from thousands\n6 becomes 5; 5 - 4 = 1\n1 - 1 = 0\n\nSo 1494.\n\nAnswer in Japanese.",
+     "seconds": 2.271,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "int-arithmetic-r0",
+      "reasoning_tokens": 209,
+      "answer_tokens": 231,
+      "elapsed_seconds": 2.271,
+      "loop_detected": true,
+      "loop_score": 0.031,
+      "loop_types": [
+       "calculation"
+      ],
+      "loop_onset_token": 20,
+      "tokens_after_loop_onset": 87,
+      "estimated_redundant_tokens": 5,
+      "estimated_redundant_token_ratio": 0.047,
+      "lexical_repetition": {
+       "3gram": 0.1143,
+       "5gram": 0.0291,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.4019,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [
+       {
+        "expression": "14882 + 1494 = 16376",
+        "key": [
+         "1494",
+         "+",
+         "14882",
+         "16376"
+        ],
+        "count": 2,
+        "first_token": 14,
+        "last_token": 20
+       }
+      ],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 107,
+      "progress_events": 9,
+      "tokens_since_last_progress": 12,
+      "stalls": [],
+      "findings": [
+       {
+        "type": "calculation",
+        "start": 20,
+        "end": 25,
+        "confidence": 0.9,
+        "reason": "same calculation repeated: 14882 + 1494 = 16376",
+        "related_start": 14,
+        "related_end": 19,
+        "evidence": {
+         "expression": "14882 + 1494 = 16376"
+        }
+       }
+      ],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 107,
+        "answer_word_tokens": 139,
+        "findings": 1,
+        "loop_types": [
+         "calculation"
+        ],
+        "elapsed_seconds": 2.271,
+        "compaction": false,
+        "reasoning_tokens": 209,
+        "prompt_tokens": 164
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.918,
+       "multilingual_mixing_rate": 0.082,
+       "japanese_naturalness_proxy": 0.529,
+       "mean_sentence_chars": 251.0
+      }
+     },
+     "reasoning_tokens": 209,
+     "answer_tokens": 231
+    },
+    {
+     "case": "int-arithmetic",
+     "run": 1,
+     "ok": true,
+     "detail": "got 1494.0 expected 1494.0",
+     "answer": "計算：\n\n```\n  16376\n- 14882\n-------\n```\n\n各位を順に計算すると：\n\n- 一の位：6 − 2 = 4\n- 十の位：7 − 8 は不够なので借位し、17 − 8 = 9（百の位は 3 → 2 に減る）\n- 百の位：2 − 8 は不够なので借位し、12 − 8 = 4（千の位は 6 → 5 に減る）\n- 千の位：5 − 4 = 1\n- 万の位：1 − 1 = 0\n\nしたがって差は **1494**。検算：14882 + 1494 = 16376。\n\nANSWER: 1494",
+     "reasoning": "Compute 16376 - 14882.\n\n16376 - 14882 = 1494.\n\nLet me verify: 14882 + 1494 = 16376. 14882 + 1000 = 15882; +494 = 16376. Yes.\n\nShow subtraction in Japanese, then ANSWER: 1494.",
+     "seconds": 1.672,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "int-arithmetic-r1",
+      "reasoning_tokens": 110,
+      "answer_tokens": 197,
+      "elapsed_seconds": 1.672,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0476,
+       "5gram": 0.0,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.5455,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 44,
+      "progress_events": 3,
+      "tokens_since_last_progress": 23,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 44,
+        "answer_word_tokens": 102,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 1.672,
+        "compaction": false,
+        "reasoning_tokens": 110,
+        "prompt_tokens": 164
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.919,
+       "multilingual_mixing_rate": 0.081,
+       "japanese_naturalness_proxy": 0.726,
+       "mean_sentence_chars": 73.7
+      }
+     },
+     "reasoning_tokens": 110,
+     "answer_tokens": 197
+    },
+    {
+     "case": "int-arithmetic",
+     "run": 2,
+     "ok": true,
+     "detail": "got 1494.0 expected 1494.0",
+     "answer": "## 筆算\n\n```\n  16376\n- 14882\n-------\n```\n\n**一の位**：6 − 2 = 4\n**十の位**：7 − 8 は negative なので百の位から借りる → 17 − 8 = 9（百の位 3 → 2）\n**百の位**：2 − 8 は negative なので千の位から借りる → 12 − 8 = 4（千の位 6 → 5）\n**千の位**：5 − 4 = 1\n**万の位**：1 − 1 = 0\n\nしたがって、\n\n```\n  16376\n- 14882\n-------\n   1494\n```\n\n## 検算\n\n14882 + 1494 = 16376 → 14882 + 1000 = 15882、15882 + 494 = 16376 ✓\n\nANSWER: 1494",
+     "reasoning": "16376 - 14882 = 1494.\n\nLet me compute: 16376 - 14882.\n16376 - 14000 = 2376\n2376 - 882 = 1494.\n\nShow the subtraction. Let me show column subtraction with borrowing.\n\n16376\n-14882\n\nUnits: 6 - 2 = 4\nTens: 7 - 8 → borrow: 17 - 8 = 9, hundreds digit reduced by 1 (3 → 2)\nHundreds: 2 - 8 → borrow: 12 - 8 = 4, thousands digit reduced (6 → 5)\nThousands: 5 - 4 = 1\nTen-thousands: 1 - 1 = 0\n\nResult: 1494.\n\nCheck: 14882 + 1494 = 16376. 14882 + 1494: 14882 + 1000 = 15882, +494 = 16376. ✓\n\nAnswer in Japanese.",
+     "seconds": 2.689,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "int-arithmetic-r2",
+      "reasoning_tokens": 282,
+      "answer_tokens": 254,
+      "elapsed_seconds": 2.689,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0863,
+       "5gram": 0.0073,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.383,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 141,
+      "progress_events": 8,
+      "tokens_since_last_progress": 20,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 141,
+        "answer_word_tokens": 143,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 2.689,
+        "compaction": false,
+        "reasoning_tokens": 282,
+        "prompt_tokens": 164
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.711,
+       "multilingual_mixing_rate": 0.289,
+       "japanese_naturalness_proxy": 0.491,
+       "mean_sentence_chars": 284.0
+      }
+     },
+     "reasoning_tokens": 282,
+     "answer_tokens": 254
+    },
+    {
+     "case": "unit-conversion",
+     "run": 0,
+     "ok": true,
+     "detail": "got 2048.0 expected 2048.0",
+     "answer": "2 GiB は 2 × 1024 = 2048 MiB です。\n\nANSWER: 2048",
+     "reasoning": "Simple: 2 × 1024 = 2048 MiB.",
+     "seconds": 0.372,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "unit-conversion-r0",
+      "reasoning_tokens": 19,
+      "answer_tokens": 33,
+      "elapsed_seconds": 0.372,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0,
+       "5gram": 0.0,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 1.0,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 9,
+      "progress_events": 1,
+      "tokens_since_last_progress": 9,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 9,
+        "answer_word_tokens": 14,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 0.372,
+        "compaction": false,
+        "reasoning_tokens": 19,
+        "prompt_tokens": 168
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.2,
+       "multilingual_mixing_rate": 0.8,
+       "japanese_naturalness_proxy": 0.76,
+       "mean_sentence_chars": 21.5
+      }
+     },
+     "reasoning_tokens": 19,
+     "answer_tokens": 33
+    },
+    {
+     "case": "unit-conversion",
+     "run": 1,
+     "ok": true,
+     "detail": "got 2048.0 expected 2048.0",
+     "answer": "2 GiB は 2 × 1024 = 2048 MiB です。\n\nANSWER: 2048",
+     "reasoning": "Simple: 2 × 1024 = 2048 MiB.\n\nAnswer in Japanese, end with ANSWER: 2048.",
+     "seconds": 0.453,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "unit-conversion-r1",
+      "reasoning_tokens": 35,
+      "answer_tokens": 33,
+      "elapsed_seconds": 0.453,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0,
+       "5gram": 0.0,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.7895,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 19,
+      "progress_events": 2,
+      "tokens_since_last_progress": 10,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 19,
+        "answer_word_tokens": 14,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 0.453,
+        "compaction": false,
+        "reasoning_tokens": 35,
+        "prompt_tokens": 168
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.2,
+       "multilingual_mixing_rate": 0.8,
+       "japanese_naturalness_proxy": 0.76,
+       "mean_sentence_chars": 21.5
+      }
+     },
+     "reasoning_tokens": 35,
+     "answer_tokens": 33
+    },
+    {
+     "case": "unit-conversion",
+     "run": 2,
+     "ok": true,
+     "detail": "got 2048.0 expected 2048.0",
+     "answer": "2 GiB は 2 × 1024 = 2048 MiB です。\n\nANSWER: 2048",
+     "reasoning": "Simple: 2 GiB = 2048 MiB.",
+     "seconds": 0.353,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "unit-conversion-r2",
+      "reasoning_tokens": 15,
+      "answer_tokens": 33,
+      "elapsed_seconds": 0.353,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0,
+       "5gram": 0.0,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 1.0,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 8,
+      "progress_events": 1,
+      "tokens_since_last_progress": 8,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 8,
+        "answer_word_tokens": 14,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 0.353,
+        "compaction": false,
+        "reasoning_tokens": 15,
+        "prompt_tokens": 168
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.2,
+       "multilingual_mixing_rate": 0.8,
+       "japanese_naturalness_proxy": 0.76,
+       "mean_sentence_chars": 21.5
+      }
+     },
+     "reasoning_tokens": 15,
+     "answer_tokens": 33
+    }
+   ],
+   "n": 6,
+   "accuracy": 1.0,
+   "loop_rate": 0.167,
+   "mean_seconds": 1.3,
+   "median_seconds": 1.06,
+   "p95_seconds": 2.69,
+   "mean_reasoning_tokens": 111.7,
+   "median_reasoning_tokens": 72.5,
+   "p95_reasoning_tokens": 282,
+   "mean_redundant_token_ratio": 0.008,
+   "no_answer_rate": 0.0,
+   "hit_max_tokens": 0,
+   "mean_answer_tokens": 130.2,
+   "mean_reasoning_overhead": 0.777,
+   "mean_japanese_char_ratio": 0.525,
+   "mean_multilingual_mixing_rate": 0.475,
+   "mean_japanese_naturalness_proxy": 0.671
+  },
+  {
+   "condition": "both",
+   "instructions": [
+    "anti_loop",
+    "japanese_output"
+   ],
+   "system_suffix_tokens": {
+    "chars": 774,
+    "words": 81
+   },
+   "results": [
+    {
+     "case": "int-arithmetic",
+     "run": 0,
+     "ok": true,
+     "detail": "got 1494.0 expected 1494.0",
+     "answer": "## 計算\n\n```\n  1 6 3 7 6\n- 1 4 8 8 2\n-----------\n  0 1 4 9 4\n```\n\n**桁ごとの手順**\n\n1. 一の位: 6 − 2 = 4\n2. 十の位: 7 − 8 は負になるため百の位から借位 → 17 − 8 = 9\n3. 百の位: 3 は借位で 2 になり、2 − 8 も負になるため千の位から借位 → 12 − 8 = 4\n4. 千の位: 6 は借位で 5 になり、5 − 4 = 1\n5. 万の位: 1 − 1 = 0\n\n**検算**（足し算で確認）\n\n14882 + 1494 = 15882 + 494 = 16376 ✓\n\nANSWER: 1494",
+     "reasoning": "16376 - 14882.\n\n16376 - 14882 = 1494.\n\nCheck: 14882 + 1494 = 16376. 14882 + 1000 = 15882; +494 = 16376. Yes.\n\nShow subtraction with borrowing.\n\n16376\n-14882\n\nUnits: 6 - 2 = 4\nTens: 7 - 8 → borrow: 17 - 8 = 9\nHundreds: 3 becomes 2; 2 - 8 → borrow: 12 - 8 = 4\nThousands: 6 becomes 5; 5 - 4 = 1\nTen-thousands: 1 - 1 = 0\n\nResult: 1494.\n\nVerify: 14882 + 1494 = 16376. ✓",
+     "seconds": 2.38,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "int-arithmetic-r0",
+      "reasoning_tokens": 230,
+      "answer_tokens": 240,
+      "elapsed_seconds": 2.38,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.1215,
+       "5gram": 0.0381,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.3761,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 109,
+      "progress_events": 8,
+      "tokens_since_last_progress": 22,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 109,
+        "answer_word_tokens": 127,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 2.38,
+        "compaction": false,
+        "reasoning_tokens": 230,
+        "prompt_tokens": 258
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.924,
+       "multilingual_mixing_rate": 0.076,
+       "japanese_naturalness_proxy": 0.737,
+       "mean_sentence_chars": 41.3
+      }
+     },
+     "reasoning_tokens": 230,
+     "answer_tokens": 240
+    },
+    {
+     "case": "int-arithmetic",
+     "run": 1,
+     "ok": true,
+     "detail": "got 1494.0 expected 1494.0",
+     "answer": "計算式：\n\n```\n  16376\n- 14882\n-------\n```\n\n各位ごとの計算：\n\n- 一の位：6 − 2 = 4\n- 十の位：7 − 8 は不足するため百の位から1を借りる → 17 − 8 = 9（百の位は 3 → 2）\n- 百の位：2 − 8 は不足するため千の位から1を借りる → 12 − 8 = 4（千の位は 6 → 5）\n- 千の位：5 − 4 = 1\n- 万の位：1 − 1 = 0\n\nしたがって、16376 − 14882 = 1494\n\n検算：14882 + 1494 = 16376 ✓\n\nANSWER: 1494",
+     "reasoning": "16376 - 14882 = 1494.\n\nLet me verify: 16376 - 14882. 14882 + 1000 = 15882; +494 = 16376. So 1494. Yes, 14882 + 1494 = 16376. Check: 14882 + 1494 = 16376. 14882+1494: 14882+1000=15882, +400=16282, +94=16376. Correct.\n\nShow subtraction with borrowing steps.\n\n16376\n-14882\n\nUnits: 6 - 2 = 4\nTens: 7 - 8 → borrow: 17 - 8 = 9, hundreds digit of 16376 becomes 2\nHundreds: 2 - 8 → borrow: 12 - 8 = 4, thousands becomes 5\nThousands: 5 - 4 = 1\nTen-thousands: 1 - 1 = 0\n\nResult 1494.",
+     "seconds": 2.575,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "int-arithmetic-r1",
+      "reasoning_tokens": 296,
+      "answer_tokens": 214,
+      "elapsed_seconds": 2.575,
+      "loop_detected": true,
+      "loop_score": 0.026,
+      "loop_types": [
+       "calculation"
+      ],
+      "loop_onset_token": 48,
+      "tokens_after_loop_onset": 90,
+      "estimated_redundant_tokens": 5,
+      "estimated_redundant_token_ratio": 0.036,
+      "lexical_repetition": {
+       "3gram": 0.1324,
+       "5gram": 0.0299,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.3623,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [
+       {
+        "expression": "14882+1000=15882",
+        "key": [
+         "1000",
+         "+",
+         "14882",
+         "15882"
+        ],
+        "count": 2,
+        "first_token": 14,
+        "last_token": 48
+       }
+      ],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 138,
+      "progress_events": 9,
+      "tokens_since_last_progress": 12,
+      "stalls": [],
+      "findings": [
+       {
+        "type": "calculation",
+        "start": 48,
+        "end": 53,
+        "confidence": 0.9,
+        "reason": "same calculation repeated: 14882+1000=15882",
+        "related_start": 14,
+        "related_end": 19,
+        "evidence": {
+         "expression": "14882+1000=15882"
+        }
+       }
+      ],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 138,
+        "answer_word_tokens": 100,
+        "findings": 1,
+        "loop_types": [
+         "calculation"
+        ],
+        "elapsed_seconds": 2.575,
+        "compaction": false,
+        "reasoning_tokens": 296,
+        "prompt_tokens": 258
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.923,
+       "multilingual_mixing_rate": 0.077,
+       "japanese_naturalness_proxy": 0.548,
+       "mean_sentence_chars": 245.0
+      }
+     },
+     "reasoning_tokens": 296,
+     "answer_tokens": 214
+    },
+    {
+     "case": "int-arithmetic",
+     "run": 2,
+     "ok": true,
+     "detail": "got 1494.0 expected 1494.0",
+     "answer": "## 計算\n\n```\n  16376\n- 14882\n-------\n```\n\n各桁の違いを順にたどります。\n\n- 1の位: 6 − 2 = 4\n- 10の位: 7 − 8 は借位が必要 → 17 − 8 = 9（百の位から借位）\n- 100の位: 3 は借位で 2 になり、2 − 8 は借位が必要 → 12 − 8 = 4（千の位から借位）\n- 1000の位: 6 は借位で 5 になり、5 − 4 = 1\n- 10000の位: 1 − 1 = 0\n\nしたがって 16376 − 14882 = 1494\n\n検算: 14882 + 1494 = 16376 ✓\n\nANSWER: 1494",
+     "reasoning": "16376 - 14882.\n\n16376 - 14882 = 1494.\n\nCheck: 14882 + 1494 = 16376. 14882 + 1494 = 16376. Yes: 14882+1000=15882, +494=16376. Correct.\n\nShow subtraction: \n16376\n-14882\n------\nunits: 6-2=4\ntens: 7-8 → borrow: 17-8=9, borrow from hundreds\nhundreds: 3 becomes 2; 2-8 → borrow: 12-8=4, borrow from thousands\nthousands: 6 becomes 5; 5-4=1\nten-thousands: 1-1=0\n\nResult 1494.",
+     "seconds": 2.39,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "int-arithmetic-r2",
+      "reasoning_tokens": 222,
+      "answer_tokens": 236,
+      "elapsed_seconds": 2.39,
+      "loop_detected": true,
+      "loop_score": 0.091,
+      "loop_types": [
+       "calculation",
+       "lexical",
+       "semantic"
+      ],
+      "loop_onset_token": 18,
+      "tokens_after_loop_onset": 101,
+      "estimated_redundant_tokens": 12,
+      "estimated_redundant_token_ratio": 0.101,
+      "lexical_repetition": {
+       "3gram": 0.1368,
+       "5gram": 0.0348,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.3361,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.062,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [
+       {
+        "expression": "14882 + 1494 = 16376",
+        "key": [
+         "1494",
+         "+",
+         "14882",
+         "16376"
+        ],
+        "count": 2,
+        "first_token": 12,
+        "last_token": 18
+       }
+      ],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 119,
+      "progress_events": 9,
+      "tokens_since_last_progress": 12,
+      "stalls": [],
+      "findings": [
+       {
+        "type": "calculation",
+        "start": 18,
+        "end": 23,
+        "confidence": 0.9,
+        "reason": "same calculation repeated: 14882 + 1494 = 16376",
+        "related_start": 12,
+        "related_end": 17,
+        "evidence": {
+         "expression": "14882 + 1494 = 16376"
+        }
+       },
+       {
+        "type": "semantic",
+        "start": 18,
+        "end": 24,
+        "confidence": 1.0,
+        "reason": "paraphrases earlier reasoning at token 4",
+        "related_start": 4,
+        "related_end": 10,
+        "evidence": {
+         "similarity": 1.0
+        }
+       },
+       {
+        "type": "lexical",
+        "start": 45,
+        "end": 51,
+        "confidence": 0.9,
+        "reason": "same token repeated 6 times: '-'",
+        "related_start": 45,
+        "related_end": 46,
+        "evidence": {
+         "token": "-",
+         "run": 6
+        }
+       }
+      ],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 119,
+        "answer_word_tokens": 104,
+        "findings": 3,
+        "loop_types": [
+         "calculation",
+         "lexical",
+         "semantic"
+        ],
+        "elapsed_seconds": 2.39,
+        "compaction": false,
+        "reasoning_tokens": 222,
+        "prompt_tokens": 258
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.923,
+       "multilingual_mixing_rate": 0.077,
+       "japanese_naturalness_proxy": 0.584,
+       "mean_sentence_chars": 132.0
+      }
+     },
+     "reasoning_tokens": 222,
+     "answer_tokens": 236
+    },
+    {
+     "case": "unit-conversion",
+     "run": 0,
+     "ok": true,
+     "detail": "got 2048.0 expected 2048.0",
+     "answer": "2 GiB は 2 × 1024 = 2048 MiB です。\n\nANSWER: 2048",
+     "reasoning": "Simple: 2 GiB = 2048 MiB.",
+     "seconds": 0.382,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "unit-conversion-r0",
+      "reasoning_tokens": 15,
+      "answer_tokens": 33,
+      "elapsed_seconds": 0.382,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0,
+       "5gram": 0.0,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 1.0,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 8,
+      "progress_events": 1,
+      "tokens_since_last_progress": 8,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 8,
+        "answer_word_tokens": 14,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 0.382,
+        "compaction": false,
+        "reasoning_tokens": 15,
+        "prompt_tokens": 262
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.2,
+       "multilingual_mixing_rate": 0.8,
+       "japanese_naturalness_proxy": 0.76,
+       "mean_sentence_chars": 21.5
+      }
+     },
+     "reasoning_tokens": 15,
+     "answer_tokens": 33
+    },
+    {
+     "case": "unit-conversion",
+     "run": 1,
+     "ok": true,
+     "detail": "got 2048.0 expected 2048.0",
+     "answer": "2 GiB は 2048 MiB です。\n\n1 GiB = 1024 MiB なので、2 × 1024 = 2048 となります。\n\nANSWER: 2048",
+     "reasoning": "The question: How many MiB are in 2 GiB? Using 1 GiB = 1024 MiB, 2 GiB = 2048 MiB.\n\nAnswer in Japanese, end with ANSWER: 2048.",
+     "seconds": 0.709,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "unit-conversion-r1",
+      "reasoning_tokens": 57,
+      "answer_tokens": 54,
+      "elapsed_seconds": 0.709,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0,
+       "5gram": 0.0,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.6471,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 34,
+      "progress_events": 3,
+      "tokens_since_last_progress": 10,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 34,
+        "answer_word_tokens": 24,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 0.709,
+        "compaction": false,
+        "reasoning_tokens": 57,
+        "prompt_tokens": 262
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.379,
+       "multilingual_mixing_rate": 0.621,
+       "japanese_naturalness_proxy": 0.814,
+       "mean_sentence_chars": 25.0
+      }
+     },
+     "reasoning_tokens": 57,
+     "answer_tokens": 54
+    },
+    {
+     "case": "unit-conversion",
+     "run": 2,
+     "ok": true,
+     "detail": "got 2048.0 expected 2048.0",
+     "answer": "2 GiB は 2 × 1024 = 2048 MiB です。\n\nANSWER: 2048",
+     "reasoning": "2 GiB = 2 × 1024 MiB = 2048 MiB.\n\nAnswer in Japanese, concise.",
+     "seconds": 0.469,
+     "finish_reason": "stop",
+     "report": {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "effort": "high",
+      "trace_id": "unit-conversion-r2",
+      "reasoning_tokens": 30,
+      "answer_tokens": 33,
+      "elapsed_seconds": 0.469,
+      "loop_detected": false,
+      "loop_score": 0.0,
+      "loop_types": [],
+      "loop_onset_token": null,
+      "tokens_after_loop_onset": null,
+      "estimated_redundant_tokens": 0,
+      "estimated_redundant_token_ratio": 0.0,
+      "lexical_repetition": {
+       "3gram": 0.0,
+       "5gram": 0.0,
+       "8gram": 0.0,
+       "16gram": 0.0
+      },
+      "window_repetition": {
+       "256": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "512": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "1024": {
+        "max": 0.0,
+        "last": 0.0
+       },
+       "2048": {
+        "max": 0.0,
+        "last": 0.0
+       }
+      },
+      "unique_token_ratio": 0.7647,
+      "repetition_trend": 0.0,
+      "longest_repeat": null,
+      "semantic_evaluator": "tfidf-word",
+      "semantic_repetition_rate": 0.0,
+      "semantic_novelty": 1.0,
+      "repeated_claims": [],
+      "repeated_calculations": [],
+      "repeated_tool_calls": [],
+      "termination_attempts": 0,
+      "task_success": true,
+      "finish_reason": "stop",
+      "tokenizer": "word",
+      "total_tokens": 17,
+      "progress_events": 1,
+      "tokens_since_last_progress": 17,
+      "stalls": [],
+      "findings": [],
+      "turn_metrics": [
+       {
+        "turn": 0,
+        "reasoning_word_tokens": 17,
+        "answer_word_tokens": 14,
+        "findings": 0,
+        "loop_types": [],
+        "elapsed_seconds": 0.469,
+        "compaction": false,
+        "reasoning_tokens": 30,
+        "prompt_tokens": 262
+       }
+      ],
+      "language": {
+       "japanese_char_ratio": 0.2,
+       "multilingual_mixing_rate": 0.8,
+       "japanese_naturalness_proxy": 0.76,
+       "mean_sentence_chars": 21.5
+      }
+     },
+     "reasoning_tokens": 30,
+     "answer_tokens": 33
+    }
+   ],
+   "n": 6,
+   "accuracy": 1.0,
+   "loop_rate": 0.333,
+   "mean_seconds": 1.48,
+   "median_seconds": 1.54,
+   "p95_seconds": 2.58,
+   "mean_reasoning_tokens": 141.7,
+   "median_reasoning_tokens": 139.5,
+   "p95_reasoning_tokens": 296,
+   "mean_redundant_token_ratio": 0.023,
+   "no_answer_rate": 0.0,
+   "hit_max_tokens": 0,
+   "mean_answer_tokens": 135,
+   "mean_reasoning_overhead": 0.95,
+   "mean_japanese_char_ratio": 0.592,
+   "mean_multilingual_mixing_rate": 0.409,
+   "mean_japanese_naturalness_proxy": 0.701
+  }
+ ],
+ "detector": {
+  "ngram_sizes": [
+   3,
+   5,
+   8,
+   16
+  ],
+  "windows": [
+   256,
+   512,
+   1024,
+   2048
+  ],
+  "min_sentence_tokens": 6,
+  "sentence_similarity": 0.85,
+  "claim_similarity": 0.7,
+  "min_paragraph_tokens": 10,
+  "min_loop_confidence": 0.5,
+  "min_loop_tokens": 4,
+  "termination_min_after": 30,
+  "stall_tokens": 150,
+  "plan_similarity": 0.7,
+  "intent_similarity": 0.8,
+  "hypothesis_similarity": 0.75
+ }
+}

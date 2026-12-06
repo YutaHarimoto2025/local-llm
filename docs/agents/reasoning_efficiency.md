@@ -206,6 +206,10 @@ OpenCode V2 では  ctx.session.hook("context")  の  event.system  に追記す
 - 同一システム内で 2 回フックが走っても重複しない。
 - YASAKANI は同じ許可リストに入れているが、ライブのモデルリクエストでは未確認である。
 
+## 実測レポート
+
+  benchmarks/results/reasoning/20261206/report.html  に、Phase 1–4のグラフ付きHTML報告を保存しています。
+
 ## 安全制御
 
 - Python 側のベンチマークは GPU Resource Manager のリース内で実行する。
