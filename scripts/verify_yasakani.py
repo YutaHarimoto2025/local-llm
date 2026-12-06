@@ -19,8 +19,8 @@ import urllib.request
 import zlib
 from pathlib import Path
 
-BASE = "http://127.0.0.1:8765"
-MODEL = "qwen4-35b-a3b"
+BASE = "http://127.0.0.1:8790"
+MODEL = "qwen4-yasakani"
 RESULTS: list[tuple[str, bool, str]] = []
 
 
@@ -94,7 +94,7 @@ def text() -> str:
 
 
 def japanese() -> str:
-    body = chat("Pythonのリスト内包表記を日本語で1文説明して。", max_tokens=160, temperature=0.7)
+    body = chat("Pythonのリスト内包表記を日本語で1文説明して。", max_tokens=600, temperature=0.7)
     content = body["choices"][0]["message"].get("content") or ""
     kana = sum(1 for ch in content if "ぁ" <= ch <= "ゞ" or "ァ" <= ch <= "ヾ")
     if kana < 5:

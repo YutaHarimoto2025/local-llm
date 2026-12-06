@@ -4,7 +4,7 @@ After=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=%h/opt/yasakani-0.6.6/.venv/bin/yasakani serve --model-dir %h/models/qwen4-yasakani --dll %h/opt/yasakani-0.6.6/build/bin/libyskn_qwen4.so --device 1 --max-ctx 524288 --port 8765 --ple-mode q4_pinned
+ExecStart=%h/opt/yasakani-0.6.6/.venv/bin/python %h/workspace/local-llm/scripts/yasakani_serve.py serve --model-dir %h/models/qwen4-yasakani --dll %h/opt/yasakani-0.6.6/build/bin/libyskn_qwen4.so --device 1 --max-ctx 524288 --port 8790 --ple-mode q4_pinned
 # Restart=no: a crashed server must not reload the model while GPU compute runs.
 Restart=no
 TimeoutStopSec=60

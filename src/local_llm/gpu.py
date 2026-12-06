@@ -75,6 +75,7 @@ class GpuManagerClient:
         except ResourceUnavailable:
             return False
         return any(
-            lease.get("job") == "gpu-compute" and lease.get("state") == "active"
+            lease.get("job") == "gpu-compute"
+            and lease.get("state") in ("reserved", "active")
             for lease in status.get("leases", [])
         )

@@ -6,7 +6,7 @@ import threading
 import time
 import uuid
 from dataclasses import dataclass, field
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 
 from .config import Config, load_config
 from .gpus import GpuProvider, GpuSnapshot
@@ -41,6 +41,7 @@ class Lease:
             "vram_mb": {str(k): v for k, v in self.vram_mb.items()},
             "state": self.state,
             "adopted": self.adopted,
+            "shared": self.shared,
             "group": self.group,
             "resident": self.resident,
             "releasable": self.releasable,
@@ -224,6 +225,7 @@ class Manager:
         count: int | None = None,
         vram: int | list[int] | None = None,
         timeout: float | None = None,
+        register: Callable[[Waiter], None] | None = None,
     ) -> Lease:
         with self._lock:
             self._maybe_reload()
@@ -232,8 +234,15 @@ class Manager:
             waiter.seq = self._seq
             self._waiters.append(waiter)
 
+        if register is not None:
+            register(waiter)
         deadline = None if timeout is None else time.monotonic() + timeout
         while True:
+            if waiter.cancelled:
+                with self._lock:
+                    if waiter in self._waiters:
+                        self._waiters.remove(waiter)
+                raise RuntimeError(f"{job}: cancelled while waiting for capacity")
             self.dispatch_once()
             remaining = None if deadline is None else deadline - time.monotonic()
             wait = 0.3 if remaining is None else min(0.3, max(0.0, remaining))
@@ -279,6 +288,8 @@ class Manager:
                 if self._blocked_behind(waiter) or self._group_blocked(waiter):
                     continue
                 if self._join_shared(waiter):
+                    continue
+                if self._group_peer_active(waiter) or self._recent_group_release(waiter):
                     continue
                 combo = self._fit(waiter, free)
                 if combo is None:
@@ -404,6 +415,33 @@ class Manager:
             and (before is None or w.seq < before)
         ]
 
+    def _group_peer_active(self, waiter: Waiter) -> bool:
+        """Do not admit a second model while its exclusive-group peer is live."""
+        if waiter.group is None:
+            return False
+        return any(
+            lease.group == waiter.group
+            and lease.job != waiter.job
+            and lease.state in ("reserved", "active", "evicting")
+            for lease in self._leases.values()
+        )
+
+    def _recent_group_release(self, waiter: Waiter, seconds: float = 2.0) -> bool:
+        """Give a JIT backend a moment to be adopted after its last lease."""
+        if waiter.group is None:
+            return False
+        now = time.monotonic()
+        for job in self._config.jobs:
+            if job == waiter.job:
+                continue
+            spec = self._config.jobs[job]
+            if spec.group != waiter.group:
+                continue
+            released = self._idle_since.get(job)
+            if released is not None and now - released < seconds:
+                return True
+        return False
+
     def _blocked_behind(self, waiter: Waiter) -> bool:
         """FIFO inside a group: an older peer waiter goes first.
 
@@ -478,20 +516,57 @@ class Manager:
     # --- external state ----------------------------------------------
     def poll_external(self, loaded_models: set[str] | None = None) -> None:
         """Adopt models a backend loaded without a lease (JIT load, resident server)."""
+        loaded: dict[str, set[str]] = {}
+        for name, adapter in self._adapters.items():
+            probe = getattr(adapter, "loaded", None)
+            if probe is None:
+                continue
+            try:
+                loaded[name] = set(probe())
+            except Exception:
+                loaded[name] = set()
+        if loaded_models is not None:
+            loaded["lmstudio"] = set(loaded_models)
+        lmstudio = self._adapters.get("lmstudio")
+        orphans = getattr(lmstudio, "orphaned", lambda: [])() if lmstudio is not None else []
         with self._lock:
             self._maybe_reload()
-            loaded: dict[str, set[str]] = {}
-            for name, adapter in self._adapters.items():
-                probe = getattr(adapter, "loaded", None)
-                if probe is None:
+            for job in list(self._blocked):
+                spec = self._config.jobs.get(job)
+                if spec is None:
+                    self._blocked.discard(job)
                     continue
-                try:
-                    loaded[name] = set(probe())
-                except Exception:
-                    loaded[name] = set()
-            if loaded_models is not None:
-                loaded["lmstudio"] = set(loaded_models)
-
+                if any(lease.job == job for lease in self._leases.values()):
+                    continue
+                if spec.model not in loaded.get(spec.adapter, set()):
+                    self._blocked.discard(job)
+            if orphans:
+                spec = next(
+                    (job for job in self._config.jobs.values() if job.adapter == "lmstudio"),
+                    None,
+                )
+                if spec is not None and not any(
+                    lease.job == spec.name for lease in self._leases.values()
+                ):
+                    # Keep this adopted lease through the cleanup below; the
+                    # API reports no model even though the process holds VRAM.
+                    loaded.setdefault("lmstudio", set()).add(spec.model)
+                    lease_id = f"adopt-{spec.name}"
+                    self._leases[lease_id] = Lease(
+                        id=lease_id,
+                        job=spec.name,
+                        adapter=spec.adapter,
+                        priority=spec.priority,
+                        preemptible=spec.preemptible,
+                        gpus=spec.gpus,
+                        vram_mb={gpu: spec.requirement(gpu) for gpu in spec.gpus},
+                        model=spec.model,
+                        state="active",
+                        adopted=True,
+                        shared=spec.shared,
+                        group=spec.group,
+                        resident=True,
+                    )
             for spec in self._config.jobs.values():
                 models = loaded.get(spec.adapter)
                 if models is None or not spec.model or spec.model not in models:
@@ -518,10 +593,15 @@ class Manager:
                     group=spec.group,
                     resident=True,
                 )
+            busy = self._busy_jobs()
             for lease in list(self._leases.values()):
                 if not lease.resident or not lease.model:
                     continue
                 if lease.model in loaded.get(lease.adapter, set()):
+                    continue
+                if lease.job in busy:
+                    # A request still owns the resident model. Do not drop the
+                    # marker just because the API briefly reports "loading".
                     continue
                 self._leases.pop(lease.id, None)
                 self._blocked.discard(lease.job)

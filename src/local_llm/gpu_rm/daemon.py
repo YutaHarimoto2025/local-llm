@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import select
 import socket
 import socketserver
 import sys
@@ -36,16 +37,40 @@ class Handler(socketserver.StreamRequestHandler):
             return
 
         if op == "acquire":
-            try:
-                lease = manager.acquire(
-                    job=request["job"],
-                    gpus=tuple(request["gpus"]) if request.get("gpus") is not None else None,
-                    count=request.get("gpu_count"),
-                    vram=request.get("vram"),
-                    timeout=request.get("timeout"),
-                )
-            except Exception as exc:
-                self._send({"ok": False, "error": str(exc)})
+            waiter_box: dict[str, Any] = {}
+            outcome: dict[str, Any] = {}
+            finished = threading.Event()
+
+            def run() -> None:
+                try:
+                    outcome["lease"] = manager.acquire(
+                        job=request["job"],
+                        gpus=tuple(request["gpus"]) if request.get("gpus") is not None else None,
+                        count=request.get("gpu_count"),
+                        vram=request.get("vram"),
+                        timeout=request.get("timeout"),
+                        register=lambda waiter: waiter_box.setdefault("waiter", waiter),
+                    )
+                except Exception as exc:  # noqa: BLE001 - reported to the caller
+                    outcome["error"] = str(exc)
+                finally:
+                    finished.set()
+
+            worker = threading.Thread(target=run, daemon=True)
+            worker.start()
+            # A client that gives up closes its socket: drop the waiter instead
+            # of leaving a ghost in the queue.
+            while not finished.wait(0.25):
+                if self._client_gone():
+                    waiter = waiter_box.get("waiter")
+                    if waiter is not None:
+                        waiter.cancelled = True
+                    finished.wait(5.0)
+                    break
+
+            lease = outcome.get("lease")
+            if lease is None:
+                self._send({"ok": False, "error": outcome.get("error", "no lease")})
                 return
             if request.get("load"):
                 try:
@@ -66,6 +91,15 @@ class Handler(socketserver.StreamRequestHandler):
             return
 
         self._send({"ok": False, "error": f"unknown op: {op}"})
+
+    def _client_gone(self) -> bool:
+        try:
+            ready, _, _ = select.select([self.connection], [], [], 0)
+            if not ready:
+                return False
+            return self.connection.recv(1, socket.MSG_PEEK) == b""
+        except OSError:
+            return True
 
     def _send(self, payload: dict[str, Any]) -> None:
         self.wfile.write((json.dumps(payload) + "\n").encode())

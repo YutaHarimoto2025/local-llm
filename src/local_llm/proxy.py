@@ -18,6 +18,14 @@ from .client import LocalLLMClient
 _HOP_HEADERS = {"host", "content-length", "connection", "transfer-encoding", "accept-encoding"}
 
 
+def upstream_url(base: str, path: str) -> str:
+    """Map a client path to the backend without doubling the /v1 prefix."""
+    if path == "/v1" or path.startswith("/v1/"):
+        return base + path[3:]
+    root = base[:-3] if base.endswith("/v1") else base
+    return root + path
+
+
 class _Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -43,7 +51,7 @@ class _Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(length) if length else None
         headers = {k: v for k, v in self.headers.items() if k.lower() not in _HOP_HEADERS}
         request = urllib.request.Request(
-            self._upstream + self.path, data=body, headers=headers, method=method
+            upstream_url(self._upstream, self.path), data=body, headers=headers, method=method
         )
         manager = self._client.gpu
         backend = self._client.backend

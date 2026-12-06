@@ -29,6 +29,9 @@ class FakeAdapter:
     def loaded(self) -> set[str]:
         return set(self.models)
 
+    def orphaned(self) -> list[dict[str, object]]:
+        return list(getattr(self, "orphans", []))
+
     def suspend(self, lease) -> None:
         self.suspended.append(lease.id)
         for gpu in lease.gpus:
@@ -135,6 +138,32 @@ def make_group_manager(used: dict[int, int]) -> tuple[Manager, FakeProvider, Fak
     return manager, provider, lm, ya
 
 
+def test_lmstudio_orphan_detection(monkeypatch) -> None:
+    from local_llm.gpu_rm import adapters
+
+    adapter = adapters.LmStudioAdapter()
+    monkeypatch.setattr(adapter, "_api_loaded", lambda: set())
+    monkeypatch.setattr(
+        adapters,
+        "_lmstudio_servers",
+        lambda: [(123, "/home/x/.lmstudio/extensions/llama-server --model m")],
+    )
+    monkeypatch.setattr(adapters.subprocess, "check_output", lambda *a, **k: "60\n")
+    orphans = adapter.orphaned()
+    assert orphans and orphans[0]["pid"] == 123
+    assert orphans[0]["age_s"] == 60.0
+
+
+def test_orphaned_backend_is_adopted_then_evicted() -> None:
+    manager, provider, lm, _ = make_group_manager({0: 15000})
+    lm.orphans = [{"pid": 123, "age_s": 60}]
+    manager.poll_external()
+    assert any(l["resident"] for l in manager.status()["leases"])
+    lease = manager.acquire("ya", timeout=3)
+    assert lease.job == "ya"
+    assert lm.suspended
+
+
 def test_equal_priority_peer_is_unloaded_when_idle() -> None:
     manager, provider, lm, _ = make_group_manager({0: 15000})
     lm.models = {"m"}
@@ -210,4 +239,25 @@ def _swallow(fn) -> None:
     except TimeoutError:
         pass
 
+def test_cancelled_waiter_leaves_the_queue() -> None:
+    manager, provider, lm, _ = make_group_manager({0: 15000})
+    lm.models = {"m"}
+    manager.poll_external()
+    running = manager.acquire("lm", timeout=2)
+    box: dict[str, object] = {}
 
+    def run() -> None:
+        try:
+            manager.acquire('ya', timeout=10, register=lambda w: box.setdefault('waiter', w))
+        except RuntimeError as exc:
+            box['error'] = str(exc)
+
+    thread = threading.Thread(target=run)
+    thread.start()
+    time.sleep(0.4)
+    assert manager.status()['waiters'], 'the waiter should be queued'
+    box['waiter'].cancelled = True  # type: ignore[union-attr]
+    thread.join(5)
+    assert "cancelled" in str(box.get("error"))
+    assert not manager.status()['waiters']
+    manager.release(running.id)

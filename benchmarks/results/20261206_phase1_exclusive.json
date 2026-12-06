@@ -1,0 +1,138 @@
+{
+ "results": [
+  {
+   "case": "lm_to_ya_during_inference",
+   "ok": true,
+   "detail": {
+    "queued_ya": true,
+    "queued_lm": true,
+    "draining": true,
+    "results": {
+     "lm1": {
+      "ok": true,
+      "chars": 10142,
+      "finish": "length",
+      "seconds": 21.86,
+      "start": 112348.831669402,
+      "end": 112370.689875184
+     },
+     "ya": {
+      "ok": true,
+      "chars": 3,
+      "finish": "stop",
+      "seconds": 34.12,
+      "start": 112350.8319599,
+      "end": 112384.953366393
+     },
+     "lm2": {
+      "ok": true,
+      "chars": 38,
+      "finish": "stop",
+      "seconds": 106.79,
+      "start": 112351.832291429,
+      "end": 112458.621385577
+     }
+    }
+   }
+  },
+  {
+   "case": "ya_to_lm_during_inference",
+   "ok": true,
+   "detail": {
+    "queued_lm": true,
+    "results": {
+     "ya1": {
+      "ok": true,
+      "chars": 1226,
+      "finish": "stop",
+      "seconds": 16.94,
+      "start": 112458.621629266,
+      "end": 112475.557493768
+     },
+     "lm": {
+      "ok": true,
+      "chars": 46,
+      "finish": "stop",
+      "seconds": 88.61,
+      "start": 112460.622204527,
+      "end": 112549.233591747
+     }
+    }
+   }
+  },
+  {
+   "case": "multi_agent_serial_queue",
+   "ok": true,
+   "detail": {
+    "resident_count": 0,
+    "results": {
+     "ya2": {
+      "ok": true,
+      "chars": 3,
+      "finish": "stop",
+      "seconds": 18.43,
+      "start": 112549.234197225,
+      "end": 112567.666381056
+     },
+     "ya0": {
+      "ok": true,
+      "chars": 3,
+      "finish": "stop",
+      "seconds": 18.48,
+      "start": 112549.23402698,
+      "end": 112567.711400378
+     },
+     "ya1": {
+      "ok": true,
+      "chars": 3,
+      "finish": "stop",
+      "seconds": 18.52,
+      "start": 112549.234109766,
+      "end": 112567.754297615
+     }
+    }
+   }
+  },
+  {
+   "case": "cancel_releases_lease",
+   "ok": true,
+   "detail": {
+    "error": "Cancelled",
+    "leases": []
+   }
+  },
+  {
+   "case": "exception_releases_lease",
+   "ok": true,
+   "detail": {
+    "error": "BackendError: <urlopen error [Errno 111] Connection refused>",
+    "leases": []
+   }
+  },
+  {
+   "case": "gpu_compute_preemption_and_recovery",
+   "ok": true,
+   "detail": {
+    "compute_rc": 0,
+    "compute_stderr": "",
+    "compute_seconds": 12.89,
+    "llm_preempted": true,
+    "llm": {
+     "ok": false,
+     "error": "Preempted: backend interrupted by a GPU compute job: {\"error\":\"Model unloaded by user or API request.\"}",
+     "seconds": 1.78,
+     "start": 112643.042061818,
+     "end": 112644.824696072
+    },
+    "recovery": {
+     "ok": true,
+     "chars": 3,
+     "finish": "stop",
+     "seconds": 5.0,
+     "start": 112651.926159289,
+     "end": 112656.927338008
+    }
+   }
+  }
+ ]
+}

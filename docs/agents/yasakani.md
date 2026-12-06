@@ -76,6 +76,7 @@ Qwen4 のエンジンには 2GPU 分散と並列推論の実装がないため�
 - YASAKANI は 3600 秒 idle でアンロードします（TTL）。LM Studio は自前の TTL に任せます。
 - YASAKANI のライフサイクルは systemd ユーザーユニット
   `yasakani-serve.service` で、gpu-rm が必要時に start / stop します。
+  起動は  scripts/yasakani_serve.py  経由で、Linux の TIME_WAIT による再起動失敗を避けます。
 
 設定は  configs/gpu-rm.toml  の `[jobs.qwen4-yasakani]` です。VRAM 予約値は
 実測後に確定します（それまでは暫定値）。
@@ -105,12 +106,104 @@ print(client.ask("...").text)
 
 ## 確認状況
 
+2026-12-06 17:50 時点の実測です。
+
 | 項目 | 状態 |
 |---|---|
-| ビルド | 完了 |
-| モデル取得 | 完了 |
-| ロード・512K | 未測定 |
-| Vision / Tool Calling | 未測定 |
-| off / low / high / xhigh | 未測定（off と high のみ client で公開） |
-| 速度・VRAM | 未測定 |
-| LM Studio との切替 | 未測定 |
+| ビルド | 完了（CUDA 13.2、sm_89/120a） |
+| モデル取得 | 完了。  yasakani verify  で14ファイル一致、任意10ファイルは未取得 |
+| 512Kロード | 完了。  VRAM 14.59 GiB、ホストPLE 9.83 GiB |
+| テキスト・日本語 | 完了 |
+| Vision | 完了（赤画像を Red と認識） |
+| Tool Calling | 完了（get_weather を city=Osaka で呼び出し） |
+| ストリーミング | 完了（57チャンク） |
+| 複数ターン | 完了 |
+| キャンセル | 完了（サーバーはhealthyを維持） |
+| off / low / high / xhigh | 4段階とも応答。reasoning_content の長さは変化したが、品質比較は未実施 |
+| アイドル切替 | LM Studio → YASAKANI → LM Studio を実機で確認 |
+| 実行中共存 | YASAKANI待機の確認まで。切替完了は再試験中 |
+| 512K実入力 | 未測定。ロード成功と実処理は別 |
+| 速度・品質 | 未測定 |
+
+### 512Kロードの実測
+
+サーバーログの値です。
+
+    plan: P4 (10.84 GiB) | ctx=512K (524,288 tok, rotg4 5760 B/tok, cache=2.884 GiB)
+    VRAM=14.56/15.9 GiB free | PLE=q4_pinned (9.84 GiB / 36.5 GiB RAM free)
+    model ready in 5.0-11.9 s
+    VRAM=14.59 GiB | Host PLE=9.83 GiB | DFlash2=ON | HybridLookup=ON
+
+ 12GB  というパック名はVRAM使用量の保証ではありません。実測は上記のとおりです。
+ロード時間はホストメモリの余裕で大きく変動し、クリーンな状態では5–12秒、スワップが逼迫した状態では188秒でした。
+
+### 長文PrefillとDecode（実測）
+
+単一リクエスト、DFlash2有効、temperature 0、needleを入力中央に置いた確認です。
+
+| 実プロンプト | Prefill tok/s | Decode tok/s | 応答 |
+|---:|---:|---:|---|
+| 2,738 | 3,271 | 174.6 | 7391 |
+| 8,146 | 2,688 | 194.1 | 7391 |
+| 32,456 | 2,195 | 128.2 | 7391 |
+| 64,878 | 1,980 | 173.7 | 7391 |
+| 129,709 | 1,741 | 118.5 | 7391 |
+| 253,287 | 1,465 | 104.4 | 7391 |
+| 506,540 | 1,123 | 83.8 | 7391 |
+
+512K設定で506,540トークンの実入力を処理し、中央に置いたneedleを正しく参照しました（451秒、Prefill 1,123 tok/s、Decode 83.8 tok/s）。
+VRAMはGPU1使用15,187 MiB / 空き664 MiB、ホストRAMは約36 GiB使用でした。
+Prefillは入力長とともに単調に低下し、Decodeは84–194 tok/sの範囲でした。
+先頭・末尾のneedleは未確認です。
+
+### モデルと取得元
+
+| 項目 | 値 |
+|---|---|
+| HF revision |  20fc66ac7e7f2a760b62c8a837edfb13153d0ada  |
+| YASAKANI source |  e900f938f14ed6f05bd0f1eaee261067ce31b26a （v0.6.6） |
+| Speed-Light 12GB v2 SHA-256 |  8d33638bed9f7afe27557faa03d733d72260704ad09f397a8a831ddd3266ad26  |
+| PLE4 SHA-256 |  76763c3b4f09ed2e1a29b4dfd83221a006fb7a747baf6da3dc489096ff9802a8  |
+| DFlash2 Q8 SHA-256 |  6acd12a6eb3d4b8c1d3c7dbec9fc54d99647d47348d2be569670193b85e94c89  |
+| Vision Q8 SHA-256 |  参照:  SHA256SUMS.txt  |
+
+Quality 16GB v2 は未取得です。単一16GBカードでは推定15.83 GiBで余裕がなく、Speed-Lightとの選択も未検証です。24GB/32GB版は取得していません。
+
+### 排他制御の実測（Phase 1）
+
+| ケース | 結果 |
+|---|---|
+| LM Studio推論中 → YASAKANI | PASS（YASAKANI待機、LM完了後に切替） |
+| YASAKANI推論中 → LM Studio | PASS（LM待機、YASAKANI完了後に切替） |
+| DRAINING / FIFO | PASS（resident の draining=true、後続LMはYASAKANIの後） |
+| 複数Agent同時要求 | PASS（3件のYASAKANI要求が完了、常駐は最大1） |
+| キャンセル | PASS（Cancelled、リース解放） |
+| 例外 | PASS（接続失敗後、リース解放） |
+| 高優先度GPU計算 | PASS（Preempted、計算終了後に復旧） |
+| 孤立プロセス回帰 | PASS（adopt → 後続要求で解放） |
+
+LM Studio は gpu-rm の cgroup 外で起動しないと、gpu-rm 再起動時にアプリごと停止します。
+現在はユーザーセッションの app scope で起動し、gpu-rm 再起動後もモデルを再ロードできます。
+
+再試験中に、GPU0 の空きが約12.5GBまで減った状態で LM Studio の再ロードが
+  unable to allocate CUDA0 buffer  で失敗しました。これは排他制御の失敗ではなく、
+既存の2GPU分割とデスクトップ使用量に対するVRAM余裕の問題です。
+LM Studio が正常にロードできていた時点の各ケースは上表のとおり PASS しています。
+
+### 孤立プロセスの復旧
+
+LM Studio API と  lms ps  が未ロードを返す一方、  llama-server  が約27 GiBを保持する状態を再現しました。
+GPU RM はAPIの論理状態だけでなく、  ~/.lmstudio/  配下の  llama-server  プロセスを検出し、adopted lease として扱います。
+後続バックエンドの要求時にのみ停止・VRAM解放を行い、管理対象外のプロセスは終了しません。
+実際に孤立プロセスを検出し、YASAKANIへの切替時に解放できました。
+
+### プロキシとOpenCode
+
+- LM Studio プロキシ:  http://127.0.0.1:1240/v1
+- YASAKANI プロキシ:  http://127.0.0.1:8766/v1
+- バックエンド内部: LM Studio 1234、YASAKANI 8790
+- OpenCode には  lmstudio/qwen4-35b-a3b  と  yasakani/qwen4-yasakani  を登録済みです。
+- YASAKANI の variant は off / low / high / xhigh、context 524288、output 8192 です。
+
+YASAKANI は Linux で  allow_reuse_address=False  のため、停止直後の再起動が EADDRINUSE で失敗していました。
+ scripts/yasakani_serve.py  でこのソケットオプションだけをLinux向けに変更し、エンジンとモデルは変更していません。

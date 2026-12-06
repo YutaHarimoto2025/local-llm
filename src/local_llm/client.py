@@ -213,6 +213,15 @@ class LocalLLMClient:
             detail = exc.read()[:500].decode(errors="replace")
             if exc.code == 400 and "reasoning" in detail:
                 raise UnsupportedFeature(detail) from exc
+            lowered = detail.lower()
+            if exc.code == 400 and any(
+                marker in lowered for marker in ("unload", "failed to load", "startup was aborted")
+            ):
+                deadline = time.monotonic() + 2.0
+                while time.monotonic() < deadline:
+                    if self._gpu.compute_job_active():
+                        raise Preempted(f"backend interrupted by a GPU compute job: {detail}") from exc
+                    time.sleep(0.2)
             raise BackendError(f"HTTP {exc.code}: {detail}") from exc
         except TimeoutError as exc:
             raise ResourceUnavailable("request timed out") from exc
