@@ -209,7 +209,7 @@ OpenCode V2 では  ctx.session.hook("context")  の  event.system  に追記す
 ## 実測レポート
 
   benchmarks/results/reasoning/20261206/report.html  に、Phase 1–4のグラフ付きHTML報告を保存しています。
-レポートの入口は  docs/report/index.html  です。総合報告は  docs/report/20261206-final.html  で、
+レポートの入口は  docs/report/index.html  です。総合報告は  docs/report/20261206-local-llm-report.html  で、
 Prefill/Decode、Agent、サンプリング、モデル選択の実測結論をまとめています。Phase別サンプリングの可否は
 [@docs/agents/phase_sampling.md](phase_sampling.md) に記録しています。
 

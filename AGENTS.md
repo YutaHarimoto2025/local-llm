@@ -23,9 +23,9 @@
 
 ## ベンチマーク報告
 
-- 新しい測定結果を出したら、必ず人間向けの HTML 報告を  docs/report/  に追加し、 index.html  から辿れるようにします。
+- 測定結果は  docs/report/  の総合報告に章として追加し、 index.html  から辿れるようにします。
 - 生成は  scripts/generate_benchmark_report.py  を使います。手順は [@docs/report/README.md](docs/report/README.md) にあります。
-- 過去の報告は上書きしません。訂正は新しい報告として追加します。
+- 古い報告や統合前の個別報告は  docs/report/archive/  へ移し、 index.html  のアーカイブ欄から参照を残します。
 - 報告には測定条件、生データのパス、未測定・未確定の範囲を明記します。
 
 ## ローカル LLM 委譲

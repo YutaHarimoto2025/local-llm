@@ -47,7 +47,8 @@ def render_body(spec: dict) -> str:
     parts: list[str] = []
     for section in spec.get("sections", []):
         if section.get("heading"):
-            parts.append(f"<h2>{esc(section['heading'])}</h2>")
+            level = int(section.get("level", 2))
+            parts.append(f"<h{level}>{esc(section['heading'])}</h{level}>")
         if section.get("body"):
             parts.append(section["body"])
         if section.get("table"):
@@ -70,20 +71,39 @@ def render(spec: dict) -> str:
     return template
 
 
-def rebuild_index() -> Path:
+def _scan(directory: Path, prefix: str = "") -> list[tuple[str, str, str]]:
     entries = []
-    for path in REPORT_DIR.glob("*.html"):
+    for path in directory.glob("*.html"):
         if path.name in {"index.html", "template.html"}:
             continue
         text = path.read_text()
         title = re.search(r"<title>(.*?)</title>", text, re.S)
         date = re.search(r'<meta name="report-date" content="([^"]*)"', text)
-        entries.append((date.group(1) if date else "", title.group(1) if title else path.stem, path.name))
-    entries.sort(reverse=True)
-    items = "\n".join(
+        entries.append((
+            date.group(1) if date else "",
+            title.group(1) if title else path.stem,
+            prefix + path.name,
+        ))
+    return entries
+
+
+def _items(entries: list[tuple[str, str, str]]) -> str:
+    return "\n".join(
         f'<li><span class="note">{esc(date)}</span> <a href="{esc(name)}">{esc(title)}</a></li>'
         for date, title, name in entries
     )
+
+
+def rebuild_index() -> Path:
+    entries = sorted(_scan(REPORT_DIR), reverse=True)
+    archive = sorted(_scan(REPORT_DIR / "archive", "archive/"), reverse=True)
+    items = _items(entries)
+    archive_items = _items(archive)
+    archive_block = (
+        "<h2>アーカイブ</h2>"
+        '<p class="note">統合前の個別報告と旧版です。内容は当時のもので、最新の結論は上の総合報告を参照してください。</p>'
+        f"<ul>{archive_items}</ul>"
+    ) if archive else ""
     INDEX.write_text(
         '<!doctype html><html lang="ja"><head><meta charset="utf-8">'
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
@@ -94,8 +114,8 @@ def rebuild_index() -> Path:
         "padding:2.5rem 1.2rem}h1{font-size:1.6rem}a{color:var(--link)}li{margin:.5rem 0}"
         ".note{color:var(--muted);font-size:.85rem;display:inline-block;min-width:7.5rem}"
         "</style></head><body><main><h1>local-llm ベンチマーク報告</h1>"
-        "<p class=\"note\">各測定のHTML報告です。新しい順に並びます。</p>"
-        f"<ul>{items}</ul></main></body></html>\n"
+        "<p class=\"note\">最新の総合報告です。個別の詳細は章ごとにまとめています。</p>"
+        f"<ul>{items}</ul>{archive_block}</main></body></html>\n"
     )
     return INDEX
 

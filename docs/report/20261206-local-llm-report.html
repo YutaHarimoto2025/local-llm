@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-date" content="2026-12-06">
+<title>local-llm 総合評価: LM Studio と YASAKANI</title>
+<style>
+:root{--bg:#232323;--text:#ededed;--table:#303030;--head:#3d3d3d;--link:#9eceff;--good:#85d6bf;--warn:#e0b685;--bad:#ef9696;--muted:#a6abb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .8rem;border-left:4px solid var(--link);padding-left:.6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.7rem 0}
+a{color:var(--link)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:var(--table);font-size:.92rem}
+th,td{border:1px solid #4a4a4a;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code,pre{background:#1b1b1b;color:#e6e6e6;border-radius:4px}
+code{padding:.1rem .3rem}
+pre{padding:.8rem 1rem;overflow:auto}
+.note{color:var(--muted);font-size:.88rem}
+.good{color:var(--good)}
+.warn{color:var(--warn)}
+.bad{color:var(--bad)}
+.lead{border-left:4px solid var(--good);background:#293a36;padding:.8rem 1rem;margin:1.2rem 0}
+.crumbs{font-size:.85rem;margin-bottom:1.4rem}
+</style>
+</head>
+<body><main>
+<nav class="crumbs"><a href="index.html">レポート一覧</a></nav>
+<h1>local-llm 総合評価: LM Studio と YASAKANI</h1>
+<p class="note">2026-12-06</p>
+<div class="lead">同一条件の実測から、大量入力は LM Studio、長い生成は YASAKANI が適する。普段のコーディングは LM Studio の off か high、YASAKANI を使うなら low が最も効率的である。temperature 0.85 と anti-loop 指示単独は既定を上回らず、xhigh はタイムアウトとループのリスクがある。通常運用の既定値は変更していない。</div>
+<h2>結論</h2>
+<table><thead><tr><th>用途</th><th>推奨</th><th>根拠</th></tr></thead><tbody><tr><td>普段のコーディング</td><td>LM Studio off / high</td><td>4タスクを7〜21秒で完了。Prefill と Prefix Cache が速い</td></tr><tr><td>複雑な推論</td><td>YASAKANI high</td><td>数学・コーディング 100%。512K 入力と長い Decode に強い</td></tr><tr><td>大量入力</td><td>LM Studio</td><td>156K トークンで Prefill 6,075 tok/s。YASAKANI の3.6倍</td></tr><tr><td>大量出力</td><td>YASAKANI</td><td>散文 Decode 79〜98 tok/s。LM Studio の2〜4倍</td></tr><tr><td>複数 Agent</td><td>LM Studio 4並列</td><td>4並列で合計185.6 tok/s。YASAKANI は直列92.5 tok/s</td></tr><tr><td>32K 以内で品質優先</td><td>YASAKANI Quality 16GB</td><td>正答率は同等。ただし1.5〜1.8倍遅い</td></tr><tr><td>512K 近い長文</td><td>YASAKANI Speed-Light</td><td>506,540 トークンで needle 正解</td></tr><tr><td>GPU 計算と共存</td><td>両方</td><td>GPU RM の排他・Preempted を使用</td></tr></tbody></table>
+<h2>第1章 性能: Prefill・Decode・投機的デコード</h2>
+<h3>測定条件</h3>
+<p>同一のダミープロンプトに同じタスク文を付け、<code>effort=off</code>、<code>temperature=0.0</code> で実行した。LM Studio は CUDA0 割当不足を避けるため、ベンチマーク中だけ <code>context=262144</code>、<code>parallel=1</code>、GPU自動配置でロードした。通常運用の 393216 / 4並列設定は変更していない。</p><ul><li>定型出力: 「1から400まで数える」で <code>max_tokens=512</code>。投機的デコードが効きやすい。</li><li>散文: 灯台の情景を400語で書かせる。<code>max_tokens=700</code>、多くは自然終了。</li><li>Decode は <code>(completion_tokens-1)/(total-TTFT)</code>。最初のトークンを含めない。</li></ul>
+<h3>Prefill は LM Studio が長文で 3.6 倍速い</h3>
+<table><thead><tr><th>実トークン</th><th>LM Prefill</th><th>YA Prefill</th><th>LM TTFT</th><th>YA TTFT</th></tr></thead><tbody><tr><td>634</td><td>1,330</td><td>3,421</td><td>0.48 s</td><td>0.19 s</td></tr><tr><td>2,471</td><td>3,764</td><td>3,449</td><td>0.66 s</td><td>0.72 s</td></tr><tr><td>9,797</td><td>6,982</td><td>2,679</td><td>1.40 s</td><td>3.66 s</td></tr><tr><td>39,134</td><td>6,806</td><td>2,140</td><td>5.75 s</td><td>18.3 s</td></tr><tr><td>78,250</td><td>6,883</td><td>1,925</td><td>11.4 s</td><td>40.7 s</td></tr><tr><td>156,471</td><td>6,075</td><td>1,680</td><td>25.8 s</td><td>93.2 s</td></tr></tbody></table>
+<p class="note">単位は tok/s。600トークン級の短入力だけ YASAKANI が上回る。</p>
+<h3>定型出力の Decode は DFlash2 込みで YASAKANI が圧倒する</h3>
+<table><thead><tr><th>入力トークン</th><th>LM Studio</th><th>YASAKANI (DFlash2 ON)</th><th>YASAKANI (OFF)</th></tr></thead><tbody><tr><td>2,487</td><td>90.8</td><td>360.6</td><td>110.9</td></tr><tr><td>9,813</td><td>73.9</td><td>308.4</td><td>104.3</td></tr><tr><td>39,150</td><td>46.2</td><td>388.1</td><td>—</td></tr><tr><td>78,266</td><td>30.5（自然終了197tok）</td><td>309.0</td><td>—</td></tr><tr><td>156,487</td><td>19.5</td><td>340.2</td><td>95.4</td></tr></tbody></table>
+<p class="note">単位は tok/s。定型出力では DFlash2 が約3.5倍の見かけ速度を出す。</p>
+<h3>散文の Decode では差が縮む</h3>
+<table><thead><tr><th>入力トークン</th><th>LM Studio</th><th>YASAKANI (DFlash2 ON)</th><th>YASAKANI (OFF)</th></tr></thead><tbody><tr><td>653</td><td>82.2</td><td>26.9（ロード混入）</td><td>—</td></tr><tr><td>9,816</td><td>71.0</td><td>87.3</td><td>97.3</td></tr><tr><td>39,153</td><td>44.5</td><td>97.9</td><td>—</td></tr><tr><td>156,490</td><td>18.9</td><td>78.5</td><td>88.4</td></tr></tbody></table>
+<p class="note">単位は tok/s。自然な文章では DFlash2 の効果はほぼない。長文入力では LM Studio の Decode が大きく落ちる。</p>
+<h3>読み取れること</h3>
+<p>大量入力の処理は LM Studio、長い回答の生成は YASAKANI が向く。短い入力で少量を返す用途では両者の差は小さい。YASAKANI の優位は入力長が伸びるほど大きくなり、156K トークンでは Decode が約4倍になる。</p><p>DFlash2 の速度向上は反復的・定型的な出力に限定される。ベンチマークで定型出力だけを見ると YASAKANI を過大評価する。</p>
+<h3>制約</h3>
+<ul><li>各条件1回の測定で、信頼区間はない。</li><li>LM Studio はベンチマーク専用の 262K / 1並列で測定した。通常の 393K / 4並列とは Prefill 特性が異なる。</li><li>78K 入力の LM Studio は 197 トークンで自然終了した。Decode 値は参考値。</li><li>YASAKANI の DFlash2 OFF は 2.5K・9.8K・156K のみ測定した。</li></ul>
+<p class="note">生データ: benchmarks/results/20261206_common_conditions.json、20261206_decode_common.json、20261206_decode_prose_*.json、20261206_decode_*_nodraft.json</p>
+<h2>第2章 Agent タスクとエフォート</h2>
+<h3>測定条件</h3>
+<p>各タスクを独立したサンドボックスで OpenCode に実行させ、ファイル変更とテストで採点した。1構成あたり4タスク、各1回。タスクは次の4種類。</p><ul><li>設定編集: TOML の配分比を 0.40/0.60 に変更しテストを通す</li><li>バグ修正: スロット割当の off-by-one を直す。テストは変更禁止</li><li>リポジトリ調査: 上書き後の実効値を ANSWER.txt に書く</li><li>ドキュメント生成: argparse の全オプションを Markdown 表にする</li></ul><p>トークン数は OpenCode のセッション記録から取得した。</p>
+<h3>成功率・時間・トークン</h3>
+<table><thead><tr><th>構成</th><th>成功</th><th>平均秒</th><th>出力tok</th><th>思考tok</th><th>ループ</th></tr></thead><tbody><tr><td>LM Studio off</td><td>4/4</td><td>13.5</td><td>302</td><td>0</td><td>0</td></tr><tr><td>LM Studio high</td><td>4/4</td><td>12.8</td><td>284</td><td>88</td><td>0</td></tr><tr><td>YASAKANI off</td><td>4/4</td><td>21.4</td><td>348</td><td>0</td><td>0</td></tr><tr><td>YASAKANI low</td><td>4/4</td><td>14.8</td><td>289</td><td>11</td><td>0</td></tr><tr><td>YASAKANI high</td><td>4/4</td><td>16.1</td><td>393</td><td>106</td><td>0</td></tr><tr><td>YASAKANI xhigh</td><td>3/4</td><td>86.1</td><td>372</td><td>125</td><td>2</td></tr></tbody></table>
+<p class="note">xhigh の平均秒は300秒タイムアウト1件を含む。ループは検出器の semantic 判定。</p>
+<h3>タスク別の所要時間</h3>
+<table><thead><tr><th>構成</th><th>設定編集</th><th>バグ修正</th><th>調査</th><th>文書生成</th></tr></thead><tbody><tr><td>LM off</td><td>12.5</td><td>20.6</td><td>7.0</td><td>14.0</td></tr><tr><td>LM high</td><td>13.9</td><td>10.7</td><td>17.6</td><td>9.0</td></tr><tr><td>YA off</td><td>38.2</td><td>13.4</td><td>22.7</td><td>11.2</td></tr><tr><td>YA low</td><td>11.8</td><td>13.5</td><td>21.8</td><td>12.0</td></tr><tr><td>YA high</td><td>14.5</td><td>18.1</td><td>13.7</td><td>17.9</td></tr><tr><td>YA xhigh</td><td>14.2</td><td>14.2</td><td>16.1</td><td>300.0（失敗）</td></tr></tbody></table>
+<p class="note">単位は秒。YASAKANI off の設定編集は初回ロードの影響を含む可能性がある。</p>
+<h3>読み取れること</h3>
+<p>普段のコーディングでは LM Studio の off または high が安定して速い。YASAKANI は low が最も効率的で、high と同等の成功率を保ちながら思考トークンを約10分の1に抑えた。xhigh は思考が長くなり、文書生成で300秒に達した。タスク完了時間とループ率の両面で xhigh を常用する根拠はない。</p><p>4タスクは小規模で、成功率は天井に近い。差が出たのは速度とループ率であり、品質の優劣を断定できる標本数ではない。</p>
+<h3>制約</h3>
+<ul><li>各タスク1回のみで、分散は測っていない。</li><li>タスクの難易度が低く、成功率は飽和している。</li><li>LM Studio はベンチマーク用の 262K / 1並列ロードで実行した。</li></ul>
+<p class="note">生データ: benchmarks/results/20261206_agent_tasks_lmstudio.json、20261206_agent_tasks_yasakani.json、20261206_agent_tasks_yasakani_lowxhigh.json</p>
+<h2>第3章 サンプリングと日本語指示</h2>
+<h3>サンプリング比較（YASAKANI high、5ケース×5試行）</h3>
+<table><thead><tr><th>設定</th><th>温度</th><th>presence</th><th>repetition</th><th>正答率</th><th>ループ率</th><th>平均秒</th><th>思考tok</th></tr></thead><tbody><tr><td>B0</td><td>1.00</td><td>0.0</td><td>1.00</td><td>0.84</td><td>0.24</td><td>3.21</td><td>309</td></tr><tr><td>T1</td><td>0.85</td><td>0.0</td><td>1.00</td><td>0.80</td><td>0.32</td><td>2.54</td><td>312</td></tr><tr><td>R2</td><td>1.00</td><td>0.0</td><td>1.05</td><td>0.80</td><td>0.28</td><td>2.40</td><td>278</td></tr><tr><td>P2</td><td>1.00</td><td>0.5</td><td>1.00</td><td>0.80</td><td>0.28</td><td>2.77</td><td>347</td></tr></tbody></table>
+<p class="note">ケースは算術・単位変換・コード読解など5件。冗長率は全設定で 0.014〜0.019 と差が小さい。</p>
+<h3>日本語指示の効果（YASAKANI high、5ケース×5試行）</h3>
+<table><thead><tr><th>条件</th><th>正答率</th><th>ループ率</th><th>日本語比率</th><th>混在率</th><th>自然さ代理</th><th>平均秒</th></tr></thead><tbody><tr><td>なし</td><td>0.80</td><td>0.36</td><td>0.000</td><td>0.880</td><td>0.080</td><td>2.47</td></tr><tr><td>anti-loop</td><td>0.80</td><td>0.36</td><td>0.000</td><td>0.840</td><td>0.118</td><td>2.37</td></tr><tr><td>japanese</td><td>0.84</td><td>0.24</td><td>0.559</td><td>0.321</td><td>0.590</td><td>2.38</td></tr><tr><td>both</td><td>0.80</td><td>0.36</td><td>0.587</td><td>0.333</td><td>0.581</td><td>2.83</td></tr></tbody></table>
+<p class="note">自然さ代理は文字種・文長などからの近似で、人手評価ではない。</p>
+<h3>読み取れること</h3>
+<p>温度 0.85 は先行の2ケース試験では有望だったが、5ケースでは正答率・ループ率とも既定を下回った。既定 temperature 1.0 を変更する根拠はない。repetition 1.05 と presence 0.5 も改善を示さなかった。</p><p>日本語指示は出力言語の統一に明確な効果がある。一方、anti-loop 指示はこのケース群ではループ率を下げず、日本語指示との併用で平均時間が増えた。指示は japanese 単独が最も効率的である。</p>
+<h3>制約</h3>
+<ul><li>5ケースは数学・コード中心で、長文生成や対話を含まない。</li><li>自然さは代理指標で、人間の評価ではない。</li><li>temperature は1リクエスト1値であり、思考と回答で分ける phase-aware sampling は現行APIでは未対応。</li></ul>
+<p class="note">生データ: benchmarks/results/reasoning/20261206/yasakani_sampling_sweep_5cases.json、yasakani_instruction_sweep_5cases.json</p>
+<h2>第4章 モデル選択: Quality 16GB と Speed-Light</h2>
+<h3>実用コンテキスト</h3>
+<p>Quality 16GB v2 は 14.59 GiB の重みを持ち、RTX 5060 Ti 16GB では 32K コンテキストが上限だった。64K は DFlash2 を無効にしても <code>cudaMalloc</code> で失敗した。Speed-Light は同じカードで 524K コンテキストを確保できる。</p>
+<table><thead><tr><th>項目</th><th>Quality 16GB v2</th><th>Speed-Light 12GB v2</th></tr></thead><tbody><tr><td>重み</td><td>14.59 GiB</td><td>10.84 GiB</td></tr><tr><td>実用コンテキスト</td><td>32K</td><td>512K</td></tr><tr><td>VRAM 使用</td><td>15.83 GiB</td><td>15.19 GiB</td></tr><tr><td>DFlash2</td><td>VRAM不足で無効</td><td>有効</td></tr><tr><td>ロード時間</td><td>12.4 s</td><td>11〜12 s</td></tr></tbody></table>
+<h3>品質（同一ケース、high）</h3>
+<table><thead><tr><th>スイート</th><th>Quality 正答率</th><th>Quality 平均秒</th><th>Speed-Light 正答率</th><th>Speed-Light 平均秒</th></tr></thead><tbody><tr><td>math</td><td>1.00</td><td>2.37</td><td>1.00</td><td>1.28</td></tr><tr><td>coding</td><td>1.00</td><td>3.23</td><td>1.00</td><td>2.26</td></tr></tbody></table>
+<p class="note">6問の数学とコーディングケース。Quality は DFlash2 無効、Speed-Light は有効という差を含む。</p>
+<h3>速度</h3>
+<table><thead><tr><th>入力トークン</th><th>Quality Prefill</th><th>Quality Decode（散文）</th><th>Speed-Light Prefill</th><th>Speed-Light Decode（散文）</th></tr></thead><tbody><tr><td>2,490</td><td>3,909</td><td>101.0</td><td>3,497</td><td>—</td></tr><tr><td>9,816</td><td>3,705</td><td>101.4</td><td>2,705</td><td>87.3</td></tr><tr><td>14,711</td><td>3,661</td><td>109.6</td><td>—</td><td>—</td></tr><tr><td>156,490</td><td>測定不可（32K上限）</td><td>—</td><td>1,682</td><td>88.4</td></tr></tbody></table>
+<p class="note">単位は tok/s。Quality は短〜中入力の Prefill が速いが、長文は扱えない。</p>
+<h3>判断</h3>
+<p>32K 以内のコーディングで、どうしても品質を優先したい場合だけ Quality を選ぶ余地がある。ただし今回の6+6ケースでは正答率に差がなく、速度だけが 1.5〜1.8 倍遅い。長文・大量入力を扱う通常運用では Speed-Light が適する。</p>
+<h3>制約</h3>
+<ul><li>品質ケースは12問で、差を検出する検出力は低い。</li><li>Quality は DFlash2 を無効にせざるを得ず、速度比較は投機的デコードの有無を含む。</li><li>64K コンテキストは起動失敗のみ確認し、縮小設定での品質は未評価。</li></ul>
+<p class="note">生データ: benchmarks/results/20261206_quality_decode_prose.json、20261206_quality_decode_counting.json、benchmarks/results/quality16/、benchmarks/results/speedlight/</p>
+<h2>第5章 ロード時間と Prefix Cache</h2>
+<h3>ロード時間</h3>
+<table><thead><tr><th>バックエンド</th><th>条件</th><th>時間</th><th>備考</th></tr></thead><tbody><tr><td>LM Studio</td><td>アンロード直後</td><td>11.2 s</td><td>重み 34.4 GiB、262K/1並列</td></tr><tr><td>LM Studio</td><td>再ロード（OSキャッシュ）</td><td>4.7 s</td><td>同じ設定で連続ロード</td></tr><tr><td>YASAKANI Speed-Light</td><td>起動〜ready</td><td>11〜12 s</td><td>ログの model ready 値</td></tr><tr><td>YASAKANI Quality</td><td>起動〜ready</td><td>12.4 s</td><td>32K、DFlash2 無効</td></tr></tbody></table>
+<p class="note">OS ページキャッシュを明示的に破棄した冷間測定は行っていない。LM の初回値は当日のウォーム状態を含む。</p>
+<h3>Prefix Cache（16K トークン、同一プロンプト）</h3>
+<table><thead><tr><th>バックエンド</th><th>初回 TTFT</th><th>2回目 TTFT</th><th>末尾変更 TTFT</th></tr></thead><tbody><tr><td>LM Studio</td><td>2.520 s</td><td>0.080 s</td><td>0.214 s</td></tr><tr><td>YASAKANI</td><td>3.098 s</td><td>3.098 s</td><td>3.103 s</td></tr></tbody></table>
+<p class="note">末尾だけ変えた3回目は、共通部分の再利用量を反映する。YASAKANI は差がなく、キャッシュ未使用と判断できる。</p>
+<h3>読み取れること</h3>
+<p>LM Studio は同一プレフィックスの再利用が効き、長いシステムプロンプトや会話履歴を使う Agent 運用で有利である。YASAKANI は現行設定では毎回フル Prefill するため、長い履歴を繰り返し送る用途では不利になる。</p><p>モデル切替は LM Studio が約5〜11秒、YASAKANI が約12秒で、頻繁な切替はどちらもコストになる。GPU RM の排他制御で切替回数を抑える設計は妥当である。</p>
+<h3>制約</h3>
+<ul><li>Prefix Cache は1回の測定で、キャッシュ容量や履歴長を変えていない。</li><li>YASAKANI の <code>--prefix-cache-mb</code> は既定のまま。明示的に有効化した場合は未評価。</li><li>冷間ロードは測っていない。</li></ul>
+<p class="note">生データ: benchmarks/results/20261206_prefix_lmstudio.json、20261206_prefix_yasakani.json</p>
+<h2>第6章 明確に劣る構成</h2>
+<ul><li>YASAKANI xhigh: 300秒タイムアウト1件、ループ2件。常用不適。</li><li>temperature 0.85（T1）: 5ケースで既定を下回る。採用しない。</li><li>anti-loop 指示単独: ループ率が変わらない。</li><li>Quality 16GB の長文利用: 32K 上限で実用外。</li><li>定型出力だけで YASAKANI の Decode を評価すること: DFlash2 で3.5倍過大に見える。</li></ul>
+<h2>第7章 運用への反映</h2>
+<p>通常運用の既定値は変更していない。推奨は「LM Studio を既定、長文生成と512K入力は YASAKANI、YASAKANI のエフォートは low または high」である。LM Studio の 393216 / 4並列設定は維持する。CUDA0 割当不足は、ベンチマーク時だけ 262144 / 1並列に下げることで回避できた。恒常設定を下げるかは、デスクトップの VRAM 使用量を測ったうえで別途判断する。</p>
+<h2>第8章 未測定・不確実な範囲</h2>
+<ul><li>Agent タスクは各1回で、成功率は飽和している。品質差の検出力は低い。</li><li>品質ケースは12問で、モデル間の品質差を断定できない。</li><li>Hybrid Lookup は無効化する CLI がなく、ON 固定でしか測れていない。</li><li>冷間ロードと OS キャッシュ破棄後の測定は未実施。</li><li>LM Studio の通常設定（393216 / 4並列）での同一条件再測定は CUDA0 制約で未実施。</li><li>Phase-aware sampling は API 非対応のため対象外。</li></ul>
+</main></body></html>
