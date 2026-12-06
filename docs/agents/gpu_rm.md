@@ -10,7 +10,9 @@ Qwen4 と GPU 計算が同じ 2 枚の GPU を取り合わないように、VRAM
 | ジョブ | priority | preemptible | 予約 | 用途 |
 |---|---|---|---|---|
 | gpu-compute | 100 | false | 要求時に指定 | GA、cuRobo、Isaac Sim などの GPU 計算 |
-| qwen4 | 20 | true | 12,000 / 15,600 MiB | 共有ローカル LLM |
+| qwen4 | 20 | true | 11,200 / 14,950 MiB | LM Studio の共有ローカル LLM |
+| qwen4-original | 20 | true | 10,350 / 15,100 MiB | feat.hari の llama.cpp |
+| qwen4-yasakani | 20 | true | 15,150 MiB | YASAKANI 0.6.6（5060 Ti 単体） |
 
 priority は大きいほど優先されます。GPU 計算は中断されず、Qwen4 は必要に応じて退避されます。
 
@@ -39,6 +41,11 @@ VRAM が足りない場合に備え、ロード構成を共通層で選択しま
 
 LM Studio の候補は 384K/4、384K/2、320K/4、288K/4、256K/4 です。
 384K/3 は実測で VRAM が増えたため除外しています。YASAKANI は 512K/1 の 1 候補です。
+feat.hari は 384K/4、384K/3、384K/2、320K/4、288K/4、256K/4 を持ちます。
+384K/4 の実測は GPU0 約 10.6 GiB、GPU1 約 15.1 GiB（mmproj は CPU）です。
+ジョブ予約は最小プロファイルにし、ロード時に実空きへ合わせて上位を選びます。
+予約を最大値にすると、デスクトップ使用量が増えたときに admission が通らず、
+下位プロファイルへ落ちられません。LM Studio と YASAKANI の予約も最小値に揃えています。
 
 ## サービス
 

@@ -249,6 +249,61 @@ def numeric_checks(cases):
 
 
 REFERENCE = {
+    "fibonacci-mod": """def fib_mod(n, mod):
+    def pair(k):
+        if k == 0:
+            return 0, 1
+        a, b = pair(k >> 1)
+        c = a * ((2 * b - a) % mod) % mod
+        d = (a * a + b * b) % mod
+        return (d, (c + d) % mod) if k & 1 else (c, d)
+    return pair(n)[0]
+""",
+    "tsp-7": """def tsp_length(dist):
+    n = len(dist)
+    inf = 10**9
+    dp = [[inf] * n for _ in range(1 << n)]
+    dp[1][0] = 0
+    for mask in range(1 << n):
+        for u in range(n):
+            if dp[mask][u] >= inf:
+                continue
+            for v in range(n):
+                if mask >> v & 1:
+                    continue
+                nm = mask | (1 << v)
+                dp[nm][v] = min(dp[nm][v], dp[mask][u] + dist[u][v])
+    return min(dp[(1 << n) - 1][u] + dist[u][0] for u in range(n))
+""",
+    "tsp-10": """def tsp_length(dist):
+    n = len(dist)
+    inf = 10**9
+    dp = [[inf] * n for _ in range(1 << n)]
+    dp[1][0] = 0
+    for mask in range(1 << n):
+        for u in range(n):
+            if dp[mask][u] >= inf:
+                continue
+            for v in range(n):
+                if mask >> v & 1:
+                    continue
+                nm = mask | (1 << v)
+                dp[nm][v] = min(dp[nm][v], dp[mask][u] + dist[u][v])
+    return min(dp[(1 << n) - 1][u] + dist[u][0] for u in range(n))
+""",
+    "edit-distance": """def edit_distance(a, b):
+    previous = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        current = [i]
+        for j, cb in enumerate(b, 1):
+            current.append(min(previous[j] + 1, current[j - 1] + 1,
+                               previous[j - 1] + (ca != cb)))
+        previous = current
+    return previous[-1]
+""",
+    "rsa-encrypt": """def rsa_encrypt(p, q, e, m):
+    return pow(m, e, p * q)
+""",
     "dev-fix-sum": """def sum_squares(values):
     return sum(value * value for value in values)
 """,

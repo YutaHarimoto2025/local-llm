@@ -14,6 +14,7 @@ OpenCode 以外の Agent と人間が、LM Studio の Qwen4 を直接利用す�
     local-llm ask --image screenshot.png "エラーメッセージを抽出して"
     local-llm batch tasks.json --parallel 4
     local-llm ask --backend yasakani --effort high "この設定を確認して"
+    local-llm ask --backend original --effort high "この設定を確認して"
     local-llm ask --instructions both "この関数を日本語で説明して"
     local-llm benchmark --quick
 

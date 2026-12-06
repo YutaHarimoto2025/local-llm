@@ -13,6 +13,7 @@ import tempfile
 import threading
 import time
 import tomllib
+import urllib.error
 import urllib.request
 from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime
@@ -177,6 +178,30 @@ def _run_code(code: str, tests: str, timeout: float = 6.0) -> tuple[bool, str, s
         return False, (proc.stderr or proc.stdout).strip()[-300:], sandbox
 
 
+def _reasoning_token_count(client: LocalLLMClient, text: str) -> int | None:
+    """Tokenize reasoning when the backend omits completion_tokens_details.
+
+    llama-server reports only completion_tokens, so the thought length is
+    measured with the same tokenizer over HTTP. LM Studio without /tokenize
+    simply returns None.
+    """
+    if not text:
+        return None
+    base = client.backend.base_url.rstrip("/")
+    root = base[: -len("/v1")] if base.endswith("/v1") else base
+    request = urllib.request.Request(
+        root + "/tokenize",
+        data=json.dumps({"content": text}).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=5) as response:
+            tokens = json.loads(response.read()).get("tokens")
+    except (urllib.error.URLError, OSError, ValueError):
+        return None
+    return len(tokens) if isinstance(tokens, list) else None
+
+
 def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, suite: str) -> CaseResult:
     image = case.get("image")
     difficulty = str(case.get("difficulty", ""))
@@ -186,7 +211,9 @@ def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, 
             case["prompt"],
             effort=effort,
             images=[BENCH / "fixtures" / image] if image else None,
-            max_tokens=int(case.get("max_tokens", 4096)),
+            max_tokens=int(case.get("max_tokens") or {
+                "easy": 4096, "medium": 6144, "hard": 8192,
+            }.get(difficulty, 4096)),
             timeout=timeout,
         )
     except UnsupportedFeature:
@@ -231,6 +258,9 @@ def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, 
         ok, detail = _answer_ok(case, text)
         format_ok = bool(_answers(text)) or text.rstrip().endswith("ANSWER:")
     repetition = _repetition(combined)
+    reasoning_tokens = result.usage.reasoning_tokens
+    if reasoning_tokens is None and result.reasoning:
+        reasoning_tokens = _reasoning_token_count(client, result.reasoning)
     return CaseResult(
         suite=suite,
         case=case["id"],
@@ -244,7 +274,7 @@ def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, 
         seconds=round(result.total_s, 2),
         prompt_tokens=result.usage.prompt_tokens,
         output_tokens=result.usage.completion_tokens,
-        reasoning_tokens=result.usage.reasoning_tokens,
+        reasoning_tokens=reasoning_tokens,
         detail=detail,
         sandbox=sandbox,
         domain=str(case.get("domain", "")),
@@ -425,13 +455,13 @@ def _free_vram() -> dict[int, int] | None:
     return free
 
 
-def _meta(client: LocalLLMClient) -> dict[str, Any]:
+def _meta(client: LocalLLMClient, effort: str | None = None) -> dict[str, Any]:
     meta: dict[str, Any] = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
         "backend": client.backend.name,
-        "model": client.settings.model,
-        "base_url": client.settings.base_url,
-        "effort": client.effort,
+        "model": client.backend.model,
+        "base_url": client.backend.base_url,
+        "effort": effort or client.effort,
         "sampling": SAMPLING,
     }
     version_file = Path.home() / ".lmstudio" / ".internal" / "historical-version-info.json"
@@ -813,7 +843,7 @@ def run_benchmark(
     elif suite:
         results += run_suite(client, suite, runs=runs, effort=effort)
     payload: dict[str, Any] = {
-        "meta": _meta(client),
+        "meta": _meta(client, effort),
         "summary": _summary(results),
         "results": [asdict(result) for result in results],
         "performance": performance,

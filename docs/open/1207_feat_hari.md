@@ -1,8 +1,8 @@
 # 第三のローカル推論バックエンド feat.hari
 
-- 状態: Phase 0（上流調査）着手
+- 状態: Phase 0 完了。実装と実測は docs/agents/original.md へ移行済み
 - 起票: 2026-12-07
-- 正本: 実装開始後に docs/agents/original.md へ移す
+- 正本: [@docs/agents/original.md](../agents/original.md)
 
 ## 目的
 

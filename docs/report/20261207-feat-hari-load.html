@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-date" content="2026-12-07">
+<title>feat.hari 実ロード検証: 2GPU・384K・4並列</title>
+<style>
+:root{--bg:#232323;--text:#ededed;--table:#303030;--head:#3d3d3d;--link:#9eceff;--good:#85d6bf;--warn:#e0b685;--bad:#ef9696;--muted:#a6abb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .8rem;border-left:4px solid var(--link);padding-left:.6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.7rem 0}
+a{color:var(--link)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:var(--table);font-size:.92rem}
+th,td{border:1px solid #4a4a4a;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code,pre{background:#1b1b1b;color:#e6e6e6;border-radius:4px}
+code{padding:.1rem .3rem}
+pre{padding:.8rem 1rem;overflow:auto}
+.note{color:var(--muted);font-size:.88rem}
+.good{color:var(--good)}
+.warn{color:var(--warn)}
+.bad{color:var(--bad)}
+.lead{border-left:4px solid var(--good);background:#293a36;padding:.8rem 1rem;margin:1.2rem 0}
+.crumbs{font-size:.85rem;margin-bottom:1.4rem}
+</style>
+</head>
+<body><main>
+<nav class="crumbs"><a href="index.html">レポート一覧</a></nav>
+<h1>feat.hari 実ロード検証: 2GPU・384K・4並列</h1>
+<p class="note">2026-12-07</p>
+<div class="lead">未改修の上流 llama.cpp を CUDA 13.2 でビルドし、既存GGUFで2GPU分散・384K・4並列を確認しました。GPU Resource Manager の共通LoadProfileと排他制御に統合し、VRAM圧迫時の段階縮小も実機で確認しています。</div>
+<h2>測定条件</h2>
+<table><thead><tr><th>項目</th><th>値</th></tr></thead><tbody><tr><td>上流コミット</td><td>845648f8a0a74c018feeb2209df046b16cb7522a</td></tr><tr><td>エンジン</td><td>1.1.1-dev (build 1, commit 845648f)</td></tr><tr><td>モデル</td><td>Qwen4-35B-A3B-Q4_K_M.gguf</td></tr><tr><td>Vision</td><td>mmproj-Qwen4-35B-A3B-BF16.gguf (CPU offload)</td></tr><tr><td>Context</td><td>393216</td></tr><tr><td>Parallel</td><td>4</td></tr><tr><td>KV</td><td>q4_0/q4_0 unified</td></tr><tr><td>GPU分散</td><td>layer 0.38/0.62</td></tr><tr><td>Batch / Ubatch</td><td>1024 / 256</td></tr></tbody></table>
+<h2>ロードプロファイル</h2>
+<table><thead><tr><th>プロファイル</th><th>Context</th><th>並列</th><th>GPU0 need MiB</th><th>GPU1 need MiB</th><th>実測</th></tr></thead><tbody><tr><td>384K/4</td><td>393216</td><td>4</td><td>10700</td><td>15520</td><td>済</td></tr><tr><td>384K/3</td><td>393216</td><td>3</td><td>10750</td><td>15530</td><td>未</td></tr><tr><td>384K/2</td><td>393216</td><td>2</td><td>10800</td><td>15540</td><td>未</td></tr><tr><td>320K/4</td><td>327680</td><td>4</td><td>10500</td><td>15350</td><td>未</td></tr><tr><td>288K/4</td><td>294912</td><td>4</td><td>10400</td><td>15240</td><td>済</td></tr><tr><td>256K/4</td><td>262144</td><td>4</td><td>10350</td><td>15100</td><td>済</td></tr></tbody></table>
+<p class="note">need はモデル本体のGPU別使用量。ジョブ予約は最小プロファイルにし、ロード時に実空きへ合わせて上位を選びます。</p>
+<h3>384K/4 のVRAM</h3>
+<table><thead><tr><th>GPU</th><th>使用MiB</th><th>モデル分MiB</th></tr></thead><tbody><tr><td>RTX 4080</td><td>14322</td><td>10609</td></tr><tr><td>RTX 5060 Ti</td><td>15513</td><td>15497</td></tr></tbody></table>
+<p class="note">デスクトップ込み。GPU0の余裕は約1.6GiB、GPU1は約0.3GiB。</p>
+<h2>機能確認</h2>
+<table><thead><tr><th>機能</th><th>結果</th></tr></thead><tbody><tr><td>text</td><td>PASS</td></tr><tr><td>image</td><td>PASS</td></tr><tr><td>tool_calling</td><td>PASS</td></tr><tr><td>streaming</td><td>PASS</td></tr><tr><td>cancel</td><td>PASS</td></tr><tr><td>prefix_cache</td><td>PASS</td></tr><tr><td>parallel_4</td><td>PASS</td></tr><tr><td>switch_three_backends</td><td>PASS</td></tr><tr><td>adaptive_fallback</td><td>PASS</td></tr></tbody></table>
+<h3>Prefix Cache と並列</h3>
+<table><thead><tr><th>項目</th><th>値</th></tr></thead><tbody><tr><td>同一プロンプト 1回目</td><td>2.28 s</td></tr><tr><td>2回目</td><td>0.17 s</td></tr><tr><td>cache_n</td><td>7727</td></tr><tr><td>4並列 集計</td><td>175.6 tok/s</td></tr></tbody></table>
+<p class="note">7.7Kトークンの同一プロンプトでキャッシュ再利用を確認。</p>
+<h2>品質ベースライン</h2>
+<table><thead><tr><th>Effort</th><th>正答率</th><th>Easy</th><th>Medium</th><th>Hard</th><th>平均秒</th></tr></thead><tbody><tr><td>off</td><td>0.84</td><td>0.8</td><td>0.8</td><td>0.9</td><td>8.72</td></tr><tr><td>high</td><td>0.86</td><td>1.0</td><td>0.88</td><td>0.8</td><td>13.86</td></tr></tbody></table>
+<h2>未測定・制約</h2>
+<p>MTP、speculative decoding、Phase-aware sampling、384K/3、384K/2、512K は未評価です。384K/4はGPU0の余裕が小さいため、デスクトップ使用量が増えると320K/4以下へ落ちます。MTPと投機的デコードは品質・KV・再帰状態への影響を確認してから判断します。</p>
+</main></body></html>

@@ -22,6 +22,15 @@ context_length = 393216     # shared by the 4 parallel slots
 efforts = ["off", "high"]
 needs_load = true           # GPU RM selects a profile and loads before the request
 
+[backends.original]
+base_url = "http://127.0.0.1:8791/v1"   # internal; agents use the proxy on 8767
+model = "qwen4-35b-a3b"
+job = "qwen4-original"
+max_parallel = 4
+context_length = 393216
+efforts = ["off", "high"]
+needs_load = true
+
 [backends.yasakani]
 base_url = "http://127.0.0.1:8790/v1"   # internal; agents use the proxy on 8766
 model = "qwen4-yasakani"                # the server's model id (folder name)

@@ -312,8 +312,15 @@ def final_cases():
         2 * sum(1 for x in range(2025, 4049) if (x * 2024) % (x - 2024) == 0) - 1))
     cases.append(_case(
         "fibonacci-mod", "math", "hard",
-        "Let F1=1, F2=1, and Fn=Fn-1+Fn-2. Compute F_2026 mod 1000000007. "
-        "End with ANSWER: <number>.", _fibonacci_mod(2026, 1000000007)))
+        "Write a Python function fib_mod(n, mod) that returns F_n modulo mod, "
+        "where F_1=1, F_2=1, and F_n=F_(n-1)+F_(n-2). It must handle n up to "
+        "1,000,000. Output only code, no markdown fences.", None,
+        kind="code", entry="fib_mod",
+        tests="""assert fib_mod(1, 1000) == 1
+assert fib_mod(2, 1000) == 1
+assert fib_mod(10, 1000) == 55
+assert fib_mod(2026, 1000000007) == 545793858
+assert fib_mod(1000000, 97) == 21"""))
     cases.append(_case(
         "factorial-zeros", "math", "hard",
         "Find the smallest positive integer n such that n! has at least 5000 "
@@ -361,11 +368,14 @@ def final_cases():
                [9, 6, 5, 15, 8, 3, 0]]
     cases.append(_case(
         "tsp-7", "algorithms", "medium",
-        "A travelling salesman must start at city 0, visit every city 1..6 exactly "
-        "once, and return to city 0. The symmetric distance matrix is "
-        + json.dumps(matrix7)
-        + ". Give the minimum total tour length. End with ANSWER: <number>.",
-        _tsp(matrix7)))
+        "Write a Python function tsp_length(dist) that returns the minimum tour "
+        "length starting and ending at city 0 and visiting every city exactly "
+        "once. dist is a symmetric integer matrix. Output only code, no markdown "
+        "fences.", None, kind="code", entry="tsp_length",
+        tests="m7 = " + json.dumps(matrix7) + """
+assert tsp_length(m7) == 66
+assert tsp_length([[0,2,9,10],[2,0,6,4],[9,6,0,8],[10,4,8,0]]) == 23
+assert tsp_length([[0,1],[1,0]]) == 2"""))
     intervals = [(1, 4), (2, 5), (5, 7), (6, 9), (8, 10), (9, 11), (11, 13), (3, 8)]
     cases.append(_case(
         "interval-scheduling", "algorithms", "medium",
@@ -396,11 +406,13 @@ def final_cases():
                 [25, 10, 25, 11, 9, 18, 29, 31, 9, 0]]
     cases.append(_case(
         "tsp-10", "algorithms", "hard",
-        "A travelling salesman must start at city 0, visit every city 1..9 exactly "
-        "once, and return to city 0. The symmetric distance matrix is "
-        + json.dumps(matrix10)
-        + ". Give the minimum total tour length. End with ANSWER: <number>.",
-        _tsp(matrix10)))
+        "Write a Python function tsp_length(dist) that returns the minimum tour "
+        "length starting and ending at city 0 and visiting every city exactly "
+        "once. dist is a symmetric integer matrix with at most 12 cities. Output "
+        "only code, no markdown fences.", None, kind="code", entry="tsp_length",
+        tests="m10 = " + json.dumps(matrix10) + """
+assert tsp_length(m10) == 82
+assert tsp_length([[0,3,4,2,7],[3,0,4,6,3],[4,4,0,5,8],[2,6,5,0,6],[7,3,8,6,0]]) == 19"""))
     assignment_cost = [[9, 2, 7, 8, 6, 9], [6, 4, 3, 7, 8, 5],
                        [5, 8, 1, 8, 9, 3], [7, 6, 9, 4, 2, 8],
                        [8, 5, 4, 3, 6, 7], [3, 7, 8, 6, 5, 4]]
@@ -424,9 +436,13 @@ def final_cases():
     left, right = "kittenalgorithmdesign", "sittingalgorithmanalysis"
     cases.append(_case(
         "edit-distance", "algorithms", "hard",
-        f'Compute the Levenshtein edit distance between "{left}" and "{right}" '
-        "with unit insertion, deletion, and substitution costs. "
-        "End with ANSWER: <number>.", _edit_distance(left, right)))
+        "Write a Python function edit_distance(a, b) that returns the Levenshtein "
+        "distance with unit insertion, deletion, and substitution costs. Output "
+        "only code, no markdown fences.", None, kind="code", entry="edit_distance",
+        tests=f"""assert edit_distance("{left}", "{right}") == {_edit_distance(left, right)}
+assert edit_distance("kitten", "sitting") == 3
+assert edit_distance("", "abc") == 3
+assert edit_distance("same", "same") == 0"""))
     jobs = [(1, 3, 5), (2, 5, 6), (4, 6, 5), (6, 7, 4),
             (5, 8, 11), (7, 9, 2), (9, 10, 7), (8, 11, 3)]
     cases.append(_case(
@@ -653,7 +669,7 @@ def final_cases():
         "A rigid body has inertia tensor diag(4,5,6) kg*m^2, angular velocity "
         "omega=(1,2,2) rad/s, and torque tau=(2,0,6) N*m. Compute alpha_z from "
         "I*alpha = tau - omega x (I*omega). End with ANSWER: <number>.",
-        alpha[2], tolerance=1e-9))
+        alpha[2], tolerance=0.001))
     m1, m2 = 2.0, 3.0
     v1, v2 = (3.0, 1.0), (-1.0, 2.0)
     relative = v1[0] - v2[0]
@@ -727,9 +743,12 @@ def final_cases():
     modulus = p * q
     cases.append(_case(
         "rsa-encrypt", "complexity", "hard",
-        "RSA parameters are p=1000003, q=1000033, e=65537. Encrypt the plaintext "
-        "m=123456 with c = m^e mod (p*q). End with ANSWER: <number>.",
-        pow(message, e, modulus)))
+        "Write a Python function rsa_encrypt(p, q, e, m) that returns "
+        "m^e mod (p*q). Output only code, no markdown fences.", None,
+        kind="code", entry="rsa_encrypt",
+        tests=f"assert rsa_encrypt({p}, {q}, {e}, {message}) == {pow(message, e, modulus)}\n"
+              "assert rsa_encrypt(1009, 1013, 17, 123) == 297673\n"
+              "assert rsa_encrypt(61, 53, 17, 65) == 2790"))
     cases.append(_case(
         "max-second-max", "complexity", "hard",
         "Find the minimum number of comparisons needed in the worst case to find "

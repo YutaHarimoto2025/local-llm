@@ -109,6 +109,16 @@ def _terminate(pids: list[int], sig: int) -> None:
             pass
 
 
+def _pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
 class _HttpProbe:
     """Small helper for the local OpenAI-compatible servers on loopback."""
 
@@ -328,6 +338,232 @@ class LmStudioAdapter:
 
     def resume(self, lease: "Lease") -> str | None:
         """Backward-compatible single-profile entry point."""
+        profile = self.PROFILES[0]
+        self.load(lease, profile)
+        return profile.name
+
+
+def _feat_hari_servers() -> list[tuple[int, str]]:
+    """llama-server processes built for the feat.hari backend only."""
+    found: list[tuple[int, str]] = []
+    for entry in Path("/proc").iterdir():
+        if not entry.name.isdigit():
+            continue
+        pid = int(entry.name)
+        try:
+            cmdline = (entry / "cmdline").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        if not cmdline or not cmdline[0]:
+            continue
+        exe = cmdline[0].decode(errors="replace")
+        if "llama-server" not in exe or "llama.cpp-feat-hari" not in exe:
+            continue
+        found.append((pid, " ".join(part.decode(errors="replace") for part in cmdline if part)))
+    return found
+
+
+class OriginalAdapter:
+    """Runs the pinned upstream llama.cpp server for the feat.hari backend.
+
+    The GPU Resource Manager owns admission, eviction and profile fitting.
+    This adapter only starts/stops llama-server and reports what is resident.
+    """
+
+    name = "original"
+
+    # Measured 2026-12-07 on this machine at the initial 0.38/0.62 split.
+    # Need values are model VRAM per GPU; desktop use is separate headroom.
+    PROFILES = (
+        LoadProfile("384K/4", 393216, 4, {0: 10700, 1: 15520}),
+        LoadProfile("384K/3", 393216, 3, {0: 10750, 1: 15530}),
+        LoadProfile("384K/2", 393216, 2, {0: 10800, 1: 15540}),
+        LoadProfile("320K/4", 327680, 4, {0: 10500, 1: 15350}),
+        LoadProfile("288K/4", 294912, 4, {0: 10400, 1: 15240}),
+        LoadProfile("256K/4", 262144, 4, {0: 10350, 1: 15100}),
+    )
+    # GPU0 is shared with the desktop, so the 384K profile only fits with
+    # almost no spare memory. The manager falls back to 320K if it does not.
+    HEADROOM_MB = {0: 0, 1: 0}
+    LOAD_TIMEOUT_S = 300.0
+    STOP_TIMEOUT_S = 60.0
+
+    def __init__(
+        self,
+        *,
+        server: str | None = None,
+        model: str | None = None,
+        mmproj: str | None = None,
+        base_url: str | None = None,
+        split: str | None = None,
+        log_dir: str | None = None,
+    ) -> None:
+        home = Path.home()
+        self.server = Path(server or os.environ.get(
+            "ORIGINAL_SERVER",
+            str(home / "opt/llama.cpp-feat-hari/build-feat-hari/bin/llama-server"),
+        )).expanduser()
+        model_dir = home / ".lmstudio/models/lmstudio-community/Qwen4-35B-A3B-GGUF"
+        self.model = Path(model or os.environ.get(
+            "ORIGINAL_MODEL", str(model_dir / "Qwen4-35B-A3B-Q4_K_M.gguf"))).expanduser()
+        self.mmproj = Path(mmproj or os.environ.get(
+            "ORIGINAL_MMPROJ", str(model_dir / "mmproj-Qwen4-35B-A3B-BF16.gguf"))).expanduser()
+        url = (base_url or os.environ.get("ORIGINAL_URL", "http://127.0.0.1:8791/v1")).rstrip("/")
+        self._probe = _HttpProbe(url, timeout=3.0)
+        parsed = urllib.parse.urlsplit(url)
+        self._host = parsed.hostname or "127.0.0.1"
+        self._port = parsed.port or 8791
+        self.split = split or os.environ.get("ORIGINAL_SPLIT", "0.38,0.62")
+        self.log_dir = Path(log_dir or os.environ.get(
+            "ORIGINAL_LOG_DIR", str(home / ".cache/feat-hari"))).expanduser()
+        self._proc: subprocess.Popen | None = None
+        self._profile: str | None = None
+
+    # --- inventory ----------------------------------------------------
+    def _models(self) -> set[str]:
+        try:
+            with urllib.request.urlopen(self._probe.base_url + "/v1/models", timeout=2.0) as response:
+                payload = json.loads(response.read() or b"{}")
+        except (urllib.error.URLError, OSError, ValueError):
+            return set()
+        return {str(item.get("id")) for item in payload.get("data", []) if item.get("id")}
+
+    def loaded(self) -> set[str]:
+        return self._models() if self._probe.health() else set()
+
+    def _props(self) -> dict | None:
+        try:
+            with urllib.request.urlopen(self._probe.base_url + "/props", timeout=3.0) as response:
+                return json.loads(response.read() or b"{}")
+        except (urllib.error.URLError, OSError, ValueError):
+            return None
+
+    def effective(self, lease: "Lease") -> str | None:
+        props = self._props()
+        if not props:
+            return None
+        context = ((props.get("default_generation_settings") or {}).get("n_ctx"))
+        if not isinstance(context, int):
+            return None
+        for profile in self.PROFILES:
+            if profile.context == context:
+                return profile.name
+        return f"{context // 1024}K"
+
+    # --- lifecycle ----------------------------------------------------
+    def _command(self, lease: "Lease", profile: LoadProfile, log_path: Path) -> list[str]:
+        alias = lease.model or "qwen4-35b-a3b"
+        return [
+            str(self.server),
+            "-m", str(self.model),
+            "-mm", str(self.mmproj),
+            "-c", str(profile.context),
+            "-np", str(profile.parallel),
+            "-fa", "on",
+            "-kvu",
+            "-ctk", "q4_0",
+            "-ctv", "q4_0",
+            "-sm", "layer",
+            "-ts", self.split,
+            "-ngl", "all",
+            "-b", "1024",
+            "-ub", "256",
+            "-a", alias,
+            "--host", self._host,
+            "--port", str(self._port),
+            "--jinja",
+            "--reasoning-format", "deepseek",
+            "--no-webui",
+            "--no-mmproj-offload",
+            "--log-file", str(log_path),
+        ]
+
+    def _wait_ready(self, model: str, timeout: float) -> bool:
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            if self._proc is not None and self._proc.poll() is not None:
+                return False
+            if self._probe.health() and model in self._models():
+                return True
+            time.sleep(0.5)
+        return False
+
+    def _stop_processes(self) -> None:
+        pids = {pid for pid, _ in _feat_hari_servers()}
+        if self._proc is not None and self._proc.poll() is None:
+            pids.add(self._proc.pid)
+        if pids:
+            _terminate(sorted(pids), signal.SIGTERM)
+            deadline = time.monotonic() + self.STOP_TIMEOUT_S
+            while time.monotonic() < deadline:
+                if not any(_pid_alive(pid) for pid in pids):
+                    break
+                time.sleep(0.5)
+            else:
+                _terminate(sorted(pids), signal.SIGKILL)
+        if self._proc is not None:
+            try:
+                self._proc.wait(timeout=5.0)
+            except subprocess.TimeoutExpired:
+                pass
+        self._proc = None
+        self._profile = None
+
+    def profiles(self, lease: "Lease") -> tuple[LoadProfile, ...]:
+        return self.PROFILES
+
+    def load(self, lease: "Lease", profile: LoadProfile) -> None:
+        model = lease.model or "qwen4-35b-a3b"
+        if self._probe.health() and model in self._models():
+            self._profile = self.effective(lease) or profile.name
+            return
+        if not self.server.exists():
+            raise AdapterError(f"llama-server not found at {self.server}")
+        if not self.model.exists():
+            raise AdapterError(f"model not found at {self.model}")
+        if self._probe.health() or self._port_open():
+            # A stale or foreign server owns the port. Reclaim only our own.
+            if not _feat_hari_servers():
+                raise AdapterError(f"port {self._port} is used by another process")
+            self._stop_processes()
+        self.log_dir.mkdir(parents=True, exist_ok=True)
+        log_path = self.log_dir / f"llama-server-{profile.name.replace('/', '-')}.log"
+        command = self._command(lease, profile, log_path)
+        _log.warning("starting original backend: %s", " ".join(command))
+        with log_path.open("ab") as log:
+            self._proc = subprocess.Popen(
+                command, stdout=log, stderr=subprocess.STDOUT,
+                stdin=subprocess.DEVNULL, start_new_session=True,
+            )
+        if not self._wait_ready(model, self.LOAD_TIMEOUT_S):
+            detail = ""
+            try:
+                detail = log_path.read_text(errors="replace").strip().splitlines()[-1]
+            except (OSError, IndexError):
+                pass
+            self._stop_processes()
+            raise AdapterError(f"original backend did not become ready: {detail}")
+        self._profile = profile.name
+
+    def _port_open(self) -> bool:
+        try:
+            with socket.create_connection((self._host, self._port), timeout=0.5):
+                return True
+        except OSError:
+            return False
+
+    def suspend(self, lease: "Lease") -> None:
+        before = _vram_free_mb()
+        self._stop_processes()
+        if self._port_open():
+            raise AdapterError(f"port {self._port} still open after stopping llama-server")
+        if not _wait_freed(lease, 30.0, before):
+            raise AdapterError(f"VRAM not released after stopping {self.name}")
+
+    def unload(self, lease: "Lease") -> None:
+        self.suspend(lease)
+
+    def resume(self, lease: "Lease") -> str | None:
         profile = self.PROFILES[0]
         self.load(lease, profile)
         return profile.name

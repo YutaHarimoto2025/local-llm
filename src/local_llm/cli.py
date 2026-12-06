@@ -214,7 +214,8 @@ def cmd_serve(args: argparse.Namespace) -> int:
     from .proxy import serve
 
     client = LocalLLMClient(backend=args.backend)
-    port = args.port or (8766 if client.backend.name == "yasakani" else 1240)
+    default_port = {"yasakani": 8766, "original": 8767}.get(client.backend.name, 1240)
+    port = args.port or default_port
     serve(client, args.host, port)
     return 0
 

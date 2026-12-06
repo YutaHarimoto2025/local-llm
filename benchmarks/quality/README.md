@@ -17,14 +17,14 @@
 
 最終セットの SHA-256:
 
-    f2f623db84ac1dd8f4ca441362e405389ec5692164d3478d81283a709651f606  cases.json
+    31bbc76f2d6bbb99da0b2c0dfff9f0d2fc7f085c9178f568661b07bbeee4df37  cases.json
 
 変更した場合はこの値を更新し、変更理由を記録します。Easy 5問は既存の回帰問題から選んだものです。
 既存の benchmarks/math/cases.json と benchmarks/coding/cases.json は削除せず、従来の回帰テストとして残します。
 
-現時点は予備評価前の候補固定です。全バックエンド・全エフォートで飽和と全滅を確認し、
-問題を差し替えた後に最終固定とします。手順は
-[@docs/issues/1207_quality_preeval.md](../../docs/issues/1207_quality_preeval.md) を参照します。
+2026-12-07 の予備評価を経て確定しました。LM Studio、YASAKANI、未改修 feat.hari の
+off / high で正答率は 0.84〜0.88、全構成で不正解の問題はありません。結果は
+docs/report/20261207-quality-baseline.html に記録しています。以後の設定調整は dev セットだけを使います。
 
 ## 採点
 

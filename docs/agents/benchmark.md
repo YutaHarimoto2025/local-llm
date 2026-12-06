@@ -41,6 +41,20 @@ bind し、 --unshare-all  でネットワーク・PID・IPC 等を分離し、�
     python3 benchmarks/quality/build_cases.py
     PYTHONPATH=src python3 benchmarks/quality/verify_cases.py
 
+2026-12-07 の予備評価（最終セット確定）:
+
+| 構成 | 正答率 | Easy | Medium | Hard | 平均秒 |
+|---|---:|---:|---:|---:|---:|
+| LM Studio off | 0.88 | 1.00 | 0.88 | 0.85 | 14.5 |
+| LM Studio high | 0.86 | 1.00 | 0.88 | 0.80 | 16.0 |
+| feat.hari off | 0.84 | 0.80 | 0.80 | 0.90 | 8.7 |
+| feat.hari high | 0.86 | 1.00 | 0.88 | 0.80 | 13.9 |
+| YASAKANI off | 0.84 | 1.00 | 0.88 | 0.75 | 4.3 |
+| YASAKANI high | 0.84 | 1.00 | 0.84 | 0.80 | 6.8 |
+
+全構成で不正解の問題はなく、正答率の飽和もない。レポートは
+docs/report/20261207-quality-baseline.html。以後の設定調整は dev セットだけを使います。
+
 複数の結果 JSON から HTML 報告の spec を作る場合:
 
     python3 scripts/quality_report.py /tmp/opencode/quality-spec.json benchmarks/results/bench-*.json

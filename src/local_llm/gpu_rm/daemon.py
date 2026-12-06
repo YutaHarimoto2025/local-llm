@@ -12,7 +12,7 @@ import time
 import traceback
 from typing import Any
 
-from .adapters import ExternalAdapter, LmStudioAdapter, YasakaniAdapter
+from .adapters import ExternalAdapter, LmStudioAdapter, OriginalAdapter, YasakaniAdapter
 from .config import load_config
 from .gpus import NvidiaSmiProvider
 from .manager import Manager
@@ -138,6 +138,7 @@ def main() -> int:
     adapters = {
         "external": ExternalAdapter(),
         "lmstudio": LmStudioAdapter(),
+        "original": OriginalAdapter(),
         "yasakani": YasakaniAdapter(),
     }
     manager = Manager(config, NvidiaSmiProvider(), adapters)

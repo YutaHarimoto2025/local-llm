@@ -29,7 +29,20 @@ group = "qwen4"
 ttl = 0                    # LM Studio has its own idle TTL
 gpus = [0, 1]
 gpu_count = 2
-vram_mb = [12000, 15600]   # measured per GPU at 384K; GPU0=4080, GPU1=5060 Ti
+vram_mb = [11200, 14950]   # reserve the smallest LM Studio profile; load picks what fits
+
+# feat.hari: pinned upstream llama.cpp, CUDA 13.2, both GPUs.
+[jobs.qwen4-original]
+priority = 20
+preemptible = true
+adapter = "original"
+model = "qwen4-35b-a3b"
+shared = true
+group = "qwen4"
+ttl = 3600
+gpus = [0, 1]
+gpu_count = 2
+vram_mb = [10350, 15100]   # reserve the smallest profile; load picks the best that fits
 
 # YASAKANI 0.6.6, single GPU (Qwen4 has no tensor parallelism), on the 5060 Ti.
 [jobs.qwen4-yasakani]
@@ -42,4 +55,4 @@ group = "qwen4"
 ttl = 3600
 gpus = [1]
 gpu_count = 1
-vram_mb = 15800            # provisional; replaced by the measured peak
+vram_mb = 15150            # reserve its single 512K/1 profile

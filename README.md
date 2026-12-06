@@ -1,7 +1,8 @@
 # local-llm
 
-Qwen4-35B-A3B を LM Studio 上で共有し、OpenCode 以外の Agent からも直接利用するための
-クライアント、ベンチマーク、GPU 資源管理のリポジトリです。
+Qwen4-35B-A3B を LM Studio、YASAKANI、feat.hari（llama.cpp）で共有し、
+OpenCode 以外の Agent からも直接利用するためのクライアント、ベンチマーク、
+GPU 資源管理のリポジトリです。
 
 ## 現在の構成
 
