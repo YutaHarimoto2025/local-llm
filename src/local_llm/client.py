@@ -43,9 +43,15 @@ class LocalLLMClient:
         self,
         settings: Settings | None = None,
         gpu_manager: GpuManagerClient | None = None,
+        backend: str | None = None,
     ) -> None:
         self.settings = settings or load_settings()
+        self.backend = self.settings.backend(backend)
         self._gpu = gpu_manager or GpuManagerClient(self.settings.rm_socket)
+
+    @property
+    def gpu(self) -> GpuManagerClient:
+        return self._gpu
 
     # --- public API ---------------------------------------------------
     @property
@@ -65,6 +71,7 @@ class LocalLLMClient:
         response_format: dict[str, Any] | None = None,
         timeout: float | None = None,
         cancel_event: threading.Event | None = None,
+        sampling: dict[str, float] | None = None,
     ) -> AskResult:
         body = self._build_body(
             prompt,
@@ -76,6 +83,7 @@ class LocalLLMClient:
             temperature=temperature,
             response_format=response_format,
             stream=False,
+            sampling_overrides=sampling,
         )
         with self._lease(timeout):
             raw = self._post(body, timeout=timeout or self.settings.request_timeout)
@@ -94,6 +102,7 @@ class LocalLLMClient:
         response_format: dict[str, Any] | None = None,
         timeout: float | None = None,
         cancel_event: threading.Event | None = None,
+        sampling: dict[str, float] | None = None,
     ) -> Iterable[StreamEvent]:
         body = self._build_body(
             prompt,
@@ -105,6 +114,7 @@ class LocalLLMClient:
             temperature=temperature,
             response_format=response_format,
             stream=True,
+            sampling_overrides=sampling,
         )
         with self._lease(timeout):
             yield from self._stream(body, effort or self.settings.default_effort, timeout, cancel_event)
@@ -123,7 +133,7 @@ class LocalLLMClient:
             self,
             prompts,
             effort=effort,
-            max_parallel=max_parallel or self.settings.max_parallel,
+            max_parallel=max_parallel or self.backend.max_parallel,
             **kwargs,
         )
 
@@ -140,12 +150,13 @@ class LocalLLMClient:
         temperature: float | None,
         response_format: dict[str, Any] | None,
         stream: bool,
+        sampling_overrides: dict[str, float] | None = None,
     ) -> dict[str, Any]:
         effort = effort or self.settings.default_effort
-        if effort not in ("off", "high"):
+        if effort not in self.backend.efforts:
             raise UnsupportedFeature(
-                "LM Studio supports only off/high for qwen4-35b-a3b; "
-                "low and xhigh are silently mapped to high by the backend"
+                f"backend {self.backend.name} supports only {self.backend.efforts}; "
+                f"got {effort!r}"
             )
         messages: list[dict[str, Any]] = []
         if system:
@@ -158,16 +169,18 @@ class LocalLLMClient:
         else:
             messages.append({"role": "user", "content": prompt})
 
-        sampling = self.settings.sampling(effort)
+        resolved = self.settings.sampling(effort)
+        if sampling_overrides:
+            resolved.update({key: float(value) for key, value in sampling_overrides.items() if value is not None})
         if temperature is not None:
-            sampling["temperature"] = temperature
+            resolved["temperature"] = temperature
         body: dict[str, Any] = {
-            "model": self.settings.model,
+            "model": self.backend.model,
             "messages": messages,
             "max_tokens": max_tokens or self.settings.max_output_tokens,
             "stream": stream,
-            "reasoning_effort": "none" if effort == "off" else "high",
-            **sampling,
+            "reasoning_effort": self.backend.effort_value(effort),
+            **resolved,
         }
         if stream:
             body["stream_options"] = {"include_usage": True}
@@ -179,10 +192,13 @@ class LocalLLMClient:
     def _lease(self, timeout: float | None):
         if not self.settings.require_gpu_manager:
             return _NullLease()
-        return self._gpu.lease("qwen4", timeout=timeout or self.settings.connect_timeout)
+        # Waiting in the admission queue is normal in a one-resident system;
+        # only the request itself carries a shorter timeout.
+        wait = timeout or self.settings.request_timeout
+        return self._gpu.lease(self.backend.job, timeout=wait, load=self.backend.needs_load)
 
     def _url(self) -> str:
-        return self.settings.base_url.rstrip("/") + "/chat/completions"
+        return self.backend.base_url.rstrip("/") + "/chat/completions"
 
     def _post(self, body: dict[str, Any], timeout: float) -> dict[str, Any]:
         payload = json.dumps(body).encode()
@@ -261,7 +277,7 @@ class LocalLLMClient:
         result = AskResult(
             text="".join(text),
             reasoning="".join(reasoning),
-            model=self.settings.model,
+            model=self.backend.model,
             effort=effort,
             usage=usage,
             ttft_s=first,
@@ -282,7 +298,7 @@ class LocalLLMClient:
         return AskResult(
             text=message.get("content") or "",
             reasoning=message.get("reasoning_content") or "",
-            model=raw.get("model", self.settings.model),
+            model=raw.get("model", self.backend.model),
             effort=effort,
             usage=usage,
             ttft_s=ttft_s,

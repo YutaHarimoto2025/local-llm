@@ -1,0 +1,13 @@
+{
+ "trace_id": "l03-paraphrase",
+ "backend": "lmstudio",
+ "model": "qwen4-35b-a3b",
+ "effort": "high",
+ "turns": [
+  {
+   "reasoning": "The model allocation must shift by about 600 MiB.\n\nWe need to move roughly 0.6 GiB of the model.\n\nAfter that, GPU0 will have enough free memory.",
+   "answer": "The config ratio is 0.38/0.62.",
+   "finish_reason": "stop"
+  }
+ ]
+}

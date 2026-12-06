@@ -1,0 +1,32 @@
+[
+ {
+  "fixture": "productive_reasoning/p01_math_proof.json",
+  "normal": true,
+  "loops": []
+ },
+ {
+  "fixture": "productive_reasoning/p02_numeric_steps.json",
+  "normal": true,
+  "loops": []
+ },
+ {
+  "fixture": "productive_reasoning/p03_debugging.json",
+  "normal": true,
+  "loops": []
+ },
+ {
+  "fixture": "productive_reasoning/p04_hypotheses.json",
+  "normal": true,
+  "loops": []
+ },
+ {
+  "fixture": "productive_reasoning/p05_summary.json",
+  "normal": true,
+  "loops": []
+ },
+ {
+  "fixture": "productive_reasoning/p06_long_derivation.json",
+  "normal": true,
+  "loops": []
+ }
+]

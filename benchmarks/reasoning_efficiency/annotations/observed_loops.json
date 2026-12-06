@@ -1,0 +1,44 @@
+[
+ {
+  "fixture": "observed_loops/observed_vram_reconstructed.json",
+  "normal": false,
+  "loops": [
+   {
+    "types": [
+     "calculation"
+    ],
+    "start_text": "Free memory = total - used = 16376 - 14882 = 1494 MiB.",
+    "occurrence": 1
+   },
+   {
+    "types": [
+     "sentence",
+     "semantic"
+    ],
+    "start_text": "The vram_mb field is only used for admission control.",
+    "occurrence": 2
+   },
+   {
+    "types": [
+     "intent"
+    ],
+    "start_text": "The user wants GPU0 to have about 2 GiB free.",
+    "occurrence": 2
+   },
+   {
+    "types": [
+     "termination"
+    ],
+    "start_text": "OK, decision time.",
+    "end_text": "The user wants GPU0 to have about 2 GiB free."
+   },
+   {
+    "types": [
+     "semantic"
+    ],
+    "start_text": "The config ratio is applied at load time.",
+    "occurrence": 1
+   }
+  ]
+ }
+]

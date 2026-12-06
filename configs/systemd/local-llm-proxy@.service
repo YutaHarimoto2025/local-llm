@@ -1,0 +1,15 @@
+[Unit]
+Description=Admission proxy for the %i local LLM backend
+After=graphical-session.target gpu-rm.service
+Wants=gpu-rm.service
+
+[Service]
+Type=simple
+ExecStart=%h/workspace/local-llm/scripts/local-llm serve --backend %i
+Restart=on-failure
+RestartSec=3
+StandardOutput=append:%h/.cache/local-llm-proxy-%i.log
+StandardError=append:%h/.cache/local-llm-proxy-%i.log
+
+[Install]
+WantedBy=default.target

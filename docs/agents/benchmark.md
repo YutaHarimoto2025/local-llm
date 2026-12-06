@@ -1,6 +1,6 @@
 # ベンチマークと環境検証
 
-## ベンチマーク
+## 品質・性能ベンチマーク
 
     local-llm benchmark --quick                 # 約 25–60 秒
     local-llm benchmark --suite coding
@@ -17,10 +17,29 @@ GPU ごとのピーク VRAM と、同一時刻の合計ピークを別項目で�
 bind し、 --unshare-all  でネットワーク・PID・IPC 等を分離し、一時 directory だけを書き込み可能に
 します。実行は  /usr/bin/python3 -I  です。結果には  sandbox=bwrap  を記録します。
 
+## 推論ループ
+
+検出器の説明と指標の定義は [@docs/agents/reasoning_efficiency.md](reasoning_efficiency.md) を参照します。
+
+    local-llm benchmark --suite reasoning-detector
+    local-llm benchmark --suite reasoning-detector --trace trace.json
+    local-llm benchmark --suite reasoning-efficiency --backend lmstudio --effort high
+    local-llm benchmark --suite reasoning-efficiency --backend yasakani --effort high
+    local-llm benchmark --suite reasoning-efficiency --backend all --quick
+    local-llm benchmark --suite reasoning-efficiency --backend all --sweep sampling
+    local-llm benchmark --suite reasoning-efficiency --backend all --sweep instructions
+
+結果は  benchmarks/results/reasoning/YYYYMMDD/  に保存します。バックエンド定義は
+ configs/local-llm.toml  を正本とし、GPU Resource Manager のリースを経由します。
+
+合成データによる検出器評価は小規模であり、実ログへの一般化を示しません。
+  reasoning-agent  は sandbox の Agent 実行部が未実装のため、現状は明示的にエラーを返します。
+
 ## 環境検証
 
     scripts/verify_environment.py       # autostart・API・GPU RM・JIT・TTL・退避（再起動しない）
     scripts/verify_mixed_parallel.py    # OpenCode 2 件 + CLI 2 件の同時実行
+    scripts/verify_reasoning_policy.py  # 指示追加の適用ログを確認
 
  scripts/verify_environment.py  は次を確認します。
 

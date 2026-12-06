@@ -1,0 +1,19 @@
+# Reasoning-loop benchmark settings.
+# Backends come from configs/local-llm.toml so the benchmark, CLI, and proxy
+# share one definition. Only detector thresholds and safety limits live here.
+
+[detector]
+min_sentence_tokens = 6
+sentence_similarity = 0.85
+claim_similarity = 0.70
+min_loop_confidence = 0.5
+min_loop_tokens = 4
+termination_min_after = 30
+stall_tokens = 150
+plan_similarity = 0.70
+intent_similarity = 0.8
+hypothesis_similarity = 0.75
+
+[benchmark]
+max_tokens = 2400
+timeout_seconds = 600.0

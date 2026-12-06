@@ -21,6 +21,14 @@ def _read_prompt(args: argparse.Namespace) -> str:
     raise SystemExit("prompt is required (argument or stdin)")
 
 
+def _with_instructions(system: str | None, name: str) -> str | None:
+    if name == "none":
+        return system
+    from .instructions import InstructionSet, append_once
+
+    return append_once(system, InstructionSet.parse(name).suffix())
+
+
 def _result_payload(result: Any) -> dict[str, Any]:
     return {
         "text": result.text,
@@ -40,18 +48,19 @@ def _result_payload(result: Any) -> dict[str, Any]:
 
 
 def cmd_ask(args: argparse.Namespace) -> int:
-    client = LocalLLMClient()
+    client = LocalLLMClient(backend=args.backend)
     prompt = _read_prompt(args)
     attached = [Path(path).read_text() for path in args.file or []]
     if attached:
         prompt = "\n\n".join([*attached, prompt])
     images = [Path(path) for path in args.image or []]
+    system = _with_instructions(args.system, args.instructions)
     try:
         if args.stream:
             for event in client.stream(
                 prompt,
                 effort=args.effort,
-                system=args.system,
+                system=system,
                 images=images,
                 max_tokens=args.max_tokens,
                 temperature=args.temperature,
@@ -69,7 +78,7 @@ def cmd_ask(args: argparse.Namespace) -> int:
         result = client.ask(
             prompt,
             effort=args.effort,
-            system=args.system,
+            system=system,
             images=images,
             max_tokens=args.max_tokens,
             temperature=args.temperature,
@@ -92,10 +101,13 @@ def cmd_batch(args: argparse.Namespace) -> int:
     tasks = json.loads(Path(args.tasks).read_text())
     if not isinstance(tasks, list):
         raise SystemExit("tasks file must contain a JSON array")
-    client = LocalLLMClient()
+    client = LocalLLMClient(backend=args.backend)
     prompts = [task if isinstance(task, str) else task["prompt"] for task in tasks]
     effort = args.effort or client.effort
-    results = client.ask_many(prompts, effort=effort, max_parallel=args.parallel)
+    system = _with_instructions(None, args.instructions)
+    results = client.ask_many(
+        prompts, effort=effort, max_parallel=args.parallel, system=system,
+    )
     payload: list[dict[str, Any]] = []
     failures = 0
     for task, result in zip(tasks, results):
@@ -117,17 +129,44 @@ def cmd_batch(args: argparse.Namespace) -> int:
 
 
 def cmd_benchmark(args: argparse.Namespace) -> int:
-    from .benchmark import run_benchmark
+    from .benchmark import run_benchmark, run_reasoning_benchmark
 
-    summary = run_benchmark(
-        LocalLLMClient(),
-        quick=args.quick,
-        suite=args.suite,
-        runs=args.runs,
-        detailed=args.detailed,
-        out_dir=Path(args.out) if args.out else None,
+    out_dir = Path(args.out) if args.out else None
+    if args.suite and args.suite.startswith("reasoning"):
+        try:
+            summary = run_reasoning_benchmark(
+                suite=args.suite,
+                trace_path=args.trace,
+                backend=args.backend,
+                effort=args.effort or "high",
+                runs=args.runs,
+                quick=args.quick,
+                sweep=args.sweep,
+                out_dir=out_dir,
+                limit=args.limit,
+                max_tokens=args.max_tokens,
+                timeout=args.timeout,
+                instructions=args.instructions,
+            )
+        except LocalLLMError as exc:
+            print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
+            return 2
+        return 0 if summary.get("ok") else 2
+    names = (
+        sorted(load_settings().backends) if args.backend == "all" else [args.backend]
     )
-    return 0 if summary.get("ok") else 2
+    summaries = [
+        run_benchmark(
+            LocalLLMClient(backend=name),
+            quick=args.quick,
+            suite=args.suite,
+            runs=args.runs,
+            detailed=args.detailed,
+            out_dir=out_dir,
+        )
+        for name in names
+    ]
+    return 0 if all(summary.get("ok") for summary in summaries) else 2
 
 
 def cmd_status(args: argparse.Namespace) -> int:
@@ -163,6 +202,17 @@ def cmd_status(args: argparse.Namespace) -> int:
         for lease in gpu_data.get("leases", []):
             print(f"lease {lease['job']} prio={lease['priority']} state={lease['state']}")
     print(f"LM Studio models: {payload['lmstudio']}")
+    for name, backend in settings.backends.items():
+        print(f"backend {name}: {backend.base_url} model={backend.model} job={backend.job}")
+    return 0
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    from .proxy import serve
+
+    client = LocalLLMClient(backend=args.backend)
+    port = args.port or (8766 if client.backend.name == "yasakani" else 1240)
+    serve(client, args.host, port)
     return 0
 
 
@@ -173,6 +223,7 @@ def build_parser() -> argparse.ArgumentParser:
     ask = sub.add_parser("ask", help="send one prompt")
     ask.add_argument("prompt", nargs="*")
     ask.add_argument("--effort", choices=EFFORTS)
+    ask.add_argument("--backend")
     ask.add_argument("--system")
     ask.add_argument("--file", action="append")
     ask.add_argument("--image", action="append")
@@ -181,23 +232,42 @@ def build_parser() -> argparse.ArgumentParser:
     ask.add_argument("--timeout", type=float)
     ask.add_argument("--stream", action="store_true")
     ask.add_argument("--json", action="store_true")
+    ask.add_argument("--instructions", choices=["none", "anti-loop", "japanese", "both"], default="none")
     ask.set_defaults(func=cmd_ask)
 
     batch = sub.add_parser("batch", help="run a JSON list of tasks in parallel")
     batch.add_argument("tasks")
     batch.add_argument("--parallel", type=int, default=4)
     batch.add_argument("--effort", choices=EFFORTS)
+    batch.add_argument("--backend")
     batch.add_argument("--json", action="store_true")
+    batch.add_argument("--instructions", choices=["none", "anti-loop", "japanese", "both"], default="none")
     batch.set_defaults(func=cmd_batch)
 
     bench = sub.add_parser("benchmark", help="run quality/performance benchmarks")
-    group = bench.add_mutually_exclusive_group()
-    group.add_argument("--quick", action="store_true")
-    group.add_argument("--suite", choices=["coding", "vision", "math", "effort", "parallel", "performance"])
+    bench.add_argument("--quick", action="store_true")
+    bench.add_argument("--suite", choices=[
+        "coding", "vision", "math", "effort", "parallel", "performance",
+        "reasoning-detector", "reasoning-efficiency", "reasoning-agent",
+    ])
+    bench.add_argument("--trace", help="saved reasoning trace JSON (reasoning-detector)")
+    bench.add_argument("--backend", default="lmstudio")
+    bench.add_argument("--effort", choices=["off", "high"])
+    bench.add_argument("--sweep", choices=["sampling", "instructions"])
+    bench.add_argument("--instructions", choices=["none", "anti-loop", "japanese", "both"], default="none")
+    bench.add_argument("--limit", type=int)
+    bench.add_argument("--max-tokens", type=int, default=2400)
+    bench.add_argument("--timeout", type=float)
     bench.add_argument("--detailed", action="store_true")
     bench.add_argument("--runs", type=int, default=2)
     bench.add_argument("--out")
     bench.set_defaults(func=cmd_benchmark)
+
+    proxy = sub.add_parser("serve", help="admission proxy in front of a backend")
+    proxy.add_argument("--backend")
+    proxy.add_argument("--host", default="127.0.0.1")
+    proxy.add_argument("--port", type=int)
+    proxy.set_defaults(func=cmd_serve)
 
     status = sub.add_parser("status", help="show GPU manager and LM Studio state")
     status.add_argument("--json", action="store_true")

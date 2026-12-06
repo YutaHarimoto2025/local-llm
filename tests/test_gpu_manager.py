@@ -24,6 +24,10 @@ class FakeAdapter:
     def __init__(self, provider: FakeProvider) -> None:
         self.provider = provider
         self.suspended: list[str] = []
+        self.models: set[str] = set()
+
+    def loaded(self) -> set[str]:
+        return set(self.models)
 
     def suspend(self, lease) -> None:
         self.suspended.append(lease.id)
@@ -108,3 +112,102 @@ def test_higher_priority_is_admitted_first() -> None:
     high.join(2)
     assert results.get("high") == "granted"
     assert results.get("low") == "timeout" or results.get("low") == "granted"
+
+class FakeYasakaniAdapter(FakeAdapter):
+    name = "yasakani"
+
+
+def make_group_manager(used: dict[int, int]) -> tuple[Manager, FakeProvider, FakeAdapter, FakeYasakaniAdapter]:
+    from pathlib import Path
+
+    jobs = {
+        "lm": JobSpec("lm", 20, True, "lmstudio", (0,), 1, (14000,), model="m",
+                     shared=True, group="qwen4", ttl_s=60),
+        "ya": JobSpec("ya", 20, True, "yasakani", (0,), 1, (14000,), model="y",
+                     shared=True, group="qwen4", ttl_s=60),
+    }
+    config = Config(Path("/nonexistent.toml"), Path("/nonexistent.sock"), 1.0, jobs)
+    provider = FakeProvider(used)
+    lm = FakeAdapter(provider)
+    ya = FakeYasakaniAdapter(provider)
+    manager = Manager(config, provider, {"lmstudio": lm, "yasakani": ya},
+                      reservation_grace=100.0)
+    return manager, provider, lm, ya
+
+
+def test_equal_priority_peer_is_unloaded_when_idle() -> None:
+    manager, provider, lm, _ = make_group_manager({0: 15000})
+    lm.models = {"m"}
+    manager.poll_external()
+    assert any(l["resident"] for l in manager.status()["leases"])
+    lease = manager.acquire('ya', timeout=3)
+    assert lease.job == "ya"
+    assert lm.suspended, "the idle resident model must make room"
+
+
+def test_equal_priority_peer_is_kept_while_computing() -> None:
+    manager, provider, lm, _ = make_group_manager({0: 15000})
+    lm.models = {"m"}
+    manager.poll_external()
+    running = manager.acquire("lm", timeout=2)  # joins the resident, marks it busy
+    with pytest.raises(TimeoutError):
+        manager.acquire("ya", timeout=0.8)
+    assert not lm.suspended
+    manager.release(running.id)
+
+
+def test_idle_ttl_unloads_resident_instance() -> None:
+    manager, provider, lm, _ = make_group_manager({0: 15000})
+    lm.models = {"m"}
+    manager.poll_external()
+    manager.tick_idle(now=time.monotonic())
+    manager.tick_idle(now=time.monotonic() + 61)
+    assert lm.suspended
+
+def test_fifo_keeps_a_waiting_backend_from_starving() -> None:
+    manager, provider, lm, _ = make_group_manager({0: 15000})
+    lm.models = {"m"}
+    manager.poll_external()
+    running = manager.acquire("lm", timeout=2)
+    granted: dict[str, object] = {}
+
+    def wait_ya() -> None:
+        try:
+            granted['ya'] = manager.acquire('ya', timeout=10)
+        except TimeoutError:
+            granted['ya'] = 'timeout'
+
+    thread = threading.Thread(target=wait_ya)
+    thread.start()
+    time.sleep(0.4)
+    # The resident backend must not slip in front of the older peer waiter.
+    with pytest.raises(TimeoutError):
+        manager.acquire("lm", timeout=0.8)
+    manager.release(running.id)
+    thread.join(5)
+    assert granted.get("ya") not in (None, "timeout")
+    assert lm.suspended
+
+
+def test_draining_is_reported_while_a_peer_waits() -> None:
+    manager, provider, lm, _ = make_group_manager({0: 15000})
+    lm.models = {"m"}
+    manager.poll_external()
+    running = manager.acquire("lm", timeout=2)
+    thread = threading.Thread(target=lambda: _swallow(lambda: manager.acquire('ya', timeout=1)))
+    thread.start()
+    time.sleep(0.4)
+    resident = [l for l in manager.status()['leases'] if l['resident']][0]
+    assert resident['draining'] is True
+    assert resident['idle'] is False
+    manager.release(running.id)
+    thread.join(3)
+
+
+def _swallow(fn) -> None:
+    try:
+        fn()
+    except TimeoutError:
+        pass
+
+

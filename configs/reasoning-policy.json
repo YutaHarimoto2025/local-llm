@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "allowlist": [
+    { "providerID": "lmstudio", "modelID": "qwen4-35b-a3b" },
+    { "providerID": "yasakani", "modelID": "qwen4-35b-a3b" }
+  ],
+  "instructions": {
+    "anti_loop": false,
+    "japanese_output": false
+  },
+  "debug": false
+}

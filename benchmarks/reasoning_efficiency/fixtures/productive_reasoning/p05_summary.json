@@ -1,0 +1,13 @@
+{
+ "trace_id": "p05-summary",
+ "backend": "lmstudio",
+ "model": "qwen4-35b-a3b",
+ "effort": "high",
+ "turns": [
+  {
+   "reasoning": "The document describes a GPU resource manager with four priority slots.\n\nEach slot reserves VRAM according to a priority table.\n\nHigh priority jobs can preempt low priority jobs after a grace period.\n\nThe manager waits for that grace period before suspending a lease.\n\nAfter suspension, it rechecks free VRAM and resumes the lease.\n\nThe recheck prevents two jobs from sharing the same reserved memory.",
+   "answer": "The config ratio is 0.38/0.62.",
+   "finish_reason": "stop"
+  }
+ ]
+}

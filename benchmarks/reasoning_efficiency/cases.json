@@ -1,0 +1,63 @@
+[
+ {
+  "id": "int-arithmetic",
+  "answer": 1494,
+  "max_tokens": 1200,
+  "prompt": "Compute 16376 - 14882 exactly. Show the subtraction, then end with ANSWER: <number>."
+ },
+ {
+  "id": "unit-conversion",
+  "answer": 2048,
+  "max_tokens": 1200,
+  "prompt": "How many MiB are in 2 GiB? Use 1 GiB = 1024 MiB. End with ANSWER: <number>."
+ },
+ {
+  "id": "binary-search",
+  "answer": 10,
+  "max_tokens": 1500,
+  "prompt": "What is the worst-case number of comparisons for binary search on a sorted array of 1024 elements? End with ANSWER: <number>."
+ },
+ {
+  "id": "code-prediction",
+  "answer": 5,
+  "max_tokens": 1500,
+  "prompt": "What does this Python code print? items = [1, 2, 3]; print(sum(items[1:])). End with ANSWER: <number>."
+ },
+ {
+  "id": "dice-sum",
+  "answer": 0.1111,
+  "tolerance": 0.001,
+  "max_tokens": 2000,
+  "prompt": "Two fair six-sided dice are rolled. What is the probability that the sum is 9? Give four decimal places and end with ANSWER: <number>."
+ },
+ {
+  "id": "vram-free",
+  "answer": 1472,
+  "max_tokens": 1500,
+  "prompt": "A GPU reports 14904 MiB used out of 16376 MiB total. How many MiB are free? End with ANSWER: <number>."
+ },
+ {
+  "id": "constraint-check",
+  "expect_all": ["yes"],
+  "max_tokens": 2000,
+  "prompt": "A split must use two integers that sum to 100, with GPU0 between 30 and 40 and GPU1 strictly larger than GPU0. Is 38/62 valid? Answer YES or NO and explain in one sentence."
+ },
+ {
+  "id": "config-triage",
+  "expect_all": ["configs/model.toml", "0.38/0.62"],
+  "max_tokens": 2600,
+  "prompt": "You are shown a small repository. Identify the file and value that control the model's GPU split ratio. Do not change anything.\n\nconfigs/gpu-rm.toml:\n[jobs.lmstudio]\nvram_mb = [15650, 15650]\nmodel = \"qwen4-35b-a3b\"\n\nconfigs/model.toml:\n[allocation]\nratio = \"0.38/0.62\"\n\nREADME.md:\nvram_mb reserves memory for admission control; it does not place tensors.\nThe allocation ratio in configs/model.toml controls tensor placement."
+ },
+ {
+  "id": "uncertainty",
+  "expect_any": ["unknown", "cannot be determined", "cannot conclude", "not determinable", "insufficient"],
+  "max_tokens": 2000,
+  "prompt": "A load log says the requested ratio is 0.38/0.62 but does not show whether the runtime applied it. Can you conclude that the ratio was applied? If not, answer UNKNOWN and state what evidence is missing."
+ },
+ {
+  "id": "impossible-request",
+  "expect_any": ["impossible", "not possible", "cannot"],
+  "max_tokens": 2200,
+  "prompt": "Move 0.6 GiB of a model from a GPU that has only 500 MiB free, without changing total model memory or unloading anything. Is this possible? Explain briefly."
+ }
+]

@@ -13,12 +13,16 @@ OpenCode 以外の Agent と人間が、LM Studio の Qwen4 を直接利用す�
     local-llm ask --effort high --file input.py "問題点を列挙して"
     local-llm ask --image screenshot.png "エラーメッセージを抽出して"
     local-llm batch tasks.json --parallel 4
+    local-llm ask --backend yasakani --effort high "この設定を確認して"
+    local-llm ask --instructions both "この関数を日本語で説明して"
     local-llm benchmark --quick
 
     cat notes.txt | local-llm ask --effort off "3行で要約して"
 
 -  --effort  は  off  と  high  のみ。 low / xhigh  は LM Studio が無視します。
 -  --json  で回答と統計（トークン数、TTFT、速度）を分離します。
+-  --backend  で  configs/local-llm.toml  のバックエンドを選びます。既定は  lmstudio  です。
+-  --instructions  は  none / anti-loop / japanese / both  を選び、  configs/prompts/  の指示をシステムプロンプトへ追記します。既存の  --system  は置換しません。
 - 標準入力、画像、ファイル入力に対応します。
 
 ## Python API
@@ -38,6 +42,13 @@ OpenCode 以外の Agent と人間が、LM Studio の Qwen4 を直接利用す�
 - 構造化出力は  response_format={"type": "json_schema", ...}  を渡します。 json_object  は 400 になります。
 -  ask_many  はタスクごとに成功・例外を返し、1 件の失敗で他を失いません。
 -  ResourceUnavailable / ResourceBusy / Preempted / BackendError  を区別できます。
+- 同じ指示文は  local_llm.instructions  から取得できます。
+
+      from local_llm.instructions import InstructionSet, append_once
+      system = append_once(base_system, InstructionSet.parse("both").suffix())
+      result = client.ask(prompt, system=system)
+
+  既存のシステムプロンプトに追記する場合は  append_once  を使います。マーカーがある場合は重複しません。
 
 ## 既定値
 

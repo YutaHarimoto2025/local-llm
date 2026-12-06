@@ -75,6 +75,13 @@ local-llm batch tasks.json --parallel 4</code></pre>
 <li>Python からは <code>LocalLLMClient</code> を使います。詳細は <a href="../agents/client.md">@docs/agents/client.md</a>。</li>
 </ul>
 
+<h2>推論ループの計測</h2>
+<pre><code>local-llm benchmark --suite reasoning-detector
+local-llm benchmark --suite reasoning-efficiency --backend lmstudio --effort high
+local-llm benchmark --suite reasoning-efficiency --backend all --sweep instructions</code></pre>
+<p>同じ計算・同じ結論・実行を伴わない計画・終了後の再検討を分けて検出します。合成データでの検出精度は、実ログへの一般化を意味しません。</p>
+<p>反ループ指示と日本語出力指示は <code>configs/prompts/</code> にあり、OpenCode では <code>configs/reasoning-policy.json</code> の許可リストに一致する LM Studio / YASAKANI の Qwen4 にだけ追加されます。既定は無効です。詳細は <a href="../agents/reasoning_efficiency.md">@docs/agents/reasoning_efficiency.md</a>。</p>
+
 <h2>GPU 計算との共存</h2>
 <pre><code>gpu-rm status
 gpu-rm run --job gpu-compute --vram 12000 -- &lt;command&gt;</code></pre>

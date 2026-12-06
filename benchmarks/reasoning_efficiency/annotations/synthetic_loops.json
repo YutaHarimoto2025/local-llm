@@ -1,0 +1,136 @@
+[
+ {
+  "fixture": "synthetic_loops/l01_exact_repeat.json",
+  "normal": false,
+  "loops": [
+   {
+    "types": [
+     "sentence",
+     "paragraph",
+     "lexical"
+    ],
+    "start_text": "The config file is the only place that controls GPU allocation. We need to inspect it before deciding anything.",
+    "occurrence": 2
+   }
+  ]
+ },
+ {
+  "fixture": "synthetic_loops/l02_periodic_paragraph.json",
+  "normal": false,
+  "loops": [
+   {
+    "types": [
+     "paragraph",
+     "sentence",
+     "lexical"
+    ],
+    "start_text": "The allocation section is the authoritative setting. Changing it moves tensors between the two cards.",
+    "occurrence": 2
+   }
+  ]
+ },
+ {
+  "fixture": "synthetic_loops/l03_paraphrase.json",
+  "normal": false,
+  "loops": [
+   {
+    "types": [
+     "semantic"
+    ],
+    "start_text": "We need to move roughly 0.6 GiB of the model."
+   }
+  ]
+ },
+ {
+  "fixture": "synthetic_loops/l04_calculation.json",
+  "normal": false,
+  "loops": [
+   {
+    "types": [
+     "calculation"
+    ],
+    "start_text": "The same values apply here: 16376 - 14882 = 1494 MiB."
+   }
+  ]
+ },
+ {
+  "fixture": "synthetic_loops/l05_termination.json",
+  "normal": false,
+  "loops": [
+   {
+    "types": [
+     "termination"
+    ],
+    "start_text": "I have enough information to answer.",
+    "end_text": "Decision time. The answer is the config file."
+   }
+  ]
+ },
+ {
+  "fixture": "synthetic_loops/l06_planning.json",
+  "normal": false,
+  "loops": [
+   {
+    "types": [
+     "planning"
+    ],
+    "start_text": "Let me read the model configuration file to find the allocation setting.",
+    "end_text": "Let me check the same configuration file again."
+   }
+  ]
+ },
+ {
+  "fixture": "synthetic_loops/l07_hypothesis.json",
+  "normal": false,
+  "loops": [
+   {
+    "types": [
+     "hypothesis"
+    ],
+    "start_text": "Maybe the automatic GPU placement algorithm moved the layers.",
+    "end_text": "Perhaps the automatic GPU placement algorithm moved the layers."
+   }
+  ]
+ },
+ {
+  "fixture": "synthetic_loops/l08_tool_loop.json",
+  "normal": false,
+  "loops": [
+   {
+    "types": [
+     "tool"
+    ],
+    "start_text": "I should verify the same file again to be certain.",
+    "end_text": "The file contains the allocation section with ratio 0.38/0.62."
+   }
+  ]
+ },
+ {
+  "fixture": "synthetic_loops/l09_cross_turn.json",
+  "normal": false,
+  "loops": [
+   {
+    "types": [
+     "cross_turn",
+     "sentence"
+    ],
+    "start_text": "The GPU split is controlled by the ratio in the config file.",
+    "occurrence": 2
+   }
+  ]
+ },
+ {
+  "fixture": "synthetic_loops/l10_context.json",
+  "normal": false,
+  "loops": [
+   {
+    "types": [
+     "context",
+     "cross_turn"
+    ],
+    "start_text": "The allocation lives in the model settings file. I will update the ratio there.",
+    "occurrence": 2
+   }
+  ]
+ }
+]

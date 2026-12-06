@@ -31,6 +31,8 @@ class JobSpec:
     model: str | None = None
     shared: bool = False  # several leases share one resident instance
     hold_reservation: bool = False  # external jobs keep their reservation until release
+    group: str | None = None  # jobs of one group never stay resident together
+    ttl_s: int | None = None  # unload an idle resident instance after this many seconds
 
     def requirement(self, gpu: int) -> int:
         return self.vram_mb[self.gpus.index(gpu)]
@@ -75,6 +77,8 @@ def load_config(path: Path | None = None) -> Config:
             model=job.get("model"),
             shared=bool(job.get("shared", False)),
             hold_reservation=bool(job.get("hold_reservation", False)),
+            group=job.get("group"),
+            ttl_s=job.get("ttl"),
         )
     if not jobs:
         raise ConfigError(f"{path}: no [jobs.*] entries")

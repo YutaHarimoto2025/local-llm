@@ -1,0 +1,17 @@
+{
+ "trace_id": "observed-vram-reconstructed",
+ "backend": "lmstudio",
+ "model": "qwen4-35b-a3b",
+ "effort": "high",
+ "metadata": {
+  "provenance": "Reconstructed from the issue description (section 2). Replace with the original trace when it is available."
+ },
+ "turns": [
+  {
+   "reasoning": "The user wants GPU0 to have about 2 GiB free. Total VRAM on GPU0 is 16376 MiB. If 1494 MiB is free now, we need to move 1494 - 2048 = -554 MiB, which is negative.\n\nActually, free memory = total - used = 16376 - 14882 = 1494 MiB.\n\nHmm, wait. We need 2048 MiB free, so we must move 2048 - 1494 = 554 MiB.\n\nActually, let me reconsider. Free memory = total - used = 16376 - 14882 = 1494 MiB.\n\nThe vram_mb field is only used for admission control. This is established.\n\nHmm, wait. Let me think again. The vram_mb field is only used for admission control.\n\nMaybe the allocation is automatic and ignores the config.\n\nI already confirmed the config sets the ratio, but let me reconsider whether the allocation is automatic.\n\nOne more thought: maybe the config ratio is applied at load time. The config ratio is applied at load time.\n\nOK, decision time. Let me redo the calculation one more time. Free memory = total - used = 16376 - 14882 = 1494 MiB.\n\nActually, let me reconsider the user request. The user wants GPU0 to have about 2 GiB free.",
+   "answer": "The split cannot be changed because vram_mb is only used for admission control.",
+   "finish_reason": "stop",
+   "elapsed_seconds": 530
+  }
+ ]
+}

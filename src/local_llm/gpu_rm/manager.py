@@ -26,10 +26,13 @@ class Lease:
     adopted: bool = False
     shared: bool = False
     hold_reservation: bool = False
+    group: str | None = None
+    resident: bool = False  # marks the instance that actually holds the VRAM
+    releasable: bool = False  # idle, and another job of the group waits for it
     created_at: float = field(default_factory=time.monotonic)
 
-    def to_dict(self) -> dict[str, Any]:
-        return {
+    def to_dict(self, idle: bool | None = None) -> dict[str, Any]:
+        data: dict[str, Any] = {
             "id": self.id,
             "job": self.job,
             "priority": self.priority,
@@ -38,8 +41,14 @@ class Lease:
             "vram_mb": {str(k): v for k, v in self.vram_mb.items()},
             "state": self.state,
             "adopted": self.adopted,
+            "group": self.group,
+            "resident": self.resident,
+            "releasable": self.releasable,
             "age_s": round(time.monotonic() - self.created_at, 1),
         }
+        if idle is not None:
+            data["idle"] = idle
+        return data
 
 
 @dataclass
@@ -52,6 +61,7 @@ class Waiter:
     count: int
     vram_mb: dict[int, int]
     model: str | None
+    group: str | None = None
     seq: int = 0
     event: threading.Event = field(default_factory=threading.Event)
     lease: Lease | None = None
@@ -81,6 +91,8 @@ class Manager:
         self._waiters: list[Waiter] = []
         self._seq = 0
         self._last_snapshot: dict[int, GpuSnapshot] = {}
+        self._idle_since: dict[str, float] = {}
+        self._blocked: set[str] = set()  # jobs whose unload failed
 
     # --- configuration ------------------------------------------------
     @property
@@ -129,6 +141,7 @@ class Manager:
             self._maybe_reload()
             snap = self._snapshot()
             pending = self._pending()
+            busy = self._busy_jobs()
             return {
                 "gpus": [
                     {
@@ -140,12 +153,19 @@ class Manager:
                     }
                     for i, s in sorted(snap.items())
                 ],
-                "leases": [l.to_dict() for l in self._leases.values()],
+                "leases": [
+                    {
+                        **l.to_dict(idle=(not (l.job in busy)) if l.resident else None),
+                        "draining": l.resident and bool(self._peer_waiters(l.job)),
+                    }
+                    for l in self._leases.values()
+                ],
                 "waiters": [
                     {"job": w.job, "priority": w.priority, "seq": w.seq}
                     for w in sorted(self._waiters, key=lambda w: (-w.priority, w.seq))
                     if not w.cancelled
                 ],
+                "blocked": sorted(self._blocked),
                 "config_path": str(self._config.path),
             }
 
@@ -194,6 +214,7 @@ class Manager:
             model=spec.model,
             shared=spec.shared,
             hold_reservation=spec.hold_reservation,
+            group=spec.group,
         )
 
     def acquire(
@@ -230,8 +251,18 @@ class Manager:
 
     def release(self, lease_id: str) -> None:
         with self._lock:
-            self._leases.pop(lease_id, None)
+            lease = self._leases.pop(lease_id, None)
+            if lease is not None and not lease.resident:
+                if lease.job not in self._busy_jobs():
+                    self._idle_since[lease.job] = time.monotonic()
         self.dispatch_once()
+
+    def load(self, lease: Lease) -> None:
+        """Let the backend start or load its model while the lease is held."""
+        adapter = self._adapters.get(lease.adapter)
+        if adapter is None:
+            raise RuntimeError(f"no adapter for {lease.adapter}")
+        adapter.resume(lease)
 
     # --- scheduling ---------------------------------------------------
     def dispatch_once(self) -> None:
@@ -245,6 +276,8 @@ class Manager:
                 key=lambda w: (-w.priority, w.seq),
             )
             for waiter in ordered:
+                if self._blocked_behind(waiter) or self._group_blocked(waiter):
+                    continue
                 if self._join_shared(waiter):
                     continue
                 combo = self._fit(waiter, free)
@@ -316,6 +349,7 @@ class Manager:
             model=waiter.model,
             shared=waiter.shared,
             hold_reservation=waiter.hold_reservation,
+            group=waiter.group,
         )
         self._leases[lease.id] = lease
         waiter.lease = lease
@@ -328,12 +362,94 @@ class Manager:
             lease
             for lease in self._leases.values()
             if lease.preemptible
-            and lease.state not in ("evicting", "failed")
+            and lease.state not in ("evicting", "evicted", "failed")
             and lease.priority < waiter.priority
         ]
-        if not candidates:
+        if candidates:
+            return min(candidates, key=lambda lease: (lease.priority, lease.created_at))
+        if waiter.group is None:
             return None
-        return min(candidates, key=lambda lease: (lease.priority, lease.created_at))
+        # Equal priority: the resident instance of the same group yields only
+        # when it is idle, and only because this waiter asks for the VRAM.
+        busy = self._busy_jobs()
+        peers = [
+            lease
+            for lease in self._leases.values()
+            if lease.resident
+            and lease.group == waiter.group
+            and lease.job != waiter.job
+            and lease.preemptible
+            and lease.state not in ("evicting", "evicted", "failed")
+            and lease.job not in busy
+        ]
+        if not peers:
+            return None
+        victim = min(peers, key=lambda lease: lease.created_at)
+        victim.releasable = True
+        return victim
+
+    def _peer_waiters(self, job: str, before: int | None = None) -> list[Waiter]:
+        """Unsatisfied waiters of the other jobs in this job's exclusive group."""
+        spec = self._config.jobs.get(job)
+        group = spec.group if spec else None
+        if group is None:
+            return []
+        return [
+            w
+            for w in self._waiters
+            if not w.cancelled
+            and w.lease is None
+            and w.group == group
+            and w.job != job
+            and (before is None or w.seq < before)
+        ]
+
+    def _blocked_behind(self, waiter: Waiter) -> bool:
+        """FIFO inside a group: an older peer waiter goes first.
+
+        Without this the resident model could keep taking new requests and
+        starve the backend that already waits for its VRAM.
+        """
+        return bool(self._peer_waiters(waiter.job, before=waiter.seq))
+
+    def _group_blocked(self, waiter: Waiter) -> bool:
+        """A failed unload freezes its group: no other backend may load."""
+        if waiter.group is None:
+            return False
+        return any(
+            self._config.jobs[job].group == waiter.group
+            for job in self._blocked
+            if job in self._config.jobs
+        )
+
+    def _busy_jobs(self) -> set[str]:
+        """Jobs with a request in flight (a lease that is not a resident marker)."""
+        return {
+            lease.job
+            for lease in self._leases.values()
+            if not lease.resident and lease.state in ("reserved", "active")
+        }
+
+    def tick_idle(self, now: float | None = None) -> None:
+        """Unload a resident instance that nothing used for its TTL."""
+        now = now or time.monotonic()
+        victims: list[Lease] = []
+        with self._lock:
+            busy = self._busy_jobs()
+            for lease in self._leases.values():
+                if not lease.resident or lease.state != "active":
+                    continue
+                spec = self._config.jobs.get(lease.job)
+                if spec is None or not spec.ttl_s:
+                    continue
+                if lease.job in busy:
+                    self._idle_since.pop(lease.job, None)
+                    continue
+                since = self._idle_since.setdefault(lease.job, now)
+                if now - since >= spec.ttl_s:
+                    victims.append(lease)
+        for victim in victims:
+            self._evict(victim)
 
     def _evict(self, lease: Lease) -> None:
         with self._lock:
@@ -346,9 +462,13 @@ class Manager:
         except Exception:
             with self._lock:
                 lease.state = "failed"
+                self._blocked.add(lease.job)  # no new load until this is gone
             return
         with self._lock:
-            if lease.shared:
+            if lease.resident:
+                lease.state = "evicted"  # poll_external drops it once the model is gone
+                lease.releasable = False
+            elif lease.shared:
                 for other in list(self._leases.values()):
                     if other.job == lease.job and other.shared:
                         self._leases.pop(other.id, None)
@@ -356,35 +476,52 @@ class Manager:
                 self._leases.pop(lease.id, None)
 
     # --- external state ----------------------------------------------
-    def poll_external(self, loaded_models: set[str]) -> None:
-        """Adopt models that LM Studio JIT-loaded without going through us."""
+    def poll_external(self, loaded_models: set[str] | None = None) -> None:
+        """Adopt models a backend loaded without a lease (JIT load, resident server)."""
         with self._lock:
             self._maybe_reload()
-            specs = {
-                spec.model: spec
-                for spec in self._config.jobs.values()
-                if spec.adapter == "lmstudio" and spec.model
-            }
-            for model, spec in specs.items():
+            loaded: dict[str, set[str]] = {}
+            for name, adapter in self._adapters.items():
+                probe = getattr(adapter, "loaded", None)
+                if probe is None:
+                    continue
+                try:
+                    loaded[name] = set(probe())
+                except Exception:
+                    loaded[name] = set()
+            if loaded_models is not None:
+                loaded["lmstudio"] = set(loaded_models)
+
+            for spec in self._config.jobs.values():
+                models = loaded.get(spec.adapter)
+                if models is None or not spec.model or spec.model not in models:
+                    continue
                 managed = any(
-                    lease.model == model and lease.adapter == "lmstudio"
+                    lease.model == spec.model and lease.adapter == spec.adapter
                     for lease in self._leases.values()
                 )
-                if model in loaded_models and not managed:
-                    lease_id = f"adopt-{model}"
-                    self._leases[lease_id] = Lease(
-                        id=lease_id,
-                        job=spec.name,
-                        adapter="lmstudio",
-                        priority=spec.priority,
-                        preemptible=spec.preemptible,
-                        gpus=spec.gpus,
-                        vram_mb={gpu: spec.requirement(gpu) for gpu in spec.gpus},
-                        model=model,
-                        state="active",
-                        adopted=True,
-                        shared=spec.shared,
-                    )
+                if managed:
+                    continue
+                lease_id = f"adopt-{spec.name}"
+                self._leases[lease_id] = Lease(
+                    id=lease_id,
+                    job=spec.name,
+                    adapter=spec.adapter,
+                    priority=spec.priority,
+                    preemptible=spec.preemptible,
+                    gpus=spec.gpus,
+                    vram_mb={gpu: spec.requirement(gpu) for gpu in spec.gpus},
+                    model=spec.model,
+                    state="active",
+                    adopted=True,
+                    shared=spec.shared,
+                    group=spec.group,
+                    resident=True,
+                )
             for lease in list(self._leases.values()):
-                if lease.adopted and lease.model and lease.model not in loaded_models:
-                    self._leases.pop(lease.id, None)
+                if not lease.resident or not lease.model:
+                    continue
+                if lease.model in loaded.get(lease.adapter, set()):
+                    continue
+                self._leases.pop(lease.id, None)
+                self._blocked.discard(lease.job)

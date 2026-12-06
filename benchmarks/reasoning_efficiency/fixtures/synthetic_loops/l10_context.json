@@ -1,0 +1,19 @@
+{
+ "trace_id": "l10-context",
+ "backend": "lmstudio",
+ "model": "qwen4-35b-a3b",
+ "effort": "high",
+ "turns": [
+  {
+   "reasoning": "The allocation lives in the model settings file. I will update the ratio there.\n\nWe need to free about 2 GiB on GPU0 by shifting the split.",
+   "answer": "Next I will edit the file.",
+   "finish_reason": "stop"
+  },
+  {
+   "reasoning": "The allocation lives in the model settings file. I will update the ratio there.\n\nLet me check the file again.",
+   "answer": "Editing now.",
+   "finish_reason": "stop",
+   "compaction": true
+  }
+ ]
+}

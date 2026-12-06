@@ -1,0 +1,13 @@
+{
+ "trace_id": "l06-planning",
+ "backend": "lmstudio",
+ "model": "qwen4-35b-a3b",
+ "effort": "high",
+ "turns": [
+  {
+   "reasoning": "Let me read the model configuration file to find the allocation setting.\n\nLet me inspect the model configuration file for the allocation setting.\n\nLet me check the same configuration file again.\n\nBefore acting, I should be sure the configuration file is the right target.",
+   "answer": "The config ratio is 0.38/0.62.",
+   "finish_reason": "stop"
+  }
+ ]
+}

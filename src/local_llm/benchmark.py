@@ -11,15 +11,21 @@ import sys
 import tempfile
 import threading
 import time
+import tomllib
 import urllib.request
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Sequence
 
 from .client import LocalLLMClient
-from .config import SAMPLING
+from .config import SAMPLING, load_settings
+from .errors import UnsupportedFeature
+from .instructions import InstructionSet
 from .models import AskResult
+from .reasoning.detector import DetectorConfig, analyze_trace
+from .reasoning import evaluation as reasoning_evaluation
+from .reasoning import live as reasoning_live
 
 REPO = Path(__file__).resolve().parents[2]
 BENCH = REPO / "benchmarks"
@@ -438,6 +444,200 @@ def _save(payload: dict[str, Any], out_dir: Path) -> tuple[Path, Path]:
             lines.append(f"| {row['effort']} | {row['parallel']} | {row['wall_s']} | {row['aggregate_tps']} |")
     md_path.write_text("\n".join(lines) + "\n")
     return json_path, md_path
+
+
+REASONING_CONFIG = REPO / "configs" / "reasoning-benchmark.toml"
+REASONING_ROOT = BENCH / "reasoning_efficiency"
+
+
+def _reasoning_config() -> dict[str, Any]:
+    if not REASONING_CONFIG.exists():
+        return {}
+    with REASONING_CONFIG.open("rb") as handle:
+        return tomllib.load(handle)
+
+
+def _detector_config() -> DetectorConfig:
+    section = _reasoning_config().get("detector") or {}
+    allowed = {
+        "min_sentence_tokens": int,
+        "sentence_similarity": float,
+        "claim_similarity": float,
+        "min_paragraph_tokens": int,
+        "min_loop_confidence": float,
+        "min_loop_tokens": int,
+        "termination_min_after": int,
+        "stall_tokens": int,
+        "plan_similarity": float,
+        "intent_similarity": float,
+        "hypothesis_similarity": float,
+    }
+    values = {
+        key: convert(section[key])
+        for key, convert in allowed.items()
+        if key in section
+    }
+    return DetectorConfig(**values)
+
+
+def _reasoning_out_dir(out_dir: Path | None) -> Path:
+    if out_dir is not None:
+        return out_dir
+    return reasoning_live.result_dir()
+
+
+def run_reasoning_detector(
+    *,
+    trace_path: str | None = None,
+    out_dir: Path | None = None,
+) -> dict[str, Any]:
+    directory = _reasoning_out_dir(out_dir)
+    directory.mkdir(parents=True, exist_ok=True)
+    if trace_path:
+        trace_file = Path(trace_path)
+        report = analyze_trace(json.loads(trace_file.read_text()), _detector_config())
+        payload = {"trace": str(trace_file), "report": report.to_dict()}
+        path = directory / "trace_analysis.json"
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=1))
+        print(f"trace {report.trace_id}: loop={report.loop_detected} types={report.loop_types} "
+              f"score={report.loop_score} redundant={report.estimated_redundant_token_ratio}")
+        print(f"saved {path}")
+        return {"ok": True, "json": str(path), "report": payload["report"]}
+    payload = reasoning_evaluation.evaluate(REASONING_ROOT, _detector_config())
+    json_path, md_path = reasoning_live.save_payload(payload, "detector_evaluation", directory)
+    metrics = payload["metrics"]
+    print(f"detector: precision={metrics['precision']} recall={metrics['recall']} "
+          f"f1={metrics['f1']} fpr={metrics['false_positive_rate']} "
+          f"tp={metrics['true_positives']} fp={metrics['false_positives']} fn={metrics['false_negatives']}")
+    print(f"saved {json_path}")
+    return {"ok": True, "json": str(json_path), "md": str(md_path), "metrics": metrics}
+
+
+def _backend_names(requested: str) -> list[str]:
+    settings = load_settings()
+    names = sorted(settings.backends) if requested == "all" else [requested]
+    for name in names:
+        if name not in settings.backends:
+            raise UnsupportedFeature(
+                f"backend {name!r} is not defined in configs/local-llm.toml; "
+                f"configured: {sorted(settings.backends)}"
+            )
+    if not names:
+        raise UnsupportedFeature("no backend configured in configs/local-llm.toml")
+    return names
+
+
+def run_reasoning_efficiency(
+    *,
+    backend: str,
+    effort: str,
+    runs: int,
+    quick: bool,
+    sweep: str | None,
+    out_dir: Path | None,
+    limit: int | None,
+    max_tokens: int,
+    timeout: float | None,
+    instructions: str = "none",
+) -> dict[str, Any]:
+    directory = _reasoning_out_dir(out_dir)
+    directory.mkdir(parents=True, exist_ok=True)
+    saved: list[str] = []
+    base_settings = load_settings()
+    for name in _backend_names(backend):
+        backend_spec = base_settings.backends[name]
+        if effort not in backend_spec.efforts:
+            raise UnsupportedFeature(
+                f"backend {name} supports only {backend_spec.efforts}; got {effort!r}")
+        settings = replace(
+            base_settings,
+            default_effort=effort,
+            request_timeout=float(timeout or base_settings.request_timeout),
+        )
+        client = LocalLLMClient(settings=settings, backend=name)
+        case_limit = limit if limit is not None else (3 if quick else None)
+        case_runs = 1 if quick else max(1, runs)
+        detector_config = _detector_config()
+        instruction_set = InstructionSet.parse(instructions)
+        if sweep == "instructions":
+            payload = reasoning_live.run_instruction_sweep(
+                client, effort=effort, runs=case_runs, limit=case_limit,
+                max_tokens=max_tokens, timeout=timeout,
+            )
+            payload["detector"] = detector_config.__dict__
+            json_path, _ = reasoning_live.save_payload(
+                payload, f"{name}_instruction_sweep", directory)
+            for row in payload["rows"]:
+                print(f"{name} {row['condition']}: acc={row['accuracy']} loop={row['loop_rate']} "
+                      f"mix={row['mean_multilingual_mixing_rate']} jp={row['mean_japanese_char_ratio']} "
+                      f"natural={row['mean_japanese_naturalness_proxy']} "
+                      f"mean_s={row['mean_seconds']} suffix={row['system_suffix_tokens']}")
+            saved.append(str(json_path))
+            continue
+        if sweep == "sampling":
+            payload = reasoning_live.run_sampling_sweep(
+                client, effort=effort, runs=case_runs, limit=case_limit,
+                max_tokens=max_tokens, timeout=timeout,
+                system_suffix=instruction_set.suffix(),
+            )
+            payload["detector"] = detector_config.__dict__
+            json_path, _ = reasoning_live.save_payload(
+                payload, f"{name}_sampling_sweep", directory)
+            for row in payload["rows"]:
+                print(f"{name} {row['config']}: acc={row['accuracy']} loop={row['loop_rate']} "
+                      f"mean_s={row['mean_seconds']} p95_s={row['p95_seconds']} "
+                      f"reasoning={row['mean_reasoning_tokens']} redundant={row['mean_redundant_token_ratio']}")
+            saved.append(str(json_path))
+            continue
+        payload = reasoning_live.run_suite(
+            client, effort=effort, runs=case_runs, limit=case_limit,
+            max_tokens=max_tokens, timeout=timeout,
+            detector_config=detector_config, label=f"{name}-{effort}",
+            system_suffix=instruction_set.suffix(),
+        )
+        payload["instructions"] = list(instruction_set.names)
+        payload["detector"] = detector_config.__dict__
+        json_path, md_path = reasoning_live.save_payload(
+            payload, f"{name}_baseline", directory)
+        reasoning_live.save_traces_from_payload(payload["results"], directory)
+        summary = payload["summary"]
+        print(f"{name} {effort}: acc={summary['accuracy']} loop={summary['loop_rate']} "
+              f"mean_s={summary['mean_seconds']} p95_s={summary['p95_seconds']} "
+              f"reasoning={summary['mean_reasoning_tokens']} redundant={summary['mean_redundant_token_ratio']}")
+        print(f"saved {json_path}")
+        saved.append(str(json_path))
+    return {"ok": True, "json": saved}
+
+
+def run_reasoning_benchmark(
+    *,
+    suite: str,
+    trace_path: str | None = None,
+    backend: str = "lmstudio",
+    effort: str = "high",
+    runs: int = 1,
+    quick: bool = False,
+    sweep: str | None = None,
+    out_dir: Path | None = None,
+    limit: int | None = None,
+    max_tokens: int = 2400,
+    timeout: float | None = None,
+    instructions: str = "none",
+) -> dict[str, Any]:
+    if suite == "reasoning-detector":
+        return run_reasoning_detector(trace_path=trace_path, out_dir=out_dir)
+    if suite == "reasoning-efficiency":
+        return run_reasoning_efficiency(
+            backend=backend, effort=effort, runs=runs, quick=quick, sweep=sweep,
+            out_dir=out_dir, limit=limit, max_tokens=max_tokens, timeout=timeout,
+            instructions=instructions,
+        )
+    if suite == "reasoning-agent":
+        raise UnsupportedFeature(
+            "reasoning-agent needs the sandbox agent runner, which is not implemented yet; "
+            "use reasoning-efficiency for single-request evaluation"
+        )
+    raise UnsupportedFeature(f"unknown reasoning suite {suite!r}")
 
 
 def run_benchmark(

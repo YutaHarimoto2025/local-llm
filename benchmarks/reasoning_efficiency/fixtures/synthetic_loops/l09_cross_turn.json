@@ -1,0 +1,18 @@
+{
+ "trace_id": "l09-cross-turn",
+ "backend": "lmstudio",
+ "model": "qwen4-35b-a3b",
+ "effort": "high",
+ "turns": [
+  {
+   "reasoning": "The GPU split is controlled by the ratio in the config file.\n\nI found it: the ratio is 0.38/0.62 in the config.",
+   "answer": "Found it.",
+   "finish_reason": "stop"
+  },
+  {
+   "reasoning": "I should confirm where the GPU split is controlled.\n\nThe GPU split is controlled by the ratio in the config file.",
+   "answer": "Confirmed.",
+   "finish_reason": "stop"
+  }
+ ]
+}

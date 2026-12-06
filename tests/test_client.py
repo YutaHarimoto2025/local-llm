@@ -47,3 +47,27 @@ def test_effort_maps_to_reasoning_effort() -> None:
 def test_unsupported_effort_rejected() -> None:
     with pytest.raises(UnsupportedFeature):
         body("xhigh")
+
+
+def test_system_suffix_is_sent_without_replacing_existing_system() -> None:
+    from local_llm.instructions import InstructionSet, append_once
+
+    system = append_once("base policy", InstructionSet.parse("anti-loop").suffix())
+    assert system is not None and system.startswith("base policy")
+    body = client()._build_body(
+        "hello",
+        effort="high",
+        system=system,
+        history=None,
+        images=None,
+        max_tokens=None,
+        temperature=None,
+        response_format=None,
+        stream=False,
+        sampling_overrides={"presence_penalty": 0.5, "repetition_penalty": 1.05},
+    )
+    assert body["messages"][0]["content"].startswith("base policy")
+    assert "Reason efficiently" in body["messages"][0]["content"]
+    assert body["presence_penalty"] == 0.5
+    assert body["repetition_penalty"] == 1.05
+    assert body["reasoning_effort"] == "high"

@@ -1,0 +1,13 @@
+{
+ "trace_id": "l04-calculation",
+ "backend": "lmstudio",
+ "model": "qwen4-35b-a3b",
+ "effort": "high",
+ "turns": [
+  {
+   "reasoning": "Free memory is 16376 - 14882 = 1494 MiB.\n\nThe same values apply here: 16376 - 14882 = 1494 MiB.\n\nSo there are 1494 MiB free on GPU0.",
+   "answer": "The config ratio is 0.38/0.62.",
+   "finish_reason": "stop"
+  }
+ ]
+}

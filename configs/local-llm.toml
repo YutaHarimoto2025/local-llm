@@ -2,6 +2,7 @@
 [local_llm]
 base_url = "http://127.0.0.1:1234/v1"
 model = "qwen4-35b-a3b"
+default_backend = "lmstudio"
 default_effort = "high"
 max_parallel = 4
 request_timeout = 600.0
@@ -9,3 +10,23 @@ connect_timeout = 10.0
 max_output_tokens = 8192
 require_gpu_manager = true
 rm_socket = "~/.cache/gpu-resource-manager/rm.sock"
+
+# Both backends serve the same weights family; only one is resident at a time,
+# because the GPU resource manager keeps them in one exclusive group.
+[backends.lmstudio]
+base_url = "http://127.0.0.1:1234/v1"
+model = "qwen4-35b-a3b"
+job = "qwen4"
+max_parallel = 4
+context_length = 393216     # shared by the 4 parallel slots
+efforts = ["off", "high"]
+needs_load = false          # LM Studio loads on the first request (JIT)
+
+[backends.yasakani]
+base_url = "http://127.0.0.1:8765/v1"
+model = "qwen4-35b-a3b"
+job = "qwen4-yasakani"
+max_parallel = 1            # Qwen4 has no multi-stream engine
+context_length = 524288     # plan on the 5060 Ti with Speed-Light 12GB
+efforts = ["off", "high"]
+needs_load = true           # the manager starts the server while the lease is held

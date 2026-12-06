@@ -41,13 +41,19 @@ class GpuManagerClient:
             sock.close()
 
     @contextmanager
-    def lease(self, job: str = "qwen4", timeout: float | None = None) -> Iterator[None]:
+    def lease(
+        self, job: str = "qwen4", timeout: float | None = None, load: bool = False
+    ) -> Iterator[None]:
         sock = self._connect()
-        request = {"op": "acquire", "job": job, "timeout": timeout}
+        request: dict[str, Any] = {"op": "acquire", "job": job, "timeout": timeout}
+        if load:
+            request["load"] = True
         try:
             sock.sendall((json.dumps(request) + "\n").encode())
-            # Admission may legitimately wait for the requested timeout.
-            sock.settimeout(None if timeout is None else timeout + 10)
+            # Admission may wait for the requested timeout, and starting a
+            # backend (YASAKANI loads the model on demand) adds minutes.
+            slack = 300.0 if load else 10.0
+            sock.settimeout(None if timeout is None else timeout + slack)
             data = b""
             while not data.endswith(b"\n"):
                 chunk = sock.recv(65536)

@@ -12,6 +12,8 @@
 |  src/local_llm/gpu.py  | GPU Resource Manager への共有リース |
 |  src/local_llm/cli.py  |  local-llm  コマンド |
 |  src/local_llm/benchmark.py  | 品質・並列・VRAM 測定 |
+|  src/local_llm/reasoning/  | 推論ループ検出、検出器評価、reasoning-efficiency |
+|  src/local_llm/instructions.py  | 反ループ指示・日本語出力指示の読み込み |
 |  src/local_llm/gpu_rm/  | GPU Resource Manager 本体（デーモンと CLI） |
 |  configs/  | 設定の正本 |
 |  scripts/  | 環境検証とベンチマーク補助 |
@@ -24,6 +26,9 @@
 | GPU RM ジョブ定義 |  configs/gpu-rm.toml  |
 | gpu-rm systemd ユニット |  configs/systemd/gpu-rm.service  （ ~/.config/systemd/user/gpu-rm.service  から symlink） |
 | 直接 API 既定値 |  configs/local-llm.toml  |
+| 推論ループ閾値 |  configs/reasoning-benchmark.toml  |
+| 指示文の正本 |  configs/prompts/  |
+| 指示の許可リスト |  configs/reasoning-policy.json  |
 | LM Studio 設定スナップショット |  configs/lmstudio/  |
 | ベンチマーク結果 |  benchmarks/results/  |
 
@@ -56,3 +61,4 @@ LM Studio のライブ設定（ ~/.lmstudio/settings.json  とモデル別設定
 - GPU 資源管理: [@docs/agents/gpu_rm.md](gpu_rm.md)
 - 直接 API と CLI: [@docs/agents/client.md](client.md)
 - ベンチマークと環境検証: [@docs/agents/benchmark.md](benchmark.md)
+- 推論ループ検出と reasoning-efficiency: [@docs/agents/reasoning_efficiency.md](reasoning_efficiency.md)

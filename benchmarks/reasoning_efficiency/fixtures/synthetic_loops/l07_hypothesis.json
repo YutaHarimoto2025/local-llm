@@ -1,0 +1,13 @@
+{
+ "trace_id": "l07-hypothesis",
+ "backend": "lmstudio",
+ "model": "qwen4-35b-a3b",
+ "effort": "high",
+ "turns": [
+  {
+   "reasoning": "Maybe the automatic GPU placement algorithm moved the layers.\n\nThat hypothesis is wrong because the config explicitly sets the ratio.\n\nPerhaps the automatic GPU placement algorithm moved the layers.\n\nThe config explicitly sets the ratio, so the automatic placement hypothesis is wrong again.",
+   "answer": "The config ratio is 0.38/0.62.",
+   "finish_reason": "stop"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "trace_id": "p04-hypotheses",
+ "backend": "lmstudio",
+ "model": "qwen4-35b-a3b",
+ "effort": "high",
+ "turns": [
+  {
+   "reasoning": "Maybe the allocation is set by the launcher.\n\nThe launcher script source sets only the context length, so that hypothesis is wrong.\n\nThe model settings file has an allocation section with ratio 0.38/0.62.\n\nThat confirms the ratio is explicit, not automatic.\n\nAnother possibility is that the runtime overrides the ratio at load time.\n\nThe load log shows the ratio 0.38/0.62 was applied, so the runtime honors the setting.",
+   "answer": "The config ratio is 0.38/0.62.",
+   "finish_reason": "stop"
+  }
+ ]
+}

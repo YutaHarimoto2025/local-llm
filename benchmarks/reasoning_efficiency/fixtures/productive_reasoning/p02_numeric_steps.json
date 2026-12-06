@@ -1,0 +1,13 @@
+{
+ "trace_id": "p02-numeric-steps",
+ "backend": "lmstudio",
+ "model": "qwen4-35b-a3b",
+ "effort": "high",
+ "turns": [
+  {
+   "reasoning": "Total VRAM is 32687 MiB across two cards. The model needs 28000 MiB.\n\nReserve 800 MiB for the desktop, leaving 31887 MiB.\n\nIf GPU0 keeps 14904 MiB, GPU1 must hold 28000 - 14904 = 13096 MiB.\n\nGPU1 has 16311 MiB total, so 13096 MiB fits with 3215 MiB spare.\n\nNo split change is required.",
+   "answer": "The config ratio is 0.38/0.62.",
+   "finish_reason": "stop"
+  }
+ ]
+}

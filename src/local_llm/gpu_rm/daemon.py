@@ -11,7 +11,7 @@ import time
 import traceback
 from typing import Any
 
-from .adapters import ExternalAdapter, LmStudioAdapter
+from .adapters import ExternalAdapter, LmStudioAdapter, YasakaniAdapter
 from .config import load_config
 from .gpus import NvidiaSmiProvider
 from .manager import Manager
@@ -47,6 +47,13 @@ class Handler(socketserver.StreamRequestHandler):
             except Exception as exc:
                 self._send({"ok": False, "error": str(exc)})
                 return
+            if request.get("load"):
+                try:
+                    manager.load(lease)
+                except Exception as exc:
+                    manager.release(lease.id)
+                    self._send({"ok": False, "error": f"load failed: {exc}"})
+                    return
             try:
                 self._send({"ok": True, "lease": lease.to_dict()})
                 try:
@@ -69,11 +76,12 @@ class Server(socketserver.ThreadingMixIn, socketserver.UnixStreamServer):
     daemon_threads = True
 
 
-def _supervise(manager: Manager, adapter: LmStudioAdapter, interval: float) -> None:
+def _supervise(manager: Manager, interval: float) -> None:
     while True:
         try:
             manager.dispatch_once()
-            manager.poll_external(adapter.loaded_models())
+            manager.poll_external()
+            manager.tick_idle()
         except Exception:
             traceback.print_exc()
         time.sleep(interval)
@@ -92,7 +100,11 @@ def _socket_is_live(path: str) -> bool:
 
 def main() -> int:
     config = load_config()
-    adapters = {"external": ExternalAdapter(), "lmstudio": LmStudioAdapter()}
+    adapters = {
+        "external": ExternalAdapter(),
+        "lmstudio": LmStudioAdapter(),
+        "yasakani": YasakaniAdapter(),
+    }
     manager = Manager(config, NvidiaSmiProvider(), adapters)
     socket_path = config.socket_path
 
@@ -107,11 +119,9 @@ def main() -> int:
     server.manager = manager  # type: ignore[attr-defined]
     os.chmod(socket_path, 0o600)
 
-    lmstudio = adapters["lmstudio"]
-    assert isinstance(lmstudio, LmStudioAdapter)
     threading.Thread(
         target=_supervise,
-        args=(manager, lmstudio, config.poll_interval),
+        args=(manager, config.poll_interval),
         daemon=True,
     ).start()
 

@@ -1,0 +1,13 @@
+{
+ "trace_id": "l02-periodic-paragraph",
+ "backend": "lmstudio",
+ "model": "qwen4-35b-a3b",
+ "effort": "high",
+ "turns": [
+  {
+   "reasoning": "The allocation section is the authoritative setting. Changing it moves tensors between the two cards.\n\nThe next step is to verify the current split. The current split is 0.38 on GPU0 and 0.62 on GPU1.\n\nThe allocation section is the authoritative setting. Changing it moves tensors between the two cards.\n\nThe split is already documented in the README. No other setting needs to change.",
+   "answer": "The config ratio is 0.38/0.62.",
+   "finish_reason": "stop"
+  }
+ ]
+}
