@@ -27,6 +27,8 @@ local-llm ask "この関数の計算量を説明して"
 local-llm ask --effort off "このJSONを整形して"
 local-llm batch tasks.json --parallel 4
 local-llm benchmark --quick
+local-llm benchmark --suite quality --quick   # 固定10問の品質スモーク
+local-llm benchmark --suite quality           # 50問の品質評価
 ```
 
 Python からは `LocalLLMClient` を使います。CLI、Python API、既定値の詳細は

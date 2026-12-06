@@ -12,6 +12,7 @@
 |  src/local_llm/gpu.py  | GPU Resource Manager への共有リース |
 |  src/local_llm/cli.py  |  local-llm  コマンド |
 |  src/local_llm/benchmark.py  | 品質・並列・VRAM 測定 |
+|  benchmarks/quality/  | 固定50問の最終評価セットと調整用12問 |
 |  src/local_llm/reasoning/  | 推論ループ検出、検出器評価、reasoning-efficiency |
 |  src/local_llm/instructions.py  | 反ループ指示・日本語出力指示の読み込み |
 |  src/local_llm/gpu_rm/  | GPU Resource Manager 本体（デーモンと CLI） |
@@ -65,3 +66,4 @@ LM Studio のライブ設定（ ~/.lmstudio/settings.json  とモデル別設定
 - 推論ループ検出と reasoning-efficiency: [@docs/agents/reasoning_efficiency.md](reasoning_efficiency.md)
 - YASAKANI バックエンド: [@docs/agents/yasakani.md](yasakani.md)
 - Phase別サンプリングの実現性: [@docs/agents/phase_sampling.md](phase_sampling.md)
+- 第三バックエンド feat.hari の構想: [@docs/open/1207_feat_hari.md](../open/1207_feat_hari.md)

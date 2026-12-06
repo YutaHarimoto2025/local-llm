@@ -251,6 +251,7 @@ def build_parser() -> argparse.ArgumentParser:
     bench.add_argument("--quick", action="store_true")
     bench.add_argument("--suite", choices=[
         "coding", "vision", "math", "effort", "parallel", "performance",
+        "quality", "quality-dev",
         "reasoning-detector", "reasoning-efficiency", "reasoning-agent",
     ])
     bench.add_argument("--trace", help="saved reasoning trace JSON (reasoning-detector)")

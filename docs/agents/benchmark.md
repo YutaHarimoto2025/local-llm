@@ -17,6 +17,35 @@ GPU ごとのピーク VRAM と、同一時刻の合計ピークを別項目で�
 bind し、 --unshare-all  でネットワーク・PID・IPC 等を分離し、一時 directory だけを書き込み可能に
 します。実行は  /usr/bin/python3 -I  です。結果には  sandbox=bwrap  を記録します。
 
+## 品質ベンチマーク（50問）
+
+    local-llm benchmark --suite quality --backend lmstudio --effort high
+    local-llm benchmark --suite quality --quick --backend lmstudio --effort high
+    local-llm benchmark --suite quality-dev --backend lmstudio --effort high
+
+最終評価セットは  benchmarks/quality/cases.json  の50問です。予備評価を終えるまで候補固定として扱い、確定後に変更しません。構成は
+数学12、アルゴリズム12、コーディング10、物理8、確率・統計・機械学習5、
+計算量理論・暗号3です。難易度は Easy 5、Medium 25、Hard 20 です。
+内訳、採点方法、SHA-256、HTML 報告手順は
+[@benchmarks/quality/README.md](../../benchmarks/quality/README.md) を参照します。
+
+- 設定調整には  benchmarks/quality/dev/cases.json  の12問を使い、最終50問を調整に使いません。
+- --quick は最終セットから固定した10問だけを実行する回帰スモークです。調整には使いません。
+- 1問ごとに正誤、推論時間、思考トークン数、回答トークン数、ループ検出、タイムアウトを記録します。
+- 品質50問はツールなし・単一ターン・画像なしの条件です。Agent のツール利用評価とは混同しません。
+- 数値・数式・コード実行・自動テストで採点し、LLM の主観採点は使いません。
+- 既存の math / coding ケースは削除せず、回帰テストとして維持します。
+
+正解の再検証:
+
+    python3 benchmarks/quality/build_cases.py
+    PYTHONPATH=src python3 benchmarks/quality/verify_cases.py
+
+複数の結果 JSON から HTML 報告の spec を作る場合:
+
+    python3 scripts/quality_report.py /tmp/opencode/quality-spec.json benchmarks/results/bench-*.json
+    python3 scripts/generate_benchmark_report.py /tmp/opencode/quality-spec.json
+
 ## 推論ループ
 
 検出器の説明と指標の定義は [@docs/agents/reasoning_efficiency.md](reasoning_efficiency.md) を参照します。

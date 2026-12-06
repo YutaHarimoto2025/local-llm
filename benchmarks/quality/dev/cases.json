@@ -1,0 +1,117 @@
+[
+ {
+  "id": "dev-average-speed",
+  "domain": "math",
+  "difficulty": "easy",
+  "split": "dev",
+  "kind": "numeric",
+  "answer": 57.5,
+  "prompt": "A car travels 150 km at 75 km/h, then 80 km at 40 km/h. What is the average speed in km/h? End with ANSWER: <number>."
+ },
+ {
+  "id": "dev-recurrence",
+  "domain": "math",
+  "difficulty": "easy",
+  "split": "dev",
+  "kind": "numeric",
+  "answer": 61,
+  "prompt": "A sequence has a1=1 and a(n+1)=2*a(n)+3. What is a5? End with ANSWER: <number>."
+ },
+ {
+  "id": "dev-modular",
+  "domain": "math",
+  "difficulty": "medium",
+  "split": "dev",
+  "kind": "numeric",
+  "answer": 329,
+  "prompt": "Compute 3^2026 mod 1000. End with ANSWER: <number>."
+ },
+ {
+  "id": "dev-dijkstra",
+  "domain": "algorithms",
+  "difficulty": "medium",
+  "split": "dev",
+  "kind": "numeric",
+  "answer": 8,
+  "prompt": "An undirected weighted graph has nodes 0..4 and edges (0,1,2), (0,2,5), (1,2,1), (1,3,4), (2,3,2), (3,4,3). Find the shortest distance from 0 to 4. End with ANSWER: <number>."
+ },
+ {
+  "id": "dev-knapsack",
+  "domain": "algorithms",
+  "difficulty": "medium",
+  "split": "dev",
+  "kind": "numeric",
+  "answer": 17,
+  "prompt": "0/1 knapsack with capacity 10 and items (weight,value): (2,4), (3,5), (4,7), (5,8). Give the maximum total value. End with ANSWER: <number>."
+ },
+ {
+  "id": "dev-fix-sum",
+  "domain": "coding",
+  "difficulty": "medium",
+  "split": "dev",
+  "kind": "code",
+  "answer": null,
+  "prompt": "Fix this Python function so it returns the sum of squares of a list. Output only the corrected code, no markdown fences.\n\ndef sum_squares(values):\n    return sum(value for value in values)\n",
+  "entry": "sum_squares",
+  "tests": "assert sum_squares([1,2,3]) == 14\nassert sum_squares([]) == 0"
+ },
+ {
+  "id": "dev-count-vowels",
+  "domain": "coding",
+  "difficulty": "medium",
+  "split": "dev",
+  "kind": "code",
+  "answer": null,
+  "prompt": "Write a Python function count_vowels(text) that returns the number of vowels (a,e,i,o,u, case-insensitive). Output only code, no markdown fences.",
+  "entry": "count_vowels",
+  "tests": "assert count_vowels('Hello World') == 3\nassert count_vowels('XYZ') == 0\nassert count_vowels('AEIOU') == 5"
+ },
+ {
+  "id": "dev-projectile",
+  "domain": "physics",
+  "difficulty": "medium",
+  "split": "dev",
+  "kind": "numeric",
+  "answer": 40.15526006165985,
+  "prompt": "A projectile is launched from ground level with speed 20 m/s at 40 degrees above horizontal. Ignore air resistance and use g=9.81 m/s^2. Find the horizontal range to 3 decimal places. End with ANSWER: <number>.",
+  "tolerance": 0.001
+ },
+ {
+  "id": "dev-damped",
+  "domain": "physics",
+  "difficulty": "medium",
+  "split": "dev",
+  "kind": "numeric",
+  "answer": -0.1734464182561176,
+  "prompt": "A mass-spring-damper has m=1 kg, c=2 N*s/m, k=10 N/m, x(0)=0.5 m, and v(0)=0. Find x(1 s) to 4 decimal places. End with ANSWER: <number>.",
+  "tolerance": 0.0001
+ },
+ {
+  "id": "dev-bayes",
+  "domain": "probability",
+  "difficulty": "medium",
+  "split": "dev",
+  "kind": "numeric",
+  "answer": 0.26865671641791045,
+  "prompt": "A disease has prevalence 2%. A test has sensitivity 90% and specificity 95%. Given a positive test, find P(disease) to 4 decimal places. End with ANSWER: <number>.",
+  "tolerance": 0.0001
+ },
+ {
+  "id": "dev-complexity",
+  "domain": "complexity",
+  "difficulty": "medium",
+  "split": "dev",
+  "kind": "choice",
+  "answer": "Theta(n)",
+  "prompt": "For n>1, T(n)=T(n/2)+n, with T(1)=1. Which is the tight bound? Choose exactly one: Theta(log n), Theta(n), Theta(n log n), Theta(n^2). End with ANSWER: <option>."
+ },
+ {
+  "id": "dev-rsa",
+  "domain": "complexity",
+  "difficulty": "hard",
+  "split": "dev",
+  "kind": "numeric",
+  "answer": 114046202760,
+  "prompt": "RSA parameters are p=1000003, q=1000033, e=65537. Encrypt the plaintext m=654321 with c = m^e mod (p*q). End with ANSWER: <number>."
+ }
+]

@@ -1,6 +1,7 @@
 """Short quality benchmarks and parallel/performance measurements."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -49,10 +50,22 @@ class CaseResult:
     reasoning_tokens: int | None = None
     detail: str = ""
     sandbox: str = ""
+    domain: str = ""
+    difficulty: str = ""
+    split: str = ""
+    timed_out: bool = False
+    loop: bool = False
+
+
+SUITE_CASES = {
+    "quality": Path("quality/cases.json"),
+    "quality-dev": Path("quality/dev/cases.json"),
+}
 
 
 def _load_cases(suite: str) -> list[dict[str, Any]]:
-    return json.loads((BENCH / suite / "cases.json").read_text())
+    path = BENCH / SUITE_CASES.get(suite, Path(suite) / "cases.json")
+    return json.loads(path.read_text())
 
 
 def _answers(text: str) -> list[float]:
@@ -62,6 +75,21 @@ def _answers(text: str) -> list[float]:
 def _last_number(text: str) -> float | None:
     numbers = re.findall(r"[-+]?\d+(?:\.\d+)?", text)
     return float(numbers[-1]) if numbers else None
+
+
+def _normalize_choice(value: str) -> str:
+    value = value.strip().lower()
+    value = value.replace("θ", "theta").replace("²", "^2").replace("³", "^3")
+    value = value.replace("**", "^").replace(" ", "")
+    return value.strip(".,;:'\"()[]")
+
+
+def _choice_ok(case: dict[str, Any], text: str) -> tuple[bool, str]:
+    answers = re.findall(r"ANSWER:\s*([^\n]+)", text, re.I)
+    value = answers[-1] if answers else text.strip().splitlines()[-1] if text.strip() else ""
+    expected = _normalize_choice(str(case["answer"]))
+    got = _normalize_choice(value)
+    return got == expected or expected in got, f"got {got!r} expected {expected!r}"
 
 
 def _answer_ok(case: dict[str, Any], text: str) -> tuple[bool, str]:
@@ -151,12 +179,27 @@ def _run_code(code: str, tests: str, timeout: float = 6.0) -> tuple[bool, str, s
 
 def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, suite: str) -> CaseResult:
     image = case.get("image")
-    result: AskResult = client.ask(
-        case["prompt"],
-        effort=effort,
-        images=[BENCH / "fixtures" / image] if image else None,
-        max_tokens=4096,
-    )
+    difficulty = str(case.get("difficulty", ""))
+    timeout = case.get("timeout_s") or (300.0 if difficulty == "hard" else 180.0)
+    try:
+        result: AskResult = client.ask(
+            case["prompt"],
+            effort=effort,
+            images=[BENCH / "fixtures" / image] if image else None,
+            max_tokens=int(case.get("max_tokens", 4096)),
+            timeout=timeout,
+        )
+    except UnsupportedFeature:
+        raise
+    except Exception as exc:  # noqa: BLE001 - one failed case must not abort the suite
+        timed_out = "timed out" in str(exc).lower() or isinstance(exc, TimeoutError)
+        return CaseResult(
+            suite=suite, case=case["id"], effort=effort, run=run, ok=False,
+            format_ok=False, repetition=0.0, hit_max=False, has_answer=False,
+            seconds=round(timeout, 2), detail=f"{type(exc).__name__}: {exc}",
+            domain=str(case.get("domain", "")), difficulty=difficulty,
+            split=str(case.get("split", "")), timed_out=timed_out,
+        )
     text = result.text
     combined = result.reasoning + "\n" + text
     kind = case.get("kind", "text")
@@ -176,6 +219,9 @@ def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, 
         except (json.JSONDecodeError, AttributeError) as exc:
             ok, detail = False, f"invalid json: {exc}"
         format_ok = not text.strip().startswith("```")
+    elif kind == "choice":
+        ok, detail = _choice_ok(case, text)
+        format_ok = bool(re.search(r"ANSWER:", text, re.I))
     elif "expect_all" in case:
         lowered = text.lower()
         missing = [needle for needle in case["expect_all"] if needle.lower() not in lowered]
@@ -184,6 +230,7 @@ def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, 
     elif "answer" in case:
         ok, detail = _answer_ok(case, text)
         format_ok = bool(_answers(text)) or text.rstrip().endswith("ANSWER:")
+    repetition = _repetition(combined)
     return CaseResult(
         suite=suite,
         case=case["id"],
@@ -191,7 +238,7 @@ def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, 
         run=run,
         ok=ok,
         format_ok=format_ok,
-        repetition=_repetition(combined),
+        repetition=repetition,
         hit_max=result.finish_reason == "length",
         has_answer=bool(text.strip()),
         seconds=round(result.total_s, 2),
@@ -200,6 +247,10 @@ def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, 
         reasoning_tokens=result.usage.reasoning_tokens,
         detail=detail,
         sandbox=sandbox,
+        domain=str(case.get("domain", "")),
+        difficulty=difficulty,
+        split=str(case.get("split", "")),
+        loop=repetition >= 0.3,
     )
 
 
@@ -210,8 +261,12 @@ def run_suite(
     effort: str | None = None,
     runs: int = 1,
     limit: int | None = None,
+    ids: Sequence[str] | None = None,
 ) -> list[CaseResult]:
     cases = _load_cases(suite)
+    if ids:
+        selected = set(ids)
+        cases = [case for case in cases if case["id"] in selected]
     if limit:
         cases = cases[:limit]
     results: list[CaseResult] = []
@@ -373,8 +428,10 @@ def _free_vram() -> dict[int, int] | None:
 def _meta(client: LocalLLMClient) -> dict[str, Any]:
     meta: dict[str, Any] = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
+        "backend": client.backend.name,
         "model": client.settings.model,
         "base_url": client.settings.base_url,
+        "effort": client.effort,
         "sampling": SAMPLING,
     }
     version_file = Path.home() / ".lmstudio" / ".internal" / "historical-version-info.json"
@@ -406,6 +463,23 @@ def _meta(client: LocalLLMClient) -> dict[str, Any]:
     return meta
 
 
+def _breakdown(rows: Sequence[CaseResult], attribute: str) -> dict[str, Any]:
+    groups: dict[str, list[CaseResult]] = {}
+    for row in rows:
+        key = getattr(row, attribute) or "unknown"
+        groups.setdefault(key, []).append(row)
+    return {
+        key: {
+            "n": len(group),
+            "accuracy": round(sum(item.ok for item in group) / len(group), 3),
+            "mean_seconds": round(statistics.mean(item.seconds for item in group), 2),
+            "mean_reasoning_tokens": round(
+                statistics.mean(item.reasoning_tokens or 0 for item in group), 1),
+        }
+        for key, group in sorted(groups.items())
+    }
+
+
 def _summary(results: Sequence[CaseResult]) -> dict[str, Any]:
     grouped: dict[tuple[str, str], list[CaseResult]] = {}
     for result in results:
@@ -421,6 +495,10 @@ def _summary(results: Sequence[CaseResult]) -> dict[str, Any]:
             "mean_reasoning_tokens": round(statistics.mean(row.reasoning_tokens or 0 for row in rows), 1),
             "max_repetition": max(row.repetition for row in rows),
             "hit_max_tokens": sum(row.hit_max for row in rows),
+            "timeout_rate": round(sum(row.timed_out for row in rows) / len(rows), 3),
+            "loop_rate": round(sum(row.loop for row in rows) / len(rows), 3),
+            "by_domain": _breakdown(rows, "domain"),
+            "by_difficulty": _breakdown(rows, "difficulty"),
         }
     return summary
 
@@ -431,13 +509,34 @@ def _save(payload: dict[str, Any], out_dir: Path) -> tuple[Path, Path]:
     json_path = out_dir / f"bench-{stamp}.json"
     md_path = out_dir / f"bench-{stamp}.md"
     json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1))
-    lines = ["# Local LLM benchmark", "", f"- {payload['meta']['timestamp']}", f"- model: {payload['meta']['model']}", ""]
+    lines = ["# Local LLM benchmark", "", f"- {payload['meta']['timestamp']}",
+             f"- backend: {payload['meta'].get('backend', '')}",
+             f"- model: {payload['meta']['model']}",
+             f"- effort: {payload['meta'].get('effort', '')}"]
+    case_set = payload.get("case_set") or {}
+    if case_set:
+        lines += [f"- case set: {case_set['path']} ({case_set['n']} cases)",
+                  f"- sha256: {case_set['sha256']}"]
+    lines.append("")
     summary = payload.get("summary") or {}
     if summary:
-        lines += ["| suite:effort | n | accuracy | format | sec | out tok | reasoning tok |", "|---|---|---|---|---|---|---|"]
+        lines += ["| suite:effort | n | accuracy | format | sec | out tok | reasoning tok | timeout | loop |",
+                  "|---|---|---|---|---|---|---|---|---|"]
         for key, value in summary.items():
             lines.append(f"| {key} | {value['n']} | {value['accuracy']} | {value['format_rate']} | "
-                         f"{value['mean_seconds']} | {value['mean_output_tokens']} | {value['mean_reasoning_tokens']} |")
+                         f"{value['mean_seconds']} | {value['mean_output_tokens']} | "
+                         f"{value['mean_reasoning_tokens']} | {value.get('timeout_rate', 0)} | "
+                         f"{value.get('loop_rate', 0)} |")
+        for key, value in summary.items():
+            for attribute in ("by_domain", "by_difficulty"):
+                breakdown = value.get(attribute) or {}
+                if not breakdown:
+                    continue
+                lines += ["", f"| {key} {attribute} | n | accuracy | sec | reasoning tok |",
+                          "|---|---|---|---|---|"]
+                for name, row in breakdown.items():
+                    lines.append(f"| {name} | {row['n']} | {row['accuracy']} | "
+                                 f"{row['mean_seconds']} | {row['mean_reasoning_tokens']} |")
     performance = payload.get("performance")
     if performance:
         lines += ["", "| effort | parallel | wall s | aggregate tok/s |", "|---|---|---|---|"]
@@ -671,6 +770,14 @@ def run_reasoning_benchmark(
     raise UnsupportedFeature(f"unknown reasoning suite {suite!r}")
 
 
+# Fixed smoke subset of the final set. Tuning must use quality-dev instead.
+QUALITY_QUICK_IDS = (
+    "easy-average-speed", "easy-recurrence", "nested-loops", "predict-output",
+    "implement-clamp", "dijkstra", "interval-scheduling", "bayes-test",
+    "circuit-node", "recurrence-complexity",
+)
+
+
 def run_benchmark(
     client: LocalLLMClient,
     *,
@@ -684,12 +791,15 @@ def run_benchmark(
     results: list[CaseResult] = []
     performance: dict[str, Any] | None = None
     started = time.monotonic()
-    if quick:
+    if quick and not suite:
         results += run_suite(client, "coding", limit=2, effort=effort)
         results += run_suite(client, "math", limit=3, effort=effort)
         results += run_suite(client, "vision", limit=2, effort=effort)
         for effort in ("off", "high"):
             results += run_suite(client, "math", effort=effort, limit=2)
+    elif suite in ("quality", "quality-dev"):
+        selected = QUALITY_QUICK_IDS if quick and suite == "quality" else None
+        results += run_suite(client, suite, runs=runs, effort=effort, ids=selected)
     elif suite in ("parallel", "performance"):
         performance = run_parallel(
             client,
@@ -702,13 +812,22 @@ def run_benchmark(
             results += run_suite(client, "math", effort=effort, runs=runs)
     elif suite:
         results += run_suite(client, suite, runs=runs, effort=effort)
-    payload = {
+    payload: dict[str, Any] = {
         "meta": _meta(client),
         "summary": _summary(results),
         "results": [asdict(result) for result in results],
         "performance": performance,
         "duration_s": round(time.monotonic() - started, 1),
     }
+    if suite in SUITE_CASES:
+        path = BENCH / SUITE_CASES[suite]
+        payload["case_set"] = {
+            "suite": suite,
+            "path": str(path.relative_to(REPO)),
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "n": len(_load_cases(suite)),
+            "quick_ids": list(QUALITY_QUICK_IDS) if quick and suite == "quality" else None,
+        }
     json_path, md_path = _save(payload, out_dir or BENCH / "results")
     print(f"saved {json_path}")
     for key, value in payload["summary"].items():

@@ -1,0 +1,487 @@
+[
+ {
+  "id": "easy-average-speed",
+  "domain": "math",
+  "difficulty": "easy",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 60,
+  "prompt": "A train travels 120 km at 80 km/h, then 90 km at 45 km/h. What is the average speed in km/h? End with ANSWER: <number>."
+ },
+ {
+  "id": "easy-recurrence",
+  "domain": "math",
+  "difficulty": "easy",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 67,
+  "prompt": "A sequence has a1=2 and a(n+1)=3*a(n)+1. What is a4? End with ANSWER: <number>."
+ },
+ {
+  "id": "modular-exponent",
+  "domain": "math",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 649,
+  "prompt": "Compute 7^2026 mod 1000. End with ANSWER: <number>."
+ },
+ {
+  "id": "linear-system",
+  "domain": "math",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 6,
+  "prompt": "Solve the system 2x+3y-z=12, 4x-y+2z=7, -x+2y+3z=7. Give x+y+z. End with ANSWER: <number>."
+ },
+ {
+  "id": "floor-sum",
+  "domain": "math",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 383757,
+  "prompt": "Compute sum_{k=1}^{200} floor(k^2/7). End with ANSWER: <number>."
+ },
+ {
+  "id": "integer-program",
+  "domain": "math",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 37,
+  "prompt": "Maximize 5x+4y over nonnegative integers x,y subject to 2x+3y <= 19 and 3x+2y <= 21. Give the maximum value. End with ANSWER: <number>."
+ },
+ {
+  "id": "crt",
+  "domain": "math",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 863,
+  "prompt": "Find the smallest positive integer n with n = 2 (mod 3), n = 3 (mod 5), n = 2 (mod 7), and n = 5 (mod 11). End with ANSWER: <number>."
+ },
+ {
+  "id": "exponent-equation",
+  "domain": "math",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 2.6,
+  "prompt": "Find the real x satisfying 4^x * 8^(x-1) = 2^10. End with ANSWER: <number>.",
+  "tolerance": 1e-09
+ },
+ {
+  "id": "reciprocal-pairs",
+  "domain": "math",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 63,
+  "prompt": "Count ordered pairs (x,y) of positive integers satisfying 1/x + 1/y = 1/2024. End with ANSWER: <number>."
+ },
+ {
+  "id": "fibonacci-mod",
+  "domain": "math",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 545793858,
+  "prompt": "Let F1=1, F2=1, and Fn=Fn-1+Fn-2. Compute F_2026 mod 1000000007. End with ANSWER: <number>."
+ },
+ {
+  "id": "factorial-zeros",
+  "domain": "math",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 20005,
+  "prompt": "Find the smallest positive integer n such that n! has at least 5000 trailing zeros. End with ANSWER: <number>."
+ },
+ {
+  "id": "tridiagonal-det",
+  "domain": "math",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 85,
+  "prompt": "Compute the determinant of the 4x4 matrix [[2,1,0,0],[1,3,1,0],[0,1,4,1],[0,0,1,5]]. End with ANSWER: <number>."
+ },
+ {
+  "id": "nested-loops",
+  "domain": "algorithms",
+  "difficulty": "easy",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 900,
+  "prompt": "A nested loop runs for i in range(30): for j in range(30). How many times is the inner loop body executed? End with ANSWER: <number>."
+ },
+ {
+  "id": "dijkstra",
+  "domain": "algorithms",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 15,
+  "prompt": "An undirected weighted graph has nodes 0..6 and edges (u,v,w): (0,1,4), (0,2,2), (1,3,5), (2,1,1), (2,3,8), (2,4,10), (3,5,3), (4,5,2), (4,6,7), (5,6,4). Find the shortest path distance from node 0 to node 6. End with ANSWER: <number>."
+ },
+ {
+  "id": "components",
+  "domain": "algorithms",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 4,
+  "prompt": "An undirected graph has nodes 0..9 and edges (0,1), (1,2), (2,0), (3,4), (5,6), (6,7), (7,8), (8,5). How many connected components does it have? End with ANSWER: <number>."
+ },
+ {
+  "id": "knapsack",
+  "domain": "algorithms",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 23,
+  "prompt": "0/1 knapsack with capacity 15 and items (weight,value): (2,3), (3,4), (4,5), (5,6), (1,1), (6,9), (7,11), (2,2), (3,5), (4,6). Give the maximum total value. End with ANSWER: <number>."
+ },
+ {
+  "id": "tsp-7",
+  "domain": "algorithms",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 66,
+  "prompt": "A travelling salesman must start at city 0, visit every city 1..6 exactly once, and return to city 0. The symmetric distance matrix is [[0, 17, 20, 17, 17, 19, 9], [17, 0, 8, 19, 18, 8, 6], [20, 8, 0, 17, 12, 7, 5], [17, 19, 17, 0, 20, 4, 15], [17, 18, 12, 20, 0, 17, 8], [19, 8, 7, 4, 17, 0, 3], [9, 6, 5, 15, 8, 3, 0]]. Give the minimum total tour length. End with ANSWER: <number>."
+ },
+ {
+  "id": "interval-scheduling",
+  "domain": "algorithms",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 4,
+  "prompt": "For half-open intervals [start,end): [1,4), [2,5), [5,7), [6,9), [8,10), [9,11), [11,13), [3,8), what is the maximum number of pairwise non-overlapping intervals? End with ANSWER: <number>."
+ },
+ {
+  "id": "coin-change",
+  "domain": "algorithms",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 7,
+  "prompt": "Coin denominations are 1, 3, 4, 7, 11, and 17. What is the minimum number of coins needed to make 97? End with ANSWER: <number>."
+ },
+ {
+  "id": "tsp-10",
+  "domain": "algorithms",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 82,
+  "prompt": "A travelling salesman must start at city 0, visit every city 1..9 exactly once, and return to city 0. The symmetric distance matrix is [[0, 38, 9, 8, 7, 17, 20, 6, 34, 25], [38, 0, 33, 17, 38, 19, 23, 36, 5, 10], [9, 33, 0, 34, 22, 31, 40, 10, 21, 25], [8, 17, 34, 0, 19, 37, 23, 6, 9, 11], [7, 38, 22, 19, 0, 30, 11, 23, 29, 9], [17, 19, 31, 37, 30, 0, 6, 5, 18, 18], [20, 23, 40, 23, 11, 6, 0, 8, 35, 29], [6, 36, 10, 6, 23, 5, 8, 0, 30, 31], [34, 5, 21, 9, 29, 18, 35, 30, 0, 9], [25, 10, 25, 11, 9, 18, 29, 31, 9, 0]]. Give the minimum total tour length. End with ANSWER: <number>."
+ },
+ {
+  "id": "assignment",
+  "domain": "algorithms",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 16,
+  "prompt": "Assign workers 0..5 to distinct tasks 0..5. The cost of worker i doing task j is row i of [[9, 2, 7, 8, 6, 9], [6, 4, 3, 7, 8, 5], [5, 8, 1, 8, 9, 3], [7, 6, 9, 4, 2, 8], [8, 5, 4, 3, 6, 7], [3, 7, 8, 6, 5, 4]]. Give the minimum total cost. End with ANSWER: <number>."
+ },
+ {
+  "id": "max-flow",
+  "domain": "algorithms",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 17,
+  "prompt": "A directed flow network has nodes 0..6, source 0, sink 6, and edges (u,v,capacity): (0,1,10), (0,2,8), (1,3,5), (1,4,4), (2,3,7), (2,5,6), (3,6,9), (4,6,4), (5,6,10). Give the maximum flow value. End with ANSWER: <number>."
+ },
+ {
+  "id": "edit-distance",
+  "domain": "algorithms",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 10,
+  "prompt": "Compute the Levenshtein edit distance between \"kittenalgorithmdesign\" and \"sittingalgorithmanalysis\" with unit insertion, deletion, and substitution costs. End with ANSWER: <number>."
+ },
+ {
+  "id": "weighted-jobs",
+  "domain": "algorithms",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 24,
+  "prompt": "Jobs are (start,end,profit): (1,3,5), (2,5,6), (4,6,5), (6,7,4), (5,8,11), (7,9,2), (9,10,7), (8,11,3). Choose non-overlapping jobs (a job may start when another ends) to maximize total profit. End with ANSWER: <number>."
+ },
+ {
+  "id": "predict-output",
+  "domain": "coding",
+  "difficulty": "easy",
+  "split": "final",
+  "kind": "text",
+  "answer": 35,
+  "prompt": "What is the output of this Python code? Print only the number.\n\ntotal = 0\nfor i in range(1, 6):\n    if i % 2 == 0:\n        continue\n    total += i * i\nprint(total)",
+  "expect_all": [
+   "35"
+  ]
+ },
+ {
+  "id": "implement-clamp",
+  "domain": "coding",
+  "difficulty": "easy",
+  "split": "final",
+  "kind": "code",
+  "answer": null,
+  "prompt": "Write a Python function clamp(value, low, high) that returns value limited to [low, high]. Use type hints. Output only code, no markdown fences.",
+  "entry": "clamp",
+  "tests": "assert clamp(5, 1, 10) == 5\nassert clamp(-3, 0, 10) == 0\nassert clamp(99, 0, 10) == 10"
+ },
+ {
+  "id": "merge-intervals",
+  "domain": "coding",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "code",
+  "answer": null,
+  "prompt": "Write a Python function merge_intervals(intervals) that takes a list of (start, end) integer tuples and returns a sorted list of merged overlapping or touching intervals. Do not mutate the input. Output only code, no markdown fences.",
+  "entry": "merge_intervals",
+  "tests": "case = [(1,3),(2,6),(8,10),(15,18)]\nassert merge_intervals(case) == [(1,6),(8,10),(15,18)]\nassert case == [(1,3),(2,6),(8,10),(15,18)]\nassert merge_intervals([]) == []\nassert merge_intervals([(1,4),(4,5)]) == [(1,5)]\nassert merge_intervals([(5,6),(1,2)]) == [(1,2),(5,6)]\nassert merge_intervals([(1,10),(2,3)]) == [(1,10)]"
+ },
+ {
+  "id": "fix-binary-search",
+  "domain": "coding",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "code",
+  "answer": null,
+  "prompt": "Fix this Python function so it returns the first index i with nums[i] >= target, or len(nums) if there is none. Output only the corrected code, no markdown fences.\n\ndef first_ge(nums, target):\n    lo, hi = 0, len(nums)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if nums[mid] < target:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n",
+  "entry": "first_ge",
+  "tests": "assert first_ge([1,3,3,5,8], 3) == 1\nassert first_ge([1,2], 3) == 2\nassert first_ge([], 1) == 0\nassert first_ge([5,5,5], 5) == 0\nassert first_ge([1,2,3], 2) == 1"
+ },
+ {
+  "id": "topological-sort",
+  "domain": "coding",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "code",
+  "answer": null,
+  "prompt": "Write a Python function topological_sort(n, edges) where edges is a list of (u, v) meaning u must come before v. Return a list containing every node 0..n-1 in a valid order, or None if the graph has a cycle. Output only code, no markdown fences.",
+  "entry": "topological_sort",
+  "tests": "def valid(n, edges, order):\n    if order is None or sorted(order) != list(range(n)):\n        return False\n    pos = {node: i for i, node in enumerate(order)}\n    return all(pos[u] < pos[v] for u, v in edges)\ne = [(0,1),(1,2),(0,2),(3,2)]\nassert valid(4, e, topological_sort(4, e))\nassert topological_sort(1, []) == [0]\nassert topological_sort(3, [(0,1),(1,2),(2,0)]) is None\nassert valid(4, [], topological_sort(4, []))"
+ },
+ {
+  "id": "parse-duration",
+  "domain": "coding",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "code",
+  "answer": null,
+  "prompt": "Write a Python function parse_duration(text) that parses strings such as '1h30m', '45s', '2h', '90m', and '1h2m3s' into seconds. Hours, minutes, and seconds must appear in that order; at least one part is required. Raise ValueError for any invalid input. Output only code, no markdown fences.",
+  "entry": "parse_duration",
+  "tests": "assert parse_duration('1h30m') == 5400\nassert parse_duration('45s') == 45\nassert parse_duration('2h') == 7200\nassert parse_duration('90m') == 5400\nassert parse_duration('1h2m3s') == 3723\nfor bad in ('', '1h30', 'abc', '30m1h', '1s2m'):\n    try:\n        parse_duration(bad)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(bad)"
+ },
+ {
+  "id": "chunk",
+  "domain": "coding",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "code",
+  "answer": null,
+  "prompt": "Write a Python function chunk(items, size) that splits a list into a list of consecutive sublists of length size, with the last sublist possibly shorter. Raise ValueError when size <= 0. Output only code, no markdown fences.",
+  "entry": "chunk",
+  "tests": "assert chunk([1,2,3,4,5], 2) == [[1,2],[3,4],[5]]\nassert chunk([], 3) == []\nassert chunk([1,2], 5) == [[1,2]]\ntry:\n    chunk([1], 0)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('size 0')"
+ },
+ {
+  "id": "inventory-transaction",
+  "domain": "coding",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "code",
+  "answer": null,
+  "prompt": "Fix this code so that (1) cancel() is idempotent, (2) add_items() is atomic: if any line fails, no stock changes and no items are recorded, and (3) after commit(), cancel() does nothing. Output only the corrected code, no markdown fences.\n\nclass Inventory:\n    def __init__(self):\n        self.stock = {}\n    def add(self, sku, qty):\n        self.stock[sku] = self.stock.get(sku, 0) + qty\n    def take(self, sku, qty):\n        if self.stock.get(sku, 0) < qty:\n            raise ValueError('insufficient stock')\n        self.stock[sku] -= qty\n\nclass Order:\n    def __init__(self, inventory):\n        self.inventory = inventory\n        self.items = []\n        self.committed = False\n    def add_item(self, sku, qty):\n        self.inventory.take(sku, qty)\n        self.items.append((sku, qty))\n    def add_items(self, lines):\n        for sku, qty in lines:\n            self.add_item(sku, qty)\n    def commit(self):\n        self.committed = True\n    def cancel(self):\n        for sku, qty in self.items:\n            self.inventory.add(sku, qty)\n",
+  "entry": "Inventory",
+  "tests": "inv = Inventory()\ninv.add('a', 10)\no = Order(inv)\no.add_item('a', 3)\no.cancel()\nassert inv.stock['a'] == 10\no.cancel()\nassert inv.stock['a'] == 10\ninv.add('b', 1)\ntry:\n    o.add_items([('a', 2), ('b', 5)])\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('atomic')\nassert inv.stock['a'] == 10 and inv.stock['b'] == 1\no.add_items([('a', 4), ('b', 1)])\nassert inv.stock['a'] == 6 and inv.stock['b'] == 0\no.commit()\no.cancel()\nassert inv.stock['a'] == 6 and inv.stock['b'] == 0"
+ },
+ {
+  "id": "async-counter",
+  "domain": "coding",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "code",
+  "answer": null,
+  "prompt": "Fix this class so concurrent increment() calls never lose an update, then add an async get() method that returns the current value. Output only the corrected code, no markdown fences.\n\nclass AsyncCounter:\n    def __init__(self):\n        self.value = 0\n    async def increment(self):\n        current = self.value\n        await asyncio.sleep(0)\n        self.value = current + 1\n",
+  "entry": "AsyncCounter",
+  "tests": "import asyncio\nasync def main():\n    c = AsyncCounter()\n    await asyncio.gather(*(c.increment() for _ in range(200)))\n    assert await c.get() == 200\n    assert c.value == 200\nasyncio.run(main())"
+ },
+ {
+  "id": "text-buffer",
+  "domain": "coding",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "code",
+  "answer": null,
+  "prompt": "Implement a TextBuffer class with insert(pos, text), delete(pos, length), undo(), redo(), and get(). insert and delete raise ValueError for invalid ranges. undo() restores the previous state; redo() reapplies an undone edit; a new edit clears the redo history; undo/redo on an empty history do nothing. Output only code, no markdown fences.",
+  "entry": "TextBuffer",
+  "tests": "b = TextBuffer('abc')\nassert b.get() == 'abc'\nb.insert(1, 'XY')\nassert b.get() == 'aXYbc'\nb.delete(1, 2)\nassert b.get() == 'abc'\nb.undo()\nassert b.get() == 'aXYbc'\nb.undo()\nassert b.get() == 'abc'\nb.redo()\nassert b.get() == 'aXYbc'\nb.insert(0, 'Z')\nassert b.get() == 'ZaXYbc'\nb.redo()\nassert b.get() == 'ZaXYbc'\ntry:\n    b.insert(99, 'x')\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('range')"
+ },
+ {
+  "id": "projectile-range",
+  "domain": "physics",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 62.5999428422667,
+  "prompt": "A projectile is launched from height 2 m with speed 25 m/s at 35 degrees above horizontal. Ignore air resistance and use g=9.81 m/s^2. Find the horizontal distance traveled when it hits the ground (y=0), to 3 decimal places. End with ANSWER: <number>.",
+  "tolerance": 0.001
+ },
+ {
+  "id": "damped-oscillator",
+  "domain": "physics",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": -0.16691140112064282,
+  "prompt": "A mass-spring-damper has m=2 kg, c=3 N*s/m, k=5 N/m, x(0)=1 m, and v(0)=0. Find x(2 s) to 4 decimal places. End with ANSWER: <number>.",
+  "tolerance": 0.0001
+ },
+ {
+  "id": "circuit-node",
+  "domain": "physics",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 4.3478260869565215,
+  "prompt": "A 5 V source connects through R1=100 ohm to node A. Node A connects to ground through R2=200 ohm and to node B through R3=300 ohm. Node B connects to ground through R4=400 ohm. Find the current through R4 in mA to 4 decimal places. End with ANSWER: <number>.",
+  "tolerance": 0.0001
+ },
+ {
+  "id": "inverse-kinematics",
+  "domain": "physics",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": -88.20921534067107,
+  "prompt": "A planar 2-link arm has L1=1.0 m and L2=0.8 m. The end effector is at (1.2, 0.5) m. Choose the solution with theta2 in (-180, 0) degrees and report theta2 in degrees to 3 decimal places. End with ANSWER: <number>.",
+  "tolerance": 0.001
+ },
+ {
+  "id": "arm-dynamics",
+  "domain": "physics",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 0.9,
+  "prompt": "A 2-link arm has M=[[2,1],[1,1.5]], C(q,qd)qd=[0.4,-0.2], g(q)=[1.2,0.6], and tau=[3,2]. Solve M*qdd + C*qd + g = tau for qdd2. End with ANSWER: <number>.",
+  "tolerance": 1e-09
+ },
+ {
+  "id": "rigid-body-alpha",
+  "domain": "physics",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 0.6666666666666666,
+  "prompt": "A rigid body has inertia tensor diag(4,5,6) kg*m^2, angular velocity omega=(1,2,2) rad/s, and torque tau=(2,0,6) N*m. Compute alpha_z from I*alpha = tau - omega x (I*omega). End with ANSWER: <number>.",
+  "tolerance": 1e-09
+ },
+ {
+  "id": "elastic-collision",
+  "domain": "physics",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 2.0591260281974,
+  "prompt": "Puck 1 (m=2 kg, v=(3,1) m/s) and puck 2 (m=3 kg, v=(-1,2) m/s) collide elastically. The contact normal is the x-axis, so the y components do not change. Find the speed of puck 1 after the collision to 4 decimal places. End with ANSWER: <number>.",
+  "tolerance": 0.0001
+ },
+ {
+  "id": "kalman",
+  "domain": "physics",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 0.20063441712926253,
+  "prompt": "A 1D Kalman filter starts with x=0 and P=1, with Q=0.1 and R=0.5. It processes measurements 2.0, 3.0, 2.5; each step predicts P=P+Q, then updates. Find the final P to 4 decimal places. End with ANSWER: <number>.",
+  "tolerance": 0.0001
+ },
+ {
+  "id": "bayes-test",
+  "domain": "probability",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 0.08755760368663594,
+  "prompt": "A disease has prevalence 1%. A test has sensitivity 95% and specificity 90%. Given a positive test, find P(disease) to 4 decimal places. End with ANSWER: <number>.",
+  "tolerance": 0.0001
+ },
+ {
+  "id": "expected-max-dice",
+  "domain": "probability",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 4.472222222222222,
+  "prompt": "Two fair six-sided dice are rolled and you win the larger value. What is the expected winning to 4 decimal places? End with ANSWER: <number>.",
+  "tolerance": 0.0001
+ },
+ {
+  "id": "regression-slope",
+  "domain": "probability",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 0.6,
+  "prompt": "Find the ordinary least-squares slope for the points (1,2), (2,4), (3,5), (4,4), (5,5) to 2 decimal places. End with ANSWER: <number>.",
+  "tolerance": 0.005
+ },
+ {
+  "id": "markov-stationary",
+  "domain": "probability",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 0.37931034482758624,
+  "prompt": "A 3-state Markov chain has transition matrix [[0.7, 0.2, 0.1], [0.2, 0.6, 0.2], [0.1, 0.3, 0.6]] with rows as current states and columns as next states. Find the stationary probability of state 1 (the second state) to 4 decimal places. End with ANSWER: <number>.",
+  "tolerance": 0.0001
+ },
+ {
+  "id": "pca-eigenvalue",
+  "domain": "probability",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 2.25,
+  "prompt": "For the points (1,1), (2,3), (3,2), (4,4), compute the population covariance matrix (divide by n) and report its largest eigenvalue to 2 decimal places. End with ANSWER: <number>.",
+  "tolerance": 0.005
+ },
+ {
+  "id": "recurrence-complexity",
+  "domain": "complexity",
+  "difficulty": "medium",
+  "split": "final",
+  "kind": "choice",
+  "answer": "Theta(n^2)",
+  "prompt": "For n>1, T(n)=2*T(n/2)+n^2, with T(1)=1. Which is the tight bound? Choose exactly one: Theta(n), Theta(n log n), Theta(n^2), Theta(n^3). End with ANSWER: <option>."
+ },
+ {
+  "id": "rsa-encrypt",
+  "domain": "complexity",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 915632893244,
+  "prompt": "RSA parameters are p=1000003, q=1000033, e=65537. Encrypt the plaintext m=123456 with c = m^e mod (p*q). End with ANSWER: <number>."
+ },
+ {
+  "id": "max-second-max",
+  "domain": "complexity",
+  "difficulty": "hard",
+  "split": "final",
+  "kind": "numeric",
+  "answer": 2035,
+  "prompt": "Find the minimum number of comparisons needed in the worst case to find both the maximum and the second maximum of 2026 distinct numbers. End with ANSWER: <number>."
+ }
+]
