@@ -1,0 +1,148 @@
+{
+ "meta": {
+  "timestamp": "2026-12-06T23:21:53",
+  "model": "qwen4-35b-a3b",
+  "base_url": "http://127.0.0.1:1234/v1",
+  "sampling": {
+   "high": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0
+   },
+   "off": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+   }
+  },
+  "lmstudio_version": "0.4.30 Build 2",
+  "gpus": [
+   "0, NVIDIA GeForce RTX 4080, 16376 MiB",
+   "1, NVIDIA GeForce RTX 5060 Ti, 16311 MiB"
+  ]
+ },
+ "summary": {
+  "math:high": {
+   "n": 6,
+   "accuracy": 1.0,
+   "format_rate": 1.0,
+   "mean_seconds": 1.28,
+   "mean_output_tokens": 275.8,
+   "mean_reasoning_tokens": 52.5,
+   "max_repetition": 0.024,
+   "hit_max_tokens": 0
+  }
+ },
+ "results": [
+  {
+   "suite": "math",
+   "case": "average-speed",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.009,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 1.2,
+   "prompt_tokens": 66,
+   "output_tokens": 268,
+   "reasoning_tokens": 66,
+   "detail": "got 60.0 expected 60.0",
+   "sandbox": ""
+  },
+  {
+   "suite": "math",
+   "case": "recurrence",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.014,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 1.99,
+   "prompt_tokens": 54,
+   "output_tokens": 431,
+   "reasoning_tokens": 47,
+   "detail": "got 67.0 expected 67.0",
+   "sandbox": ""
+  },
+  {
+   "suite": "math",
+   "case": "dice-seven",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.024,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.98,
+   "prompt_tokens": 56,
+   "output_tokens": 222,
+   "reasoning_tokens": 52,
+   "detail": "got 0.1667 expected 0.1667",
+   "sandbox": ""
+  },
+  {
+   "suite": "math",
+   "case": "determinant",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.02,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.68,
+   "prompt_tokens": 47,
+   "output_tokens": 145,
+   "reasoning_tokens": 39,
+   "detail": "got 5.0 expected 5.0",
+   "sandbox": ""
+  },
+  {
+   "suite": "math",
+   "case": "nested-loops",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.012,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.85,
+   "prompt_tokens": 60,
+   "output_tokens": 161,
+   "reasoning_tokens": 62,
+   "detail": "got 900.0 expected 900.0",
+   "sandbox": ""
+  },
+  {
+   "suite": "math",
+   "case": "max-product",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.006,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 1.97,
+   "prompt_tokens": 48,
+   "output_tokens": 428,
+   "reasoning_tokens": 49,
+   "detail": "got 25.0 expected 25.0",
+   "sandbox": ""
+  }
+ ],
+ "performance": null,
+ "duration_s": 20.9
+}

@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "date": "2026-12-06",
+    "target_tokens": 16000,
+    "note": "same prompt twice; the third prompt changes the last block"
+  },
+  "rows": [
+    {
+      "backend": "yasakani",
+      "cold": {
+        "prompt_tokens": 8431,
+        "ttft_s": 3.098,
+        "total_s": null,
+        "finish_reason": "stop"
+      },
+      "warm": {
+        "prompt_tokens": 8431,
+        "ttft_s": 3.098,
+        "total_s": null,
+        "finish_reason": "stop"
+      },
+      "changed": {
+        "prompt_tokens": 8431,
+        "ttft_s": 3.103,
+        "total_s": null,
+        "finish_reason": "stop"
+      }
+    }
+  ]
+}

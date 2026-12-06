@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "date": "2026-12-06",
+    "target_tokens": 16000,
+    "note": "same prompt twice; the third prompt changes the last block"
+  },
+  "rows": [
+    {
+      "backend": "lmstudio",
+      "cold": {
+        "prompt_tokens": 8430,
+        "ttft_s": 2.52,
+        "total_s": null,
+        "finish_reason": "stop"
+      },
+      "warm": {
+        "prompt_tokens": 8430,
+        "ttft_s": 0.08,
+        "total_s": null,
+        "finish_reason": "stop"
+      },
+      "changed": {
+        "prompt_tokens": 8430,
+        "ttft_s": 0.214,
+        "total_s": null,
+        "finish_reason": "stop"
+      }
+    }
+  ]
+}

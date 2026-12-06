@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "date": "2026-12-06",
+    "effort": "off",
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "mode": "counting",
+    "task": "Count from 1 to 400. Output only the numbers separated by commas, no explanation.",
+    "note": "Same run for both backends. finish_reason=length means fixed-length; stop means natural end."
+  },
+  "yasakani": [
+    {
+      "target": 4000,
+      "prompt_tokens": 2487,
+      "completion_tokens": 512,
+      "ttft_s": 0.698,
+      "total_s": 5.306,
+      "prefill_tps": 3564.3,
+      "decode_tps": 110.9,
+      "peak_vram_mib": {
+        "0": 3514,
+        "1": 14715
+      },
+      "peak_host_gib": 42.72,
+      "finish_reason": "length"
+    },
+    {
+      "target": 16000,
+      "prompt_tokens": 9813,
+      "completion_tokens": 512,
+      "ttft_s": 3.64,
+      "total_s": 8.537,
+      "prefill_tps": 2696.1,
+      "decode_tps": 104.3,
+      "peak_vram_mib": {
+        "0": 3459,
+        "1": 14715
+      },
+      "peak_host_gib": 42.56,
+      "finish_reason": "length"
+    },
+    {
+      "target": 256000,
+      "prompt_tokens": 156487,
+      "completion_tokens": 512,
+      "ttft_s": 92.976,
+      "total_s": 98.331,
+      "prefill_tps": 1683.1,
+      "decode_tps": 95.4,
+      "peak_vram_mib": {
+        "0": 3511,
+        "1": 14715
+      },
+      "peak_host_gib": 42.64,
+      "finish_reason": "length"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+ "meta": {
+  "timestamp": "2026-12-06T23:21:23",
+  "model": "qwen4-35b-a3b",
+  "base_url": "http://127.0.0.1:1234/v1",
+  "sampling": {
+   "high": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0
+   },
+   "off": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+   }
+  },
+  "lmstudio_version": "0.4.30 Build 2",
+  "gpus": [
+   "0, NVIDIA GeForce RTX 4080, 16376 MiB",
+   "1, NVIDIA GeForce RTX 5060 Ti, 16311 MiB"
+  ]
+ },
+ "summary": {
+  "coding:high": {
+   "n": 5,
+   "accuracy": 1.0,
+   "format_rate": 1.0,
+   "mean_seconds": 3.23,
+   "mean_output_tokens": 339.2,
+   "mean_reasoning_tokens": 260.4,
+   "max_repetition": 0.333,
+   "hit_max_tokens": 0
+  }
+ },
+ "results": [
+  {
+   "suite": "coding",
+   "case": "predict-output",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.333,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 0.29,
+   "prompt_tokens": 77,
+   "output_tokens": 27,
+   "reasoning_tokens": 21,
+   "detail": "all expected tokens found",
+   "sandbox": ""
+  },
+  {
+   "suite": "coding",
+   "case": "implement-clamp",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.006,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 5.86,
+   "prompt_tokens": 55,
+   "output_tokens": 620,
+   "reasoning_tokens": 419,
+   "detail": "tests passed",
+   "sandbox": "bwrap"
+  },
+  {
+   "suite": "coding",
+   "case": "fix-average",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.013,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 1.21,
+   "prompt_tokens": 63,
+   "output_tokens": 121,
+   "reasoning_tokens": 104,
+   "detail": "tests passed",
+   "sandbox": "bwrap"
+  },
+  {
+   "suite": "coding",
+   "case": "safe-divide",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.005,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 7.67,
+   "prompt_tokens": 59,
+   "output_tokens": 811,
+   "reasoning_tokens": 663,
+   "detail": "tests passed",
+   "sandbox": "bwrap"
+  },
+  {
+   "suite": "coding",
+   "case": "json-output",
+   "effort": "high",
+   "run": 0,
+   "ok": true,
+   "format_ok": true,
+   "repetition": 0.02,
+   "hit_max": false,
+   "has_answer": true,
+   "seconds": 1.13,
+   "prompt_tokens": 58,
+   "output_tokens": 117,
+   "reasoning_tokens": 95,
+   "detail": "{\"name\": \"qwen4\", \"parameters\": 35, \"vision\": true}",
+   "sandbox": ""
+  }
+ ],
+ "performance": null,
+ "duration_s": 16.3
+}

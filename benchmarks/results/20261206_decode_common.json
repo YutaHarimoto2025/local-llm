@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "date": "2026-12-06",
+    "effort": "off",
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "note": "fixed-length decode; finish_reason=length expected. Same run for both backends.",
+    "task": "Count from 1 to 400. Output only the numbers separated by commas, no explanation."
+  },
+  "lmstudio": [
+    {
+      "target": 1000,
+      "prompt_tokens": 650,
+      "completion_tokens": 512,
+      "ttft_s": 0.411,
+      "total_s": 6.297,
+      "prefill_tps": 1582.0,
+      "decode_tps": 86.8,
+      "peak_vram_mib": {
+        "0": 15070,
+        "1": 15459
+      },
+      "peak_host_gib": 31.21,
+      "finish_reason": "length"
+    },
+    {
+      "target": 4000,
+      "prompt_tokens": 2487,
+      "completion_tokens": 512,
+      "ttft_s": 0.675,
+      "total_s": 6.301,
+      "prefill_tps": 3684.7,
+      "decode_tps": 90.8,
+      "peak_vram_mib": {
+        "0": 15083,
+        "1": 15463
+      },
+      "peak_host_gib": 31.32,
+      "finish_reason": "length"
+    },
+    {
+      "target": 16000,
+      "prompt_tokens": 9813,
+      "completion_tokens": 512,
+      "ttft_s": 2.013,
+      "total_s": 8.928,
+      "prefill_tps": 4874.5,
+      "decode_tps": 73.9,
+      "peak_vram_mib": {
+        "0": 15074,
+        "1": 15467
+      },
+      "peak_host_gib": 31.51,
+      "finish_reason": "length"
+    },
+    {
+      "target": 64000,
+      "prompt_tokens": 39150,
+      "completion_tokens": 512,
+      "ttft_s": 8.346,
+      "total_s": 19.404,
+      "prefill_tps": 4691.1,
+      "decode_tps": 46.2,
+      "peak_vram_mib": {
+        "0": 15073,
+        "1": 15469
+      },
+      "peak_host_gib": 31.56,
+      "finish_reason": "length"
+    },
+    {
+      "target": 128000,
+      "prompt_tokens": 78266,
+      "completion_tokens": 197,
+      "ttft_s": 11.407,
+      "total_s": 17.83,
+      "prefill_tps": 6861.5,
+      "decode_tps": 30.5,
+      "peak_vram_mib": {
+        "0": 15073,
+        "1": 15469
+      },
+      "peak_host_gib": 31.6,
+      "finish_reason": "stop"
+    },
+    {
+      "target": 256000,
+      "prompt_tokens": 156487,
+      "completion_tokens": 512,
+      "ttft_s": 25.786,
+      "total_s": 52.039,
+      "prefill_tps": 6068.6,
+      "decode_tps": 19.5,
+      "peak_vram_mib": {
+        "0": 15162,
+        "1": 15471
+      },
+      "peak_host_gib": 32.47,
+      "finish_reason": "length"
+    }
+  ],
+  "yasakani": [
+    {
+      "target": 1000,
+      "prompt_tokens": 650,
+      "completion_tokens": 512,
+      "ttft_s": 0.192,
+      "total_s": 16.388,
+      "prefill_tps": 3377.7,
+      "decode_tps": 31.6,
+      "peak_vram_mib": {
+        "0": 15090,
+        "1": 15471
+      },
+      "peak_host_gib": 40.85,
+      "finish_reason": "length"
+    },
+    {
+      "target": 4000,
+      "prompt_tokens": 2487,
+      "completion_tokens": 512,
+      "ttft_s": 0.722,
+      "total_s": 2.139,
+      "prefill_tps": 3445.1,
+      "decode_tps": 360.6,
+      "peak_vram_mib": {
+        "0": 3331,
+        "1": 15189
+      },
+      "peak_host_gib": 40.91,
+      "finish_reason": "length"
+    },
+    {
+      "target": 16000,
+      "prompt_tokens": 9813,
+      "completion_tokens": 512,
+      "ttft_s": 3.659,
+      "total_s": 5.316,
+      "prefill_tps": 2681.6,
+      "decode_tps": 308.4,
+      "peak_vram_mib": {
+        "0": 3330,
+        "1": 15189
+      },
+      "peak_host_gib": 40.92,
+      "finish_reason": "length"
+    },
+    {
+      "target": 64000,
+      "prompt_tokens": 39150,
+      "completion_tokens": 512,
+      "ttft_s": 18.283,
+      "total_s": 19.6,
+      "prefill_tps": 2141.3,
+      "decode_tps": 388.1,
+      "peak_vram_mib": {
+        "0": 3320,
+        "1": 15189
+      },
+      "peak_host_gib": 41.21,
+      "finish_reason": "length"
+    },
+    {
+      "target": 128000,
+      "prompt_tokens": 78266,
+      "completion_tokens": 512,
+      "ttft_s": 40.689,
+      "total_s": 42.343,
+      "prefill_tps": 1923.5,
+      "decode_tps": 309.0,
+      "peak_vram_mib": {
+        "0": 3354,
+        "1": 15189
+      },
+      "peak_host_gib": 41.67,
+      "finish_reason": "length"
+    },
+    {
+      "target": 256000,
+      "prompt_tokens": 156487,
+      "completion_tokens": 512,
+      "ttft_s": 93.081,
+      "total_s": 94.583,
+      "prefill_tps": 1681.2,
+      "decode_tps": 340.2,
+      "peak_vram_mib": {
+        "0": 3388,
+        "1": 15189
+      },
+      "peak_host_gib": 42.04,
+      "finish_reason": "length"
+    }
+  ]
+}

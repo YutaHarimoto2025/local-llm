@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "date": "2026-12-06",
+    "effort": "off",
+    "temperature": 0.0,
+    "max_tokens": 700,
+    "mode": "prose",
+    "task": "Write a detailed 400-word description of a lighthouse in a storm. Do not use lists or headings.",
+    "note": "Same run for both backends. finish_reason=length means fixed-length; stop means natural end."
+  },
+  "yasakani": [
+    {
+      "target": 4000,
+      "prompt_tokens": 2490,
+      "completion_tokens": 503,
+      "ttft_s": 0.712,
+      "total_s": 17.057,
+      "prefill_tps": 3496.9,
+      "decode_tps": 30.7,
+      "peak_vram_mib": {
+        "0": 3452,
+        "1": 14713
+      },
+      "peak_host_gib": 41.87,
+      "finish_reason": "stop"
+    },
+    {
+      "target": 16000,
+      "prompt_tokens": 9816,
+      "completion_tokens": 421,
+      "ttft_s": 3.628,
+      "total_s": 7.946,
+      "prefill_tps": 2705.3,
+      "decode_tps": 97.3,
+      "peak_vram_mib": {
+        "0": 3388,
+        "1": 14713
+      },
+      "peak_host_gib": 42.24,
+      "finish_reason": "stop"
+    },
+    {
+      "target": 256000,
+      "prompt_tokens": 156490,
+      "completion_tokens": 496,
+      "ttft_s": 93.021,
+      "total_s": 98.619,
+      "prefill_tps": 1682.3,
+      "decode_tps": 88.4,
+      "peak_vram_mib": {
+        "0": 3505,
+        "1": 14715
+      },
+      "peak_host_gib": 42.67,
+      "finish_reason": "stop"
+    }
+  ]
+}
