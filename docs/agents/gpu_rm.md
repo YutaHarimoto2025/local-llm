@@ -21,7 +21,24 @@ priority は大きいほど優先されます。GPU 計算は中断されず、Q
 - GPU 計算の実行中は Qwen4 をロードせず、要求は待機します。待機がタイムアウトすると
   呼び出し元へ  ResourceBusy  を返します。
 - GPU 計算が Qwen4 を退避させた場合、実行中のリクエストは  Preempted  になります。
-- 計算終了後は次のリクエストで JIT ロードし直します。
+- 計算終了後は次のリクエストで、選択されたプロファイルを明示的にロードし直します。
+
+## 動的ロードプロファイル
+
+VRAM が足りない場合に備え、ロード構成を共通層で選択します。LM Studio 専用の処理ではありません。
+
+- 共通層: GPU ごとの実空き VRAM 取得、プロファイルの選択、安全余裕の判定、
+  ロード失敗時の解放と下位プロファイルへのフォールバック、job 単位のロード直列化。
+- Adapter:  profiles(lease)  で候補を優先順に返し、 load(lease, profile)  と
+   unload(lease)  を実装します。実効コンテキストは  effective(lease)  で返します。
+- プロファイルは  src/local_llm/gpu_rm/profiles.py  の LoadProfile（名前、コンテキスト、
+  並列数、GPU 別必要量、実測性能）で表します。
+- 選択は「必要量 + 安全余裕」を満たす最も上位の構成です。全滅した場合は理由を返します。
+- 推論中のモデルは再ロードしません。余裕が戻れば次回ロードで上位に復帰します。
+- 選択結果は  local-llm status  と gpu-rm の journal に  profile=...  として出ます。
+
+LM Studio の候補は 384K/4、384K/2、320K/4、288K/4、256K/4 です。
+384K/3 は実測で VRAM が増えたため除外しています。YASAKANI は 512K/1 の 1 候補です。
 
 ## サービス
 
@@ -44,3 +61,8 @@ priority は大きいほど優先されます。GPU 計算は中断されず、Q
   その状態では  lms ps  が空でも  ResourceBusy  になります。
   詳細と対処は [@docs/issues/1206_lmstudio_orphan_llama_server.md](../issues/1206_lmstudio_orphan_llama_server.md)。
 - 設定の読み込みは起動時です。  configs/gpu-rm.toml  の変更だけでは反映されません。
+- モデル未ロード時に複数リクエストが同時に届くと、LM Studio の JIT ロードが二重に走り、
+  2 つ目のモデルが  unable to allocate CUDA0 buffer  で失敗していました。
+  qwen4 は  needs_load = true  とし、GPU RM が job 単位で直列に明示ロードします。
+- 384K/4 の実測ピークは GPU0 約 15.0 GiB、GPU1 約 15.1 GiB（36:64）。
+  デスクトップの使用量が増えると下位プロファイルが選ばれます。

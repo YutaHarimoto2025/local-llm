@@ -49,6 +49,7 @@ class Handler(socketserver.StreamRequestHandler):
                         count=request.get("gpu_count"),
                         vram=request.get("vram"),
                         timeout=request.get("timeout"),
+                        min_context=request.get("min_context"),
                         register=lambda waiter: waiter_box.setdefault("waiter", waiter),
                     )
                 except Exception as exc:  # noqa: BLE001 - reported to the caller

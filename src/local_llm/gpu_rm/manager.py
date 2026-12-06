@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import itertools
+import logging
 import threading
 import time
 import uuid
@@ -10,6 +11,9 @@ from typing import Any, Callable, Iterable
 
 from .config import Config, load_config
 from .gpus import GpuProvider, GpuSnapshot
+from .profiles import feasible
+
+_log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -29,6 +33,8 @@ class Lease:
     group: str | None = None
     resident: bool = False  # marks the instance that actually holds the VRAM
     releasable: bool = False  # idle, and another job of the group waits for it
+    profile: str | None = None  # backend load profile selected for this instance
+    min_context: int | None = None  # required context tokens, if the caller knows it
     created_at: float = field(default_factory=time.monotonic)
 
     def to_dict(self, idle: bool | None = None) -> dict[str, Any]:
@@ -45,6 +51,7 @@ class Lease:
             "group": self.group,
             "resident": self.resident,
             "releasable": self.releasable,
+            "profile": self.profile,
             "age_s": round(time.monotonic() - self.created_at, 1),
         }
         if idle is not None:
@@ -63,6 +70,7 @@ class Waiter:
     vram_mb: dict[int, int]
     model: str | None
     group: str | None = None
+    min_context: int | None = None
     seq: int = 0
     event: threading.Event = field(default_factory=threading.Event)
     lease: Lease | None = None
@@ -94,6 +102,8 @@ class Manager:
         self._last_snapshot: dict[int, GpuSnapshot] = {}
         self._idle_since: dict[str, float] = {}
         self._blocked: set[str] = set()  # jobs whose unload failed
+        self._load_locks: dict[str, threading.Lock] = {}  # single-flight loads
+        self._profiles: dict[str, str] = {}  # last selected profile per job
 
     # --- configuration ------------------------------------------------
     @property
@@ -157,6 +167,7 @@ class Manager:
                 "leases": [
                     {
                         **l.to_dict(idle=(not (l.job in busy)) if l.resident else None),
+                        "profile": l.profile or self._profiles.get(l.job),
                         "draining": l.resident and bool(self._peer_waiters(l.job)),
                     }
                     for l in self._leases.values()
@@ -226,10 +237,12 @@ class Manager:
         vram: int | list[int] | None = None,
         timeout: float | None = None,
         register: Callable[[Waiter], None] | None = None,
+        min_context: int | None = None,
     ) -> Lease:
         with self._lock:
             self._maybe_reload()
             waiter = self._resolve(job, gpus, count, vram)
+            waiter.min_context = min_context
             self._seq += 1
             waiter.seq = self._seq
             self._waiters.append(waiter)
@@ -267,11 +280,74 @@ class Manager:
         self.dispatch_once()
 
     def load(self, lease: Lease) -> None:
-        """Let the backend start or load its model while the lease is held."""
+        """Let the backend start or load its model while the lease is held.
+
+        Loads are single-flight per job: concurrent requests must not trigger
+        two JIT loads of the same model (LM Studio otherwise starts a second
+        instance and fails with "unable to allocate CUDA0 buffer").
+        """
         adapter = self._adapters.get(lease.adapter)
         if adapter is None:
             raise RuntimeError(f"no adapter for {lease.adapter}")
-        adapter.resume(lease)
+        with self._lock:
+            lock = self._load_locks.setdefault(lease.job, threading.Lock())
+        with lock:
+            loaded = adapter.loaded()
+            if lease.model and lease.model in loaded:
+                lease.profile = "existing"
+                self._record_profile(lease)
+                return
+            snapshot = self._snapshot()
+            free = {gpu: snapshot[gpu].free_mb for gpu in lease.gpus if gpu in snapshot}
+            headroom = getattr(adapter, "HEADROOM_MB", {})
+            candidates = feasible(
+                adapter.profiles(lease), tuple(lease.gpus), free, headroom,
+                lease.min_context,
+            )
+            if not candidates:
+                raise RuntimeError(
+                    f"no load profile fits for {lease.job}: free={free} "
+                    f"(headroom={headroom})"
+                )
+            before = dict(free)
+            last_error: Exception | None = None
+            for profile in candidates:
+                _log.warning(
+                    "selecting %s for %s (ctx=%s parallel=%s free=%s)",
+                    profile.name, lease.job, profile.context, profile.parallel, free,
+                )
+                try:
+                    adapter.load(lease, profile)
+                except Exception as exc:  # noqa: BLE001 - fall through to a lower profile
+                    last_error = exc
+                    _log.warning("%s failed for %s: %s", profile.name, lease.job, exc)
+                    try:
+                        adapter.unload(lease)
+                    except Exception:  # noqa: BLE001 - cleanup is best effort
+                        pass
+                    self._wait_free(before)
+                    continue
+                lease.profile = profile.name
+                _log.warning("%s loaded for %s", profile.name, lease.job)
+                self._record_profile(lease)
+                return
+            raise RuntimeError(f"all load profiles failed for {lease.job}: {last_error}")
+
+    def _record_profile(self, lease: Lease) -> None:
+        with self._lock:
+            if lease.profile:
+                self._profiles[lease.job] = lease.profile
+            for other in self._leases.values():
+                if other.job == lease.job and other.id != lease.id and other.resident:
+                    other.profile = lease.profile
+
+    def _wait_free(self, before: dict[int, int], timeout: float = 20.0) -> None:
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            snapshot = self._snapshot()
+            if all(snapshot[gpu].free_mb >= before.get(gpu, 0) - 256 for gpu in before):
+                return
+            time.sleep(0.5)
 
     # --- scheduling ---------------------------------------------------
     def dispatch_once(self) -> None:
@@ -339,6 +415,7 @@ class Manager:
                     model=lease.model,
                     state="active",
                     shared=True,
+                    min_context=waiter.min_context,
                 )
                 self._leases[joined.id] = joined
                 waiter.lease = joined
@@ -361,6 +438,7 @@ class Manager:
             shared=waiter.shared,
             hold_reservation=waiter.hold_reservation,
             group=waiter.group,
+            min_context=waiter.min_context,
         )
         self._leases[lease.id] = lease
         waiter.lease = lease
@@ -567,6 +645,11 @@ class Manager:
                         group=spec.group,
                         resident=True,
                     )
+                    adopted = self._leases[lease_id]
+                    adapter = self._adapters.get(spec.adapter)
+                    adopted.profile = getattr(adapter, "effective", lambda _: None)(adopted)
+                    if adopted.profile:
+                        self._profiles[spec.name] = adopted.profile
             for spec in self._config.jobs.values():
                 models = loaded.get(spec.adapter)
                 if models is None or not spec.model or spec.model not in models:
@@ -593,6 +676,11 @@ class Manager:
                     group=spec.group,
                     resident=True,
                 )
+                adopted = self._leases[lease_id]
+                adapter = self._adapters.get(spec.adapter)
+                adopted.profile = getattr(adapter, "effective", lambda _: None)(adopted)
+                if adopted.profile:
+                    self._profiles[spec.name] = adopted.profile
             busy = self._busy_jobs()
             for lease in list(self._leases.values()):
                 if not lease.resident or not lease.model:

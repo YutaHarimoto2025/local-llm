@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-date" content="2026-12-07">
+<title>LM Studio ロード安定性と GPU RM 動的プロファイル</title>
+<style>
+:root{--bg:#232323;--text:#ededed;--table:#303030;--head:#3d3d3d;--link:#9eceff;--good:#85d6bf;--warn:#e0b685;--bad:#ef9696;--muted:#a6abb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .8rem;border-left:4px solid var(--link);padding-left:.6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.7rem 0}
+a{color:var(--link)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:var(--table);font-size:.92rem}
+th,td{border:1px solid #4a4a4a;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code,pre{background:#1b1b1b;color:#e6e6e6;border-radius:4px}
+code{padding:.1rem .3rem}
+pre{padding:.8rem 1rem;overflow:auto}
+.note{color:var(--muted);font-size:.88rem}
+.good{color:var(--good)}
+.warn{color:var(--warn)}
+.bad{color:var(--bad)}
+.lead{border-left:4px solid var(--good);background:#293a36;padding:.8rem 1rem;margin:1.2rem 0}
+.crumbs{font-size:.85rem;margin-bottom:1.4rem}
+</style>
+</head>
+<body><main>
+<nav class="crumbs"><a href="index.html">レポート一覧</a></nav>
+<h1>LM Studio ロード安定性と GPU RM 動的プロファイル</h1>
+<p class="note">2026-12-07</p>
+<div class="lead">384K・4並列の再ロード失敗は、VRAM 不足ではなく同時 JIT ロードによる二重ロードが原因だった。同一の空き容量でも単一ロードは成功する。GPU RM に共通のプロファイル選択層を追加し、単一ロードの直列化、VRAM 判定、下位プロファイルへのフォールバックを実装した。LM Studio と YASAKANI の連続切替は 3 往復すべて成功した。</div>
+<h2>第1章 失敗の直接原因</h2>
+<h3>二重ロード</h3>
+<p>失敗時のログには、同じモデルの 2 インスタンスが同時に loading になっている記録が残っている。</p><pre><code>qwen4-35b-a3b    state=loading loaded_context_length=393216
+qwen4-35b-a3b:2  state=loading loaded_context_length=393216
+allocating 7914.86 MiB on device 0: cudaMalloc failed: out of memory
+failed to allocate CUDA0 buffer of size 8299330560</code></pre><p>要求されたのは GPU0 の 8,299,330,560 バイト（7,914.86 MiB）1 個の連続バッファである。単一モデルのロードでは同じ空き容量で成功した。したがって不足したのは容量ではなく、2 つ目のモデル分の割当である。</p><p>再現条件は、モデル未ロード状態で複数のリクエストが同時に到着し、LM Studio の JIT ロードが二重に走ることだった。バックエンド切替直後の Agent 要求で発生しやすい。</p>
+<h3>空き容量の見方</h3>
+<table><thead><tr><th>GPU</th><th>total</th><th>reserved</th><th>used</th><th>free</th><th>total-used</th></tr></thead><tbody><tr><td>GPU0 4080</td><td>16,376</td><td>464</td><td>3,605</td><td>12,308</td><td>12,771</td></tr><tr><td>GPU1 5060 Ti</td><td>16,311</td><td>462</td><td>13</td><td>15,838</td><td>16,298</td></tr></tbody></table>
+<p class="note">単位 MiB。nvidia-smi の free はドライバ予約領域を除くため、total-used より小さい。予約判定には free を使う。</p>
+<h3>予約と実測の違い</h3>
+<p>gpu-rm.toml の qwen4 は GPU0 12,000 MiB、GPU1 15,600 MiB を予約として持ちます。これは同時実行の可否を判定するための保守的な値で、実際のモデル使用量ではありません。プロファイル選択は nvidia-smi の実空きと実測ピーク（384K/4 で 11,600 / 15,400 MiB）で行います。</p><p>GPU RM は systemd user の gpu-rm、LM Studio はユーザーセッションで動きます。cgroup は VRAM を制限しないため、排他と空き判定は GPU RM のリースと nvidia-smi の実測に依存します。</p>
+<h3>プロセス別の VRAM（アイドル時）</h3>
+<svg viewBox="0 0 760 110" role="img" class="chart"><text x="20" y="20" class="axis">GPU0 (RTX 4080) 16,376 MiB</text><rect x="20.0" y="46" width="50.2" height="34" fill="#e0b685"/><rect x="70.2" y="46" width="34.2" height="34" fill="#9eceff"/><rect x="104.5" y="46" width="74.0" height="34" fill="#a6abb1"/><text x="141.5" y="67" text-anchor="middle" class="axis" fill="#232323">1684</text><rect x="178.5" y="46" width="20.4" height="34" fill="#6f7680"/><rect x="198.9" y="46" width="541.1" height="34" fill="#85d6bf"/><text x="469.4" y="67" text-anchor="middle" class="axis" fill="#232323">12308</text><rect x="20" y="96" width="10" height="10" fill="#e0b685"/><text x="34" y="105" class="legend" fill="#ededed">Brave GPU</text><rect x="165" y="96" width="10" height="10" fill="#9eceff"/><text x="179" y="105" class="legend" fill="#ededed">VS Code GPU</text><rect x="310" y="96" width="10" height="10" fill="#a6abb1"/><text x="324" y="105" class="legend" fill="#ededed">Desktop/other</text><rect x="455" y="96" width="10" height="10" fill="#6f7680"/><text x="469" y="105" class="legend" fill="#ededed">Driver reserved</text><rect x="600" y="96" width="10" height="10" fill="#85d6bf"/><text x="614" y="105" class="legend" fill="#ededed">Free</text></svg><p>GPU0 の使用 3,605 MiB のうち、計算プロセスは Brave 1,142 MiB と VS Code 779 MiB の合計 1,921 MiB。残り 1,684 MiB は GNOME Shell、Xwayland、その他の描画と未分類。ドライバ予約は 464 MiB。GPU1 はアイドルで 13 MiB のみ。</p>
+<h3>ロード時の時系列</h3>
+<svg viewBox="0 0 760 280" role="img" class="chart"><line x1="60" y1="244" x2="740" y2="244" class="grid"/><text x="52" y="248" text-anchor="end" class="axis">0G</text><line x1="60" y1="189" x2="740" y2="189" class="grid"/><text x="52" y="193" text-anchor="end" class="axis">3G</text><line x1="60" y1="134" x2="740" y2="134" class="grid"/><text x="52" y="138" text-anchor="end" class="axis">7G</text><line x1="60" y1="79" x2="740" y2="79" class="grid"/><text x="52" y="83" text-anchor="end" class="axis">11G</text><line x1="60" y1="24" x2="740" y2="24" class="grid"/><text x="52" y="28" text-anchor="end" class="axis">15G</text><polyline points="60.0,196.8 73.6,196.8 87.2,196.7 100.8,193.6 114.4,196.8 128.0,196.8 141.6,193.4 155.2,193.4 168.8,84.6 182.4,84.6 196.0,84.6 209.6,84.6 223.2,84.7 236.8,84.8 250.4,84.8 264.0,84.8 277.6,84.8 291.2,84.8 304.8,84.8 318.4,84.8 332.0,84.6 345.6,84.6 359.2,84.6 372.8,84.6 386.4,84.6 400.0,84.6 413.6,84.7 427.2,84.7 440.8,84.7 454.4,84.7 468.0,84.7 481.6,84.7 495.2,84.7 508.8,84.7 522.4,84.7 536.0,84.7 549.6,84.7 563.2,84.7 576.8,84.7 590.4,84.7 604.0,84.7 617.6,84.7 631.2,84.7 644.8,84.1 658.4,84.1 672.0,84.1 685.6,84.1 699.2,51.1 712.8,38.9 726.4,38.9 740.0,35.3" fill="none" stroke="#9eceff" stroke-width="2.2"/><polyline points="60.0,243.8 73.6,243.8 87.2,243.8 100.8,242.0 114.4,243.8 128.0,243.8 141.6,243.6 155.2,241.9 168.8,73.5 182.4,73.5 196.0,73.5 209.6,73.5 223.2,73.5 236.8,73.5 250.4,73.5 264.0,73.5 277.6,73.5 291.2,73.5 304.8,73.5 318.4,73.5 332.0,73.5 345.6,73.5 359.2,73.5 372.8,73.5 386.4,73.5 400.0,73.5 413.6,73.5 427.2,73.5 440.8,73.5 454.4,73.5 468.0,73.5 481.6,73.5 495.2,73.5 508.8,73.5 522.4,73.5 536.0,73.5 549.6,73.5 563.2,73.5 576.8,73.5 590.4,73.5 604.0,73.5 617.6,73.5 631.2,73.5 644.8,73.5 658.4,73.5 672.0,73.5 685.6,73.5 699.2,32.3 712.8,32.1 726.4,32.1 740.0,32.1" fill="none" stroke="#85d6bf" stroke-width="2.2"/><text x="68" y="26" class="legend" fill="#9eceff">GPU0 used</text><text x="180" y="26" class="legend" fill="#85d6bf">GPU1 used</text><text x="380" y="274" text-anchor="middle" class="axis">load progress (0.2s samples)</text></svg><p>384K・4並列の単一ロードでは、GPU0 が約 3.4 GiB から 15.1 GiB、GPU1 が 0 から 15.4 GiB へ約 10 秒で増加した。一時的なピークは定常値とほぼ同じで、ロード後に追加の大きな確保はない。</p>
+<h2>第2章 共通プロファイル層</h2>
+<h3>設計</h3>
+<p>プロファイルの登録・選択・フォールバックは GPU RM の共通処理に置き、Adapter は「候補一覧」と「ロード・アンロード・ヘルスチェック」だけを提供する。第三のバックエンドは Adapter とプロファイル表の追加で参加できる。クラス階層は増やさず、LoadProfile データクラスと feasible 関数だけを共通化した。</p>
+<h3>Adapter が提供するもの</h3>
+<table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>profiles(lease)</td><td>利用可能な LoadProfile を優先順で返す</td></tr><tr><td>load(lease, profile)</td><td>指定プロファイルでロードし、ヘルスチェックまで待つ</td></tr><tr><td>unload(lease)</td><td>ロード失敗時の部分割当を解放する</td></tr><tr><td>loaded()</td><td>実効ロード状態を返す</td></tr><tr><td>effective(lease)</td><td>実効コンテキストからプロファイル名を復元する</td></tr><tr><td>HEADROOM_MB</td><td>GPU ごとの安全余裕</td></tr></tbody></table>
+<h3>選択とフォールバック</h3>
+<p>共通層は nvidia-smi の実空きから、need_mb + headroom を満たす最も上位のプロファイルを選ぶ。ロードが失敗したら Adapter の unload を呼び、VRAM が戻るのを待って次の候補を試す。全候補が失敗した場合は理由を返す。ロードは job 単位のロックで直列化し、同時リクエストが二重ロードを起こさない。</p><p>選択結果は journal と status に profile として出る。推論中のモデルは loaded() が真なら再ロードしない。</p>
+<h2>第3章 測定結果</h2>
+<h3>GPU 分散比率（384K/4、batch 1024/256）</h3>
+<table><thead><tr><th>比率</th><th>ロード</th><th>GPU0 peak</th><th>GPU1 peak</th><th>Prefill</th><th>Decode</th></tr></thead><tbody><tr><td>38:62</td><td>成功</td><td>15,158</td><td>15,459</td><td>3,526</td><td>73.7</td></tr><tr><td>37:63</td><td>成功</td><td>15,089</td><td>15,459</td><td>3,525</td><td>73.5</td></tr><tr><td>36:64</td><td>成功</td><td>15,046</td><td>15,459</td><td>3,462</td><td>74.1</td></tr></tbody></table>
+<p class="note">MiB / tok/s。36:64 は GPU0 を約 112 MiB 節約するが Prefill は約 1.8% 低下。GPU1 は比率を変えても同じ。</p>
+<h3>batch / ubatch（384K/4、36:64）</h3>
+<table><thead><tr><th>batch</th><th>ubatch</th><th>GPU0 peak</th><th>GPU1 peak</th><th>Prefill</th><th>Decode</th></tr></thead><tbody><tr><td>1024</td><td>256</td><td>15,046</td><td>15,459</td><td>3,462</td><td>74.1</td></tr><tr><td>512</td><td>128</td><td>15,339</td><td>15,733</td><td>2,998</td><td>70.5</td></tr><tr><td>256</td><td>64</td><td>15,163</td><td>15,517</td><td>2,451</td><td>73.8</td></tr></tbody></table>
+<p class="note">縮小しても VRAM は減らず、Prefill だけが落ちる。1024/256 を維持する。</p>
+<h3>コンテキスト・並列プロファイル（36:64）</h3>
+<table><thead><tr><th>プロファイル</th><th>実ctx</th><th>並列</th><th>GPU0 peak</th><th>GPU1 peak</th><th>Prefill</th><th>Decode</th><th>判定</th></tr></thead><tbody><tr><td>384K/4</td><td>393,216</td><td>4</td><td>15,046</td><td>15,459</td><td>3,462</td><td>74.1</td><td>既定</td></tr><tr><td>384K/3</td><td>393,216</td><td>3</td><td>15,463</td><td>15,805</td><td>3,504</td><td>73.8</td><td>不採用（VRAM増）</td></tr><tr><td>384K/2</td><td>393,216</td><td>2</td><td>15,253</td><td>15,565</td><td>3,510</td><td>73.6</td><td>次候補</td></tr><tr><td>320K/4</td><td>327,680</td><td>4</td><td>15,297</td><td>15,589</td><td>3,512</td><td>73.8</td><td>候補</td></tr><tr><td>288K/4</td><td>294,912</td><td>4</td><td>15,053</td><td>15,301</td><td>3,507</td><td>73.6</td><td>候補</td></tr><tr><td>256K/4</td><td>262,144</td><td>4</td><td>14,843</td><td>15,015</td><td>3,541</td><td>73.4</td><td>最終候補</td></tr></tbody></table>
+<p class="note">352K/4 はロード後に推論が成立しなかったため候補から除外。384K/3 は VRAM が増えるため不採用。</p>
+<h3>切替とフォールバック</h3>
+<table><thead><tr><th>試験</th><th>結果</th><th>内容</th></tr></thead><tbody><tr><td>LM→YA→LM ×3</td><td>6/6 成功</td><td>各回 384K/4 と 512K/1 を選択</td></tr><tr><td>不正プロファイル 512K/4</td><td>フォールバック成功</td><td>compute buffer 失敗→解放→384K/4</td></tr><tr><td>強制 256K/4 選択</td><td>成功</td><td>実効 ctx 262,144、並列 4 を確認</td></tr></tbody></table>
+<p class="note">修正前は同一日の再ロードが二重ロードで失敗した。修正後は明示ロードの直列化で 6 回連続成功。</p>
+<h2>第4章 推奨設定</h2>
+<ul><li>既定は 384K・4並列。batch 1024 / ubatch 256、KV q4_0、Flash Attention、Unified KV を維持する。</li><li>フォールバック順は 384K/4 → 384K/2 → 320K/4 → 288K/4 → 256K/4。384K/3 は VRAM が増えるため使わない。</li><li>GPU 分散は 38:62 を維持する。36:64 は GPU0 を約 112 MiB 節約するが Prefill が約 1.8% 下がるため、恒久変更は承認後に判断する。</li><li>プロファイル選択は実空き VRAM と実測ピークに基づく。デスクトップ使用量が増えれば次回ロードで下位に落ち、余裕が戻れば上位に復帰する。</li><li>入力が選択したコンテキストを超える場合は切り捨てず、バックエンドのエラーとして返す。</li></ul>
+<h2>第5章 OpenCode の選択肢</h2>
+<ul><li>LM Studio Q4_K_M の off / high を維持。</li><li>YASAKANI Speed-Light の off / low / high を維持。</li><li>YASAKANI xhigh を削除。Agent タスクで 300 秒タイムアウト 1 件、ループ 2 件のため。</li><li>Quality 16GB v2 は OpenCode に登録していない。品質優位が確認できず、32K 上限と速度劣化のため。</li><li>CLI とベンチマークからは両方とも引き続き利用可能。外部プロバイダーは変更していない。</li></ul>
+<h2>第6章 制約</h2>
+<ul><li>プロファイルの need_mb は 36:64 の実測値。38:62 では余裕が約 100 MiB 小さくなる。</li><li>デスクトップの VRAM 使用量はアプリ操作で変動する。外部 CUDA 割当による圧力試験は、GPU RM の観測とタイミングが一致せず再現できなかった。</li><li>第三のバックエンドは未実装。共通層は Adapter 追加で利用できる構造だが、実装検証は LM Studio と YASAKANI のみ。</li><li>384K/3 と 352K/4 は 1 回の測定で、候補から除外した。</li></ul>
+<p class="note">生データ: benchmarks/results/20261207_lmstudio_profiles.json、~/.lmstudio/server-logs/2026-12/2026-12-06.5.log、/tmp/opencode/load_trace.csv</p>
+</main></body></html>

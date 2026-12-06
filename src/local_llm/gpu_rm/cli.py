@@ -58,10 +58,11 @@ def cmd_status(args: argparse.Namespace) -> int:
         print("leases:")
         for lease in leases:
             flag = "adopted" if lease["adopted"] else "managed"
+            profile = f" profile={lease['profile']}" if lease.get("profile") else ""
             print(
                 f"  {lease['id']} job={lease['job']} prio={lease['priority']} "
                 f"preemptible={lease['preemptible']} gpus={lease['gpus']} "
-                f"state={lease['state']} ({flag})"
+                f"state={lease['state']} ({flag}){profile}"
             )
     else:
         print("leases: none")

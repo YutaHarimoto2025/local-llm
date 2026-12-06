@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "date": "2026-12-07",
+    "note": "LM Studio load stability and GPU RM profile selection"
+  },
+  "root_cause": {
+    "log": "~/.lmstudio/server-logs/2026-12/2026-12-06.5.log",
+    "duplicate_instances": [
+      "qwen4-35b-a3b",
+      "qwen4-35b-a3b:2"
+    ],
+    "requested_bytes": 8299330560,
+    "requested_mib": 7914.86,
+    "device": 0,
+    "single_load_succeeds": true,
+    "trigger": "concurrent JIT loads after a backend switch"
+  },
+  "idle_vram": {
+    "gpu0": {
+      "total_mib": 16376,
+      "reserved_mib": 464,
+      "used_mib": 3605,
+      "free_mib": 12308,
+      "compute_apps": {
+        "brave": 1142,
+        "vscode": 779
+      },
+      "desktop_other_mib": 1684
+    },
+    "gpu1": {
+      "total_mib": 16311,
+      "reserved_mib": 462,
+      "used_mib": 13,
+      "free_mib": 15838
+    }
+  },
+  "splits": [
+    {
+      "ratio": "38:62",
+      "prefill_tps": 3525.9,
+      "decode_tps": 73.7,
+      "peak_mib": {
+        "0": 15158,
+        "1": 15459
+      },
+      "load": "success"
+    },
+    {
+      "ratio": "37:63",
+      "prefill_tps": 3524.7,
+      "decode_tps": 73.5,
+      "peak_mib": {
+        "0": 15089,
+        "1": 15459
+      },
+      "load": "success"
+    },
+    {
+      "ratio": "36:64",
+      "prefill_tps": 3462,
+      "decode_tps": 74.1,
+      "peak_mib": {
+        "0": 15046,
+        "1": 15459
+      },
+      "load": "success"
+    }
+  ],
+  "batches": [
+    {
+      "eval": 1024,
+      "ubatch": 256,
+      "prefill_tps": 3462,
+      "decode_tps": 74.1,
+      "peak_mib": {
+        "0": 15046,
+        "1": 15459
+      }
+    },
+    {
+      "eval": 512,
+      "ubatch": 128,
+      "prefill_tps": 2997.9,
+      "decode_tps": 70.5,
+      "peak_mib": {
+        "0": 15339,
+        "1": 15733
+      }
+    },
+    {
+      "eval": 256,
+      "ubatch": 64,
+      "prefill_tps": 2450.8,
+      "decode_tps": 73.8,
+      "peak_mib": {
+        "0": 15163,
+        "1": 15517
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "name": "384K/4",
+      "ctx": 393216,
+      "parallel": 4,
+      "prefill_tps": 3462,
+      "decode_tps": 74.1,
+      "peak_mib": {
+        "0": 15046,
+        "1": 15459
+      },
+      "load": "success"
+    },
+    {
+      "name": "384K/3",
+      "ctx": 393216,
+      "parallel": 3,
+      "prefill_tps": 3504.3,
+      "decode_tps": 73.8,
+      "peak_mib": {
+        "0": 15463,
+        "1": 15805
+      },
+      "load": "success (no VRAM benefit)"
+    },
+    {
+      "name": "384K/2",
+      "ctx": 393216,
+      "parallel": 2,
+      "prefill_tps": 3510.5,
+      "decode_tps": 73.6,
+      "peak_mib": {
+        "0": 15253,
+        "1": 15565
+      },
+      "load": "success"
+    },
+    {
+      "name": "320K/4",
+      "ctx": 327680,
+      "parallel": 4,
+      "prefill_tps": 3512.1,
+      "decode_tps": 73.8,
+      "peak_mib": {
+        "0": 15297,
+        "1": 15589
+      },
+      "load": "success"
+    },
+    {
+      "name": "288K/4",
+      "ctx": 294912,
+      "parallel": 4,
+      "prefill_tps": 3507.4,
+      "decode_tps": 73.6,
+      "peak_mib": {
+        "0": 15053,
+        "1": 15301
+      },
+      "load": "success"
+    },
+    {
+      "name": "256K/4",
+      "ctx": 262144,
+      "parallel": 4,
+      "prefill_tps": 3541.1,
+      "decode_tps": 73.4,
+      "peak_mib": {
+        "0": 14843,
+        "1": 15015
+      },
+      "load": "success"
+    }
+  ],
+  "switching": {
+    "rounds": 3,
+    "switches": 6,
+    "success": 6,
+    "sequence": [
+      "LM 384K/4",
+      "YA 512K/1",
+      "LM 384K/4",
+      "YA 512K/1",
+      "LM 384K/4",
+      "YA 512K/1"
+    ]
+  },
+  "fallback": {
+    "failed_profile": "512K/4",
+    "error": "failed to allocate compute pp buffers",
+    "selected_after": "384K/4",
+    "forced_selection": "256K/4",
+    "effective_ctx": 262144,
+    "effective_parallel": 4
+  }
+}

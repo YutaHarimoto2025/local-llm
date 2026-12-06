@@ -20,7 +20,7 @@ job = "qwen4"
 max_parallel = 4
 context_length = 393216     # shared by the 4 parallel slots
 efforts = ["off", "high"]
-needs_load = false          # LM Studio loads on the first request (JIT)
+needs_load = true           # GPU RM selects a profile and loads before the request
 
 [backends.yasakani]
 base_url = "http://127.0.0.1:8790/v1"   # internal; agents use the proxy on 8766

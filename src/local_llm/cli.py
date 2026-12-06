@@ -202,7 +202,8 @@ def cmd_status(args: argparse.Namespace) -> int:
         for info in gpu_data.get("gpus", []):
             print(f"GPU{info['index']} used={info['used_mb']} free={info['free_mb']} pending={info['pending_mb']}")
         for lease in gpu_data.get("leases", []):
-            print(f"lease {lease['job']} prio={lease['priority']} state={lease['state']}")
+            profile = f" profile={lease['profile']}" if lease.get("profile") else ""
+            print(f"lease {lease['job']} prio={lease['priority']} state={lease['state']}{profile}")
     print(f"LM Studio models: {payload['lmstudio']}")
     for name, backend in settings.backends.items():
         print(f"backend {name}: {backend.base_url} model={backend.model} job={backend.job}")

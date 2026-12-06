@@ -42,12 +42,18 @@ class GpuManagerClient:
 
     @contextmanager
     def lease(
-        self, job: str = "qwen4", timeout: float | None = None, load: bool = False
+        self,
+        job: str = "qwen4",
+        timeout: float | None = None,
+        load: bool = False,
+        min_context: int | None = None,
     ) -> Iterator[None]:
         sock = self._connect()
         request: dict[str, Any] = {"op": "acquire", "job": job, "timeout": timeout}
         if load:
             request["load"] = True
+        if min_context is not None:
+            request["min_context"] = min_context
         try:
             sock.sendall((json.dumps(request) + "\n").encode())
             # Admission may wait for the requested timeout, and starting a

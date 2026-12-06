@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import signal
 import shutil
@@ -14,8 +15,12 @@ import urllib.request
 from pathlib import Path
 from typing import TYPE_CHECKING, Protocol
 
+from .profiles import LoadProfile
+
 if TYPE_CHECKING:
     from .manager import Lease
+
+_log = logging.getLogger(__name__)
 
 
 class AdapterError(RuntimeError):
@@ -26,7 +31,7 @@ class Adapter(Protocol):
     name: str
 
     def suspend(self, lease: "Lease") -> None: ...
-    def resume(self, lease: "Lease") -> None: ...
+    def resume(self, lease: "Lease") -> str | None: ...
     def loaded(self) -> set[str]: ...
 
 
@@ -38,8 +43,8 @@ class ExternalAdapter:
     def suspend(self, lease: "Lease") -> None:
         raise AdapterError("external jobs are not preemptible by the manager")
 
-    def resume(self, lease: "Lease") -> None:
-        pass
+    def resume(self, lease: "Lease") -> str | None:
+        return None
 
 
 def _vram_free_mb() -> dict[int, int]:
@@ -122,9 +127,27 @@ class _HttpProbe:
 
 
 class LmStudioAdapter:
-    """Unloads LM Studio models. Reload is JIT, so resume is a no-op."""
+    """Loads LM Studio with the highest profile that fits, and unloads it."""
 
     name = "lmstudio"
+
+    # Model-only VRAM (MiB) measured on this machine at 384K/4 and reduced
+    # configurations. The manager picks the first profile that fits with
+    # headroom for desktop growth; a failed load falls through to the next.
+    PROFILES: tuple[LoadProfile, ...] = (
+        LoadProfile("384K/4", 393216, 4, {0: 11600, 1: 15400},
+                    {"prefill_tps": 3526, "decode_tps": 73.7}),
+        LoadProfile("384K/2", 393216, 2, {0: 11600, 1: 15550},
+                    {"prefill_tps": 3510, "decode_tps": 73.6}),
+        LoadProfile("320K/4", 327680, 4, {0: 11650, 1: 15530},
+                    {"prefill_tps": 3512, "decode_tps": 73.8}),
+        LoadProfile("288K/4", 294912, 4, {0: 11400, 1: 15240},
+                    {"prefill_tps": 3507, "decode_tps": 73.6}),
+        LoadProfile("256K/4", 262144, 4, {0: 11200, 1: 14950},
+                    {"prefill_tps": 3541, "decode_tps": 73.4}),
+    )
+    HEADROOM_MB = {0: 512, 1: 256}
+    LOAD_TIMEOUT_S = 180.0
 
     def __init__(self, base_url: str | None = None) -> None:
         self._lms = shutil.which("lms")
@@ -176,17 +199,37 @@ class LmStudioAdapter:
             })
         return found
 
-    def _api_loaded(self) -> set[str] | None:
+    def _api_models(self) -> list[dict[str, object]] | None:
         try:
             with urllib.request.urlopen(self._api + "/api/v0/models", timeout=2.0) as resp:
                 body = json.loads(resp.read() or b"{}")
         except (urllib.error.URLError, OSError, ValueError):
             return None
+        return [item for item in body.get("data", []) if isinstance(item, dict)]
+
+    def _api_loaded(self) -> set[str] | None:
+        models = self._api_models()
+        if models is None:
+            return None
         return {
             str(item.get("id"))
-            for item in body.get("data", [])
+            for item in models
             if str(item.get("state")) == "loaded" and item.get("id")
         }
+
+    def effective(self, lease: "Lease") -> str | None:
+        models = self._api_models() or []
+        for item in models:
+            if str(item.get("id")) != lease.model:
+                continue
+            ctx = item.get("loaded_context_length")
+            if not isinstance(ctx, int):
+                return None
+            for profile in self.PROFILES:
+                if profile.context == ctx:
+                    return f"{profile.name.split('/')[0]}"
+            return f"{ctx // 1024}K"
+        return None
 
     def loaded_models(self) -> set[str]:
         """Models the REST API reports as loaded.
@@ -243,8 +286,51 @@ class LmStudioAdapter:
             return
         raise AdapterError(f"could not free VRAM for {lease.job}")
 
-    def resume(self, lease: "Lease") -> None:
-        pass
+    def profiles(self, lease: "Lease") -> tuple[LoadProfile, ...]:
+        return self.PROFILES
+
+    def load(self, lease: "Lease", profile: LoadProfile) -> None:
+        model = lease.model or "qwen4-35b-a3b"
+        self._try_load(model, profile)
+
+    def unload(self, lease: "Lease") -> None:
+        self._run("unload", "--all")
+
+    def _wait_loaded(self, model: str, timeout: float) -> bool:
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            loaded = self._api_loaded()
+            if loaded and model in loaded:
+                return True
+            time.sleep(0.5)
+        return False
+
+    def _wait_free(self, before: dict[int, int], timeout: float = 20.0) -> None:
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            free = _vram_free_mb()
+            if all(free.get(gpu, 0) >= before.get(gpu, 0) - 256 for gpu in before):
+                return
+            time.sleep(0.5)
+
+    def _try_load(self, model: str, profile: LoadProfile) -> None:
+        assert self._lms
+        proc = subprocess.run(
+            [self._lms, "load", model, "-c", str(profile.context),
+             "--parallel", str(profile.parallel), "-y"],
+            capture_output=True, text=True, timeout=self.LOAD_TIMEOUT_S,
+        )
+        if proc.returncode != 0:
+            detail = (proc.stderr or proc.stdout).strip().splitlines()
+            raise AdapterError(detail[-1] if detail else f"lms load exited {proc.returncode}")
+        if not self._wait_loaded(model, 60.0):
+            raise AdapterError("lms load returned but the model never became ready")
+
+    def resume(self, lease: "Lease") -> str | None:
+        """Backward-compatible single-profile entry point."""
+        profile = self.PROFILES[0]
+        self.load(lease, profile)
+        return profile.name
 
 
 class YasakaniAdapter:
@@ -255,6 +341,12 @@ class YasakaniAdapter:
     """
 
     name = "yasakani"
+
+    PROFILES = (
+        LoadProfile("512K/1", 524288, 1, {1: 15150},
+                    {"prefill_tps": 1680, "decode_tps": 88}),
+    )
+    HEADROOM_MB = {1: 256}
 
     def __init__(
         self,
@@ -351,7 +443,10 @@ class YasakaniAdapter:
         )
         return proc.stdout.strip() or "unknown"
 
-    def resume(self, lease: "Lease") -> None:
+    def profiles(self, lease: "Lease") -> tuple[LoadProfile, ...]:
+        return self.PROFILES
+
+    def load(self, lease: "Lease", profile: LoadProfile) -> None:
         if self._health_model() is not None:
             return
         # A server that is already starting owns the port. Wait for it rather
@@ -379,6 +474,14 @@ class YasakaniAdapter:
                 self._wait_port(False, self.stop_timeout)
                 self._reset_failed()
                 time.sleep(3.0)
+
+    def resume(self, lease: "Lease") -> str | None:
+        """Backward-compatible single-profile entry point."""
+        self.load(lease, self.PROFILES[0])
+        return self.PROFILES[0].name
+
+    def unload(self, lease: "Lease") -> None:
+        self.suspend(lease)
 
     def suspend(self, lease: "Lease") -> None:
         before = _vram_free_mb()
