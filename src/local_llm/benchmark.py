@@ -24,6 +24,7 @@ from .errors import UnsupportedFeature
 from .instructions import InstructionSet
 from .models import AskResult
 from .reasoning.detector import DetectorConfig, analyze_trace
+from .reasoning import agent as reasoning_agent
 from .reasoning import evaluation as reasoning_evaluation
 from .reasoning import live as reasoning_live
 
@@ -609,6 +610,35 @@ def run_reasoning_efficiency(
     return {"ok": True, "json": saved}
 
 
+def run_reasoning_agent(
+    *,
+    backend: str,
+    effort: str,
+    out_dir: Path | None,
+    timeout: float | None,
+) -> dict[str, Any]:
+    directory = _reasoning_out_dir(out_dir)
+    directory.mkdir(parents=True, exist_ok=True)
+    settings = load_settings()
+    saved: list[str] = []
+    for name in _backend_names(backend):
+        spec = settings.backends[name]
+        if effort not in spec.efforts:
+            raise UnsupportedFeature(f"backend {name} supports only {spec.efforts}")
+        result = reasoning_agent.run_agent_case(
+            backend=name,
+            model=spec.model,
+            variant=effort,
+            timeout=float(timeout or 600.0),
+        )
+        payload = {"meta": {"backend": name, "model": spec.model, "effort": effort}, "result": result}
+        json_path, md_path = reasoning_live.save_payload(payload, f"{name}_agent", directory)
+        print(f"{name} agent: ok={result['ok']} ratio={result['ratio_ok']} tests={result['tests_ok']} "
+              f"seconds={result['seconds']} loop={result['report']['loop_types']}")
+        saved.append(str(json_path))
+    return {"ok": True, "json": saved}
+
+
 def run_reasoning_benchmark(
     *,
     suite: str,
@@ -633,9 +663,8 @@ def run_reasoning_benchmark(
             instructions=instructions,
         )
     if suite == "reasoning-agent":
-        raise UnsupportedFeature(
-            "reasoning-agent needs the sandbox agent runner, which is not implemented yet; "
-            "use reasoning-efficiency for single-request evaluation"
+        return run_reasoning_agent(
+            backend=backend, effort=effort, out_dir=out_dir, timeout=timeout,
         )
     raise UnsupportedFeature(f"unknown reasoning suite {suite!r}")
 

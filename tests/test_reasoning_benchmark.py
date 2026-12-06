@@ -3,6 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from local_llm.benchmark import _detector_config
+from local_llm.reasoning.agent import INITIAL, prompt_for
+from local_llm.reasoning.evaluation import evaluate
 from local_llm.reasoning.live import SWEEP_SAMPLING, judge, load_cases
 from local_llm.cli import build_parser
 
@@ -26,6 +28,20 @@ def test_cases_have_answers_or_expectations() -> None:
     assert len(cases) >= 8
     for case in cases:
         assert "answer" in case or "expect_all" in case or "expect_any" in case
+
+
+def test_real_logs_are_partial_and_detected() -> None:
+    metrics = evaluate(ROOT)["metrics"]
+    assert metrics["partial_traces"] == 2
+    assert metrics["recall"] >= 0.8
+
+
+def test_agent_prompt_uses_absolute_sandbox() -> None:
+    root = Path("/tmp/local-llm-agent-test/sandbox")
+    prompt = prompt_for(root)
+    assert str(root) in prompt
+    assert "0.40/0.60" in prompt
+    assert INITIAL.strip().endswith('"0.38/0.62"')
 
 
 def test_judge_numeric_and_keywords() -> None:

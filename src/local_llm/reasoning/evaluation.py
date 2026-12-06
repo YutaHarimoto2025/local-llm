@@ -51,6 +51,8 @@ def evaluate(root: Path | None = None, config: DetectorConfig | None = None) -> 
     tp = fp = fn = 0
     normal_traces = 0
     normal_flagged = 0
+    partial_traces = 0
+    partial_candidates = 0
     latencies: list[int] = []
     ious: list[float] = []
     per_type: dict[str, dict[str, int]] = {}
@@ -80,6 +82,8 @@ def evaluate(root: Path | None = None, config: DetectorConfig | None = None) -> 
             "matched": 0,
             "false_positives": 0,
         }
+        if item.get("partial"):
+            partial_traces += 1
         if item.get("normal"):
             normal_traces += 1
             if report.findings:
@@ -94,6 +98,10 @@ def evaluate(root: Path | None = None, config: DetectorConfig | None = None) -> 
                 if _overlap(finding, entry["span"])
             ]
             if not overlaps:
+                if item.get("partial"):
+                    partial_candidates += 1
+                    row["false_positives"] += 1
+                    continue
                 fp += 1
                 row["false_positives"] += 1
                 _type_count(per_type, finding.type, "fp")
@@ -128,6 +136,8 @@ def evaluate(root: Path | None = None, config: DetectorConfig | None = None) -> 
         "normal_traces": normal_traces,
         "normal_traces_flagged": normal_flagged,
         "false_positive_rate": _ratio(normal_flagged, normal_traces),
+        "partial_traces": partial_traces,
+        "partial_candidates": partial_candidates,
         "median_detection_latency_tokens": statistics.median(latencies) if latencies else None,
         "median_span_iou": round(statistics.median(ious), 3) if ious else None,
         "per_type": {

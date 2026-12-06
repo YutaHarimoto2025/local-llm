@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "backend": "yasakani",
+  "engine": "YASAKANI 0.6.6",
+  "source_commit": "e900f938f14ed6f05bd0f1eaee261067ce31b26a",
+  "model": "Qwen4-35B-A3B Speed-Light 12GB v2",
+  "hf_revision": "20fc66ac7e7f2a760b62c8a837edfb13153d0ada",
+  "gpu": "RTX 5060 Ti 16311 MiB",
+  "context": 524288,
+  "dflash2": true,
+  "hybrid_lookup": true,
+  "temperature": 0,
+  "note": "single request, needle placed at the middle; prefill/decode from server timings"
+ },
+ "rows": [
+  {
+   "prompt_tokens": 2738,
+   "prefill_tps": 3271.4,
+   "decode_tps": 174.6,
+   "seconds": 0.87,
+   "needle_ok": true
+  },
+  {
+   "prompt_tokens": 8146,
+   "prefill_tps": 2688.5,
+   "decode_tps": 194.1,
+   "seconds": 3.07,
+   "needle_ok": true
+  },
+  {
+   "prompt_tokens": 32456,
+   "prefill_tps": 2194.5,
+   "decode_tps": 128.2,
+   "seconds": 14.84,
+   "needle_ok": true
+  },
+  {
+   "prompt_tokens": 64878,
+   "prefill_tps": 1979.6,
+   "decode_tps": 173.7,
+   "seconds": 32.83,
+   "needle_ok": true
+  },
+  {
+   "prompt_tokens": 129709,
+   "prefill_tps": 1741.1,
+   "decode_tps": 118.5,
+   "seconds": 74.57,
+   "needle_ok": true
+  },
+  {
+   "prompt_tokens": 253287,
+   "prefill_tps": 1464.6,
+   "decode_tps": 104.4,
+   "seconds": 173.04,
+   "needle_ok": true
+  },
+  {
+   "prompt_tokens": 506540,
+   "prefill_tps": 1123,
+   "decode_tps": 83.8,
+   "seconds": 451.2,
+   "needle_ok": true
+  }
+ ],
+ "memory": {
+  "gpu1_used_mib_512k": 15187,
+  "gpu1_free_mib_512k": 664,
+  "host_ram_used_gib_approx": 36,
+  "load_seconds_clean": "5.0-11.9",
+  "load_seconds_swap_pressure": 188.1
+ },
+ "quality": {
+  "math_high_accuracy": 1,
+  "math_high_cases": 6,
+  "note": "local-llm benchmark --suite math --backend yasakani --effort high --runs 1"
+ },
+ "unmeasured": [
+  "needle at the beginning/end",
+  "Quality 16GB v2",
+  "DFlash2/Hybrid Lookup off",
+  "coding/vision/agent suites",
+  "multi-request queue timing"
+ ]
+}

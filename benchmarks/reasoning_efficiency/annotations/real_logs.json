@@ -1,0 +1,70 @@
+[
+ {
+  "fixture": "observed_loops/real_g6eCAq8OgJFg.json",
+  "partial": true,
+  "normal": false,
+  "loops": [
+   {
+    "types": [
+     "semantic",
+     "sentence",
+     "calculation",
+     "lexical"
+    ],
+    "start_text": "Hmm wait, no. Let me redo: if VS Code/Brave are closed, GPU0 non-model ≈ ~500 MiB (compositor only).",
+    "occurrence": 2,
+    "end_text": "Path 2 (real lever for GPU0 free ≈ 2GB):"
+   },
+   {
+    "types": [
+     "calculation",
+     "semantic"
+    ],
+    "start_text": "Wait, this contradicts what I said earlier",
+    "end_text": "So in Scenario A, yes — skewing further is physically possible"
+   },
+   {
+    "types": [
+     "planning",
+     "intent",
+     "semantic"
+    ],
+    "start_text": "Hmm, hmm. Wait, actually — maybe I should check if LM Studio has a setting for this.",
+    "end_text": "Let me explore the filesystem now."
+   },
+   {
+    "types": [
+     "intent",
+     "hypothesis",
+     "planning",
+     "semantic"
+    ],
+    "start_text": "Hmm wait, actually hold on. Point 4 — if you close VS Code/Brave",
+    "end_text": "And the user's pasted analysis said"
+   }
+  ]
+ },
+ {
+  "fixture": "observed_loops/real_24aVlDh1hZb3.json",
+  "partial": true,
+  "normal": false,
+  "loops": [
+   {
+    "types": [
+     "intent",
+     "semantic"
+    ],
+    "start_text": "The directory is promotion_movie (the user said promotion_video, but it's a minor point).",
+    "end_text": "The user is asking about promotion_movie/ (they said promotion_video, but the actual directory name is promotion_movie). Let me read record.mjs and package.mjs to complete the overall picture."
+   },
+   {
+    "types": [
+     "semantic",
+     "calculation"
+    ],
+    "start_text": "Alternatively, the daily values might be in units of billions of tokens per day",
+    "end_text": "Let me calculate: daily totals per model for the last 7 days"
+   }
+  ]
+ }
+]
