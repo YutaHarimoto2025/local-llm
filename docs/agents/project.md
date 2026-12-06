@@ -64,3 +64,4 @@ LM Studio のライブ設定（ ~/.lmstudio/settings.json  とモデル別設定
 - ベンチマークと環境検証: [@docs/agents/benchmark.md](benchmark.md)
 - 推論ループ検出と reasoning-efficiency: [@docs/agents/reasoning_efficiency.md](reasoning_efficiency.md)
 - YASAKANI バックエンド: [@docs/agents/yasakani.md](yasakani.md)
+- Phase別サンプリングの実現性: [@docs/agents/phase_sampling.md](phase_sampling.md)
