@@ -1,0 +1,171 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "note": "LM Studio prefill/decode values are from 2026-12-05/06 runs; a same-run reload later failed with CUDA0 allocation. YASAKANI values are measured today.",
+  "lmstudio": {
+   "model": "Qwen4-35B-A3B Q4_K_M",
+   "context": 393216,
+   "parallel": 4,
+   "gpu_split": "0.38/0.62",
+   "source": "benchmarks/results/bench-20261205-191609.json"
+  },
+  "yasakani": {
+   "model": "Qwen4-35B-A3B Speed-Light 12GB v2",
+   "context": 524288,
+   "parallel": 1,
+   "gpu": "RTX 5060 Ti",
+   "dflash2": true,
+   "hybrid_lookup": true
+  }
+ },
+ "prefill_decode": {
+  "lmstudio": [
+   {
+    "prompt_tokens": 17355,
+    "prefill_tps": 3859,
+    "ttft_s": 4.5,
+    "decode_tps": 63.2
+   },
+   {
+    "prompt_tokens": 69363,
+    "prefill_tps": 4838,
+    "ttft_s": 14.34,
+    "decode_tps": 34
+   },
+   {
+    "prompt_tokens": 138696,
+    "prefill_tps": 6543,
+    "ttft_s": 21.2,
+    "decode_tps": 21.2
+   },
+   {
+    "prompt_tokens": 277362,
+    "prefill_tps": 5351,
+    "ttft_s": 51.84,
+    "decode_tps": 12.1
+   }
+  ],
+  "yasakani": [
+   {
+    "prompt_tokens": 2738,
+    "prefill_tps": 3271.4,
+    "ttft_s": 0.84,
+    "decode_tps": 174.6
+   },
+   {
+    "prompt_tokens": 8146,
+    "prefill_tps": 2688.5,
+    "ttft_s": 3.03,
+    "decode_tps": 194.1
+   },
+   {
+    "prompt_tokens": 32456,
+    "prefill_tps": 2194.5,
+    "ttft_s": 14.79,
+    "decode_tps": 128.2
+   },
+   {
+    "prompt_tokens": 64878,
+    "prefill_tps": 1979.6,
+    "ttft_s": 32.77,
+    "decode_tps": 173.7
+   },
+   {
+    "prompt_tokens": 129709,
+    "prefill_tps": 1741.1,
+    "ttft_s": 74.5,
+    "decode_tps": 118.5
+   },
+   {
+    "prompt_tokens": 253287,
+    "prefill_tps": 1464.6,
+    "ttft_s": 172.94,
+    "decode_tps": 104.4
+   },
+   {
+    "prompt_tokens": 506540,
+    "prefill_tps": 1123,
+    "ttft_s": 451.05,
+    "decode_tps": 83.8
+   }
+  ]
+ },
+ "concurrent": {
+  "lmstudio": [
+   {
+    "parallel": 1,
+    "wall_s": 1.53,
+    "aggregate_tps": 83.6
+   },
+   {
+    "parallel": 2,
+    "wall_s": 2.01,
+    "aggregate_tps": 127.3
+   },
+   {
+    "parallel": 3,
+    "wall_s": 2.48,
+    "aggregate_tps": 155.1
+   },
+   {
+    "parallel": 4,
+    "wall_s": 2.76,
+    "aggregate_tps": 185.6
+   }
+  ],
+  "yasakani": [
+   {
+    "parallel": 1,
+    "wall_s": 1.41,
+    "aggregate_tps": 90.8,
+    "completion_tokens": 128
+   },
+   {
+    "parallel": 2,
+    "wall_s": 2.52,
+    "aggregate_tps": 88.6,
+    "completion_tokens": 223
+   },
+   {
+    "parallel": 3,
+    "wall_s": 4.1,
+    "aggregate_tps": 90.9,
+    "completion_tokens": 373
+   },
+   {
+    "parallel": 4,
+    "wall_s": 5.49,
+    "aggregate_tps": 92.5,
+    "completion_tokens": 508
+   }
+  ],
+  "note": "YASAKANI serializes requests; its aggregate throughput is not parallel scaling."
+ },
+ "quality": {
+  "yasakani_math_high": {
+   "accuracy": 1,
+   "cases": 6,
+   "mean_seconds": 1.16
+  },
+  "lmstudio_math_high_previous": {
+   "accuracy": 1,
+   "cases": 6,
+   "note": "previous run; not same session"
+  },
+  "coding_vision_agent": "not measured in Phase 2"
+ },
+ "memory": {
+  "yasakani_512k": {
+   "gpu_used_mib": 15187,
+   "gpu_free_mib": 664,
+   "host_ram_used_gib": 36
+  },
+  "lmstudio": "not measured in this run"
+ },
+ "caveats": [
+  "Prompt token counts differ between backends; compare by nearest length, not exact equality.",
+  "LM Studio and YASAKANI use different weight quantization.",
+  "LM Studio could not be reloaded after Phase 1 because GPU0 free fell below the CUDA0 allocation requirement.",
+  "No DFlash2/Hybrid Lookup off comparison yet."
+ ]
+}
