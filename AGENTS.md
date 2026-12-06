@@ -3,7 +3,10 @@
 ## 対象範囲
 
 - このリポジトリは、Ubuntu上でBashとLM Studioを使ったローカルLLM運用を管理します。
-- 利用者向けの `lms` コマンドと日常運用については docs/01_user_instruction.md を参照します。
+- 実装・運用の正本は `docs/agents/` に置きます。入口は [@docs/agents/project.md](docs/agents/project.md) です。
+- 人間向けの要点は [@docs/humans/index.html](docs/humans/index.html) にまとめ、詳細は `docs/agents/` を参照させます。
+- 将来の構想は `docs/open/`、直近の課題は `docs/issues/`、完了した記録は `docs/archive/` に置きます。
+- 文書の配置と参照規則は [@docs/agents/docs_management.md](docs/agents/docs_management.md) に従います。リポジトリ内の文書を指すときは `@docs/...` を表示名にし、リンク先は書いたファイルからの相対パスにします。
 - モデル本体はGit管理しません。GGUFファイルはソースコードではなく、ローカル実行用の資産です。
 
 ## OpenCodeの方針

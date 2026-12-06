@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>local-llm｜人間向け概要</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #232323;
+  --panel: #2d2d2d;
+  --panel-2: #353535;
+  --text: #ededed;
+  --muted: #b9bec4;
+  --line: #888;
+  --link: #9eceff;
+  --accent: #85d6bf;
+  font-family: system-ui, "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+body { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; line-height: 1.8; }
+h1, h2, h3 { line-height: 1.45; }
+h2 { margin-top: 2.4rem; border-bottom: 1px solid var(--line); padding-bottom: .3rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: var(--panel-2); padding: 0 .25em; border-radius: 3px; }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; padding: .8rem 1rem; overflow-x: auto; }
+pre code { background: transparent; padding: 0; }
+table { border-collapse: collapse; width: 100%; background: var(--panel); margin: .8rem 0; }
+th, td { border: 1px solid var(--line); padding: .55rem; text-align: left; vertical-align: top; }
+thead th { background: #3d3d3d; }
+.lead { border-left: .25rem solid var(--accent); padding: .8rem 1rem; background: #293a36; }
+.meta { color: var(--muted); }
+.note { color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>local-llm｜人間向け概要</h1>
+<p class="meta">Qwen4-35B-A3B を LM Studio で共有し、OpenCode と直接 CLI から使うための環境です。詳細な値・条件・例外は <a href="../agents/qwen4.md">@docs/agents/qwen4.md</a> を参照してください。</p>
+
+<p class="lead">モデルは JIT ロードです。未ロードでも API リクエストで数秒で立ち上がり、3600 秒（1 時間）アクセスがないと VRAM を解放します。GPU 計算が走ると Qwen4 は退避し、計算終了後に再ロードされます。</p>
+
+<h2>現在の構成</h2>
+<table>
+<thead><tr><th>項目</th><th>値</th></tr></thead>
+<tbody>
+<tr><td>モデル</td><td>Qwen4-35B-A3B（Q4_K_M）</td></tr>
+<tr><td>コンテキスト</td><td>393,216（384K）</td></tr>
+<tr><td>並列</td><td>4（unified KV）</td></tr>
+<tr><td>GPU 分散</td><td>RTX 4080 0.38 / RTX 5060 Ti 0.62</td></tr>
+<tr><td>Idle TTL</td><td>3600 秒（1 時間）</td></tr>
+<tr><td>思考</td><td>off / high（既定 high）</td></tr>
+</tbody>
+</table>
+<p class="note">5060 Ti をほぼ上限まで使い、4080 が残りを担当します。比率を 0.65 以上にすると KV キャッシュを確保できません。</p>
+
+<h2>起動と状態確認</h2>
+<pre><code>~/Applications/LM-Studio-0.4.30-2-x64.AppImage --no-sandbox
+lms server status
+lms ps
+lms unload --all</code></pre>
+<p>ログイン時は autostart で起動します。API は <code>http://127.0.0.1:1234/v1</code> です。</p>
+
+<h2>日常の使い方</h2>
+<pre><code>local-llm status
+local-llm ask "この関数の計算量を説明して"
+local-llm ask --effort off "このJSONを整形して"
+local-llm ask --file input.py "問題点を列挙して"
+local-llm batch tasks.json --parallel 4</code></pre>
+<ul>
+<li><code>--effort</code> は <code>off</code> と <code>high</code> のみです。</li>
+<li><code>--json</code> で回答と統計を分離できます。標準入力にも対応します。</li>
+<li>Python からは <code>LocalLLMClient</code> を使います。詳細は <a href="../agents/client.md">@docs/agents/client.md</a>。</li>
+</ul>
+
+<h2>GPU 計算との共存</h2>
+<pre><code>gpu-rm status
+gpu-rm run --job gpu-compute --vram 12000 -- &lt;command&gt;</code></pre>
+<p>GPU 計算は priority 100 で中断されません。実行中は Qwen4 が退避され、直接 API は待機して、タイムアウト時に <code>ResourceBusy</code> を返します。詳細は <a href="../agents/gpu_rm.md">@docs/agents/gpu_rm.md</a>。</p>
+
+<h2>困ったとき</h2>
+<table>
+<thead><tr><th>症状</th><th>確認と対処</th></tr></thead>
+<tbody>
+<tr><td><code>ResourceBusy</code></td><td>GPU 計算の終了を待つ。無制限の再試行はしない。</td></tr>
+<tr><td><code>Preempted</code></td><td>GPU 計算で退避された。計算終了後に再実行する。</td></tr>
+<tr><td>応答が遅い</td><td><code>lms ps</code> で TTL 切れによる再ロードが起きていないか確認する。</td></tr>
+<tr><td><code>ResourceBusy</code> が続く</td><td><code>nvidia-smi</code> で VRAM を保持する llama-server が残っていないか確認する（<a href="../issues/1206_lmstudio_orphan_llama_server.md">@docs/issues/1206_lmstudio_orphan_llama_server.md</a>）。</td></tr>
+<tr><td>gpu-rm が応答しない</td><td><code>systemctl --user restart gpu-rm</code></td></tr>
+</tbody>
+</table>
+
+<h2>設定と検証</h2>
+<ul>
+<li>設定の正本: <a href="../agents/project.md">@docs/agents/project.md</a></li>
+<li>環境検証: <code>scripts/verify_environment.py</code>（6 項目）と <code>scripts/verify_mixed_parallel.py</code></li>
+<li>ベンチマーク: <code>local-llm benchmark --quick</code>。結果は <code>benchmarks/results/</code>。</li>
+</ul>
+
+<h2>文書の構成</h2>
+<ul>
+<li><a href="../agents/project.md">@docs/agents/project.md</a> 以降の <code>docs/agents/</code> が正本です。</li>
+<li><code>docs/open/</code> は将来の構想、<code>docs/issues/</code> は直近の課題、<code>docs/archive/</code> は完了・旧版の記録です。</li>
+<li>文書の配置と参照規則は <a href="../agents/docs_management.md">@docs/agents/docs_management.md</a>。</li>
+</ul>
+</body>
+</html>

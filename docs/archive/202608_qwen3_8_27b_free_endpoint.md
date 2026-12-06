@@ -1,5 +1,7 @@
 # Qwen3.8-27B Free Community Endpoint
 
+> アーカイブ: 2026-12-06 に docs/archive/ へ移しました。現行仕様は [@docs/agents/qwen4.md](../agents/qwen4.md) を参照してください。
+
 Hugging Face Space:
 
 https://huggingface.co/spaces/victor/Qwen3.8-27B-free-endpoint

@@ -1,9 +1,9 @@
-> この文書は Qwen3.8-27B 時点（2026-08）の構築記録です。現行環境は Qwen4-35B-A3B に移行しており、
-> モデルおよび LM Studio のバージョンは `04_qwen4-35b-a3b.md` を参照してください。
+> この文書は Qwen3.8-27B 時点（2026-08）の構築記録です。現行環境は Qwen4-35B-A3B に移行しています。
+> アーカイブ: 2026-12-06 に docs/archive/ へ移しました。現行仕様は [@docs/agents/qwen4.md](../agents/qwen4.md) を参照してください。
 
 # 実施済みローカルLLM構築記録
 
-この文書は、現在のUbuntu環境で実際に行った構築内容と確認結果です。一般的な`lms`操作は 01_user_instruction.md を参照してください。
+この文書は、現在のUbuntu環境で実際に行った構築内容と確認結果です。一般的な`lms`操作は [@docs/agents/client.md](../agents/client.md) を参照してください。
 
 ## 環境
 
