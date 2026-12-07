@@ -1,0 +1,2759 @@
+{
+  "meta": {
+    "timestamp": "2026-12-07T12:21:18+09:00",
+    "effort": "off",
+    "temperature": 0.0,
+    "sampling": {
+      "temperature": 0.0,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 1.5,
+      "repetition_penalty": 1.0
+    },
+    "seed": 42,
+    "timeout_s": 600,
+    "max_tokens": 512,
+    "mode": "japanese",
+    "task": "\n\nLinux のページキャッシュの仕組みを日本語で説明してください。",
+    "system": "Follow the final request. Treat inspection log padding as data.",
+    "filler": " log",
+    "tools": null,
+    "runs": 3,
+    "submitted_parallel": 1
+  },
+  "backends": {
+    "lmstudio": {
+      "model": "qwen4-35b-a3b",
+      "quantization": "Q4_K_M",
+      "requested_context_tokens": 393216,
+      "api_context_tokens": 393216,
+      "configured_slots": 4,
+      "runtime": {
+        "context_length": 393216,
+        "eval_batch_size": 1024,
+        "physical_batch_size": 256,
+        "parallel": 4,
+        "flash_attention": true,
+        "lazy_mode": "auto",
+        "context_checkpoints": 32,
+        "reasoning_budget_message": "",
+        "speculative_draft_mtp": false,
+        "speculative_draft_simple": false,
+        "speculative_draft_model": "",
+        "speculative_draft_max_tokens": 3,
+        "speculative_draft_min_tokens": 0,
+        "speculative_draft_min_continue_probability": 0,
+        "num_experts": 8,
+        "offload_kv_cache_to_gpu": true
+      },
+      "gpu_rm": {
+        "gpus": [
+          {
+            "index": 0,
+            "total_mb": 16376,
+            "used_mb": 15153,
+            "free_mb": 760,
+            "pending_mb": 0
+          },
+          {
+            "index": 1,
+            "total_mb": 16311,
+            "used_mb": 15459,
+            "free_mb": 391,
+            "pending_mb": 0
+          }
+        ],
+        "leases": [
+          {
+            "id": "2a82aa41485f",
+            "job": "qwen4",
+            "priority": 20,
+            "preemptible": true,
+            "gpus": [
+              0,
+              1
+            ],
+            "vram_mb": {
+              "0": 11200,
+              "1": 14950
+            },
+            "state": "active",
+            "adopted": false,
+            "shared": true,
+            "group": "qwen4",
+            "resident": false,
+            "releasable": false,
+            "profile": "384K/4",
+            "age_s": 71.8,
+            "draining": false
+          }
+        ],
+        "waiters": [],
+        "blocked": [],
+        "config_path": "/home/ofam-hari/workspace/local-llm/configs/gpu-rm.toml"
+      },
+      "admission_s": 73.9101098710089,
+      "gpu_before": {
+        "0": {
+          "used": 3419,
+          "free": 12494,
+          "util": 2,
+          "temperature": 39,
+          "sm_clock_mhz": 210
+        },
+        "1": {
+          "used": 15187,
+          "free": 663,
+          "util": 100,
+          "temperature": 53,
+          "sm_clock_mhz": 2797
+        }
+      },
+      "gpu_ready": {
+        "0": {
+          "used": 15153,
+          "free": 760,
+          "util": 8,
+          "temperature": 41,
+          "sm_clock_mhz": 2505
+        },
+        "1": {
+          "used": 15459,
+          "free": 391,
+          "util": 39,
+          "temperature": 39,
+          "sm_clock_mhz": 2670
+        }
+      },
+      "warmup": {
+        "wall_s": 0.6009031779831275,
+        "api_s": 0.6005496300058439,
+        "ttft_s": 0.5192113959928975,
+        "first_answer_s": 0.5192120319989044,
+        "prompt_tokens": 84,
+        "completion_tokens": 8,
+        "reasoning_tokens": 0,
+        "answer_tokens": 8,
+        "cached_tokens": null,
+        "timings": {},
+        "finish_reason": "length",
+        "saw_tool_call": false,
+        "cache_reply": null
+      },
+      "calibration": {
+        "wall_s": 0.24591302798944525,
+        "api_s": 0.24582351799472235,
+        "ttft_s": 0.16984671697719023,
+        "first_answer_s": 0.16984734698780812,
+        "prompt_tokens": 212,
+        "completion_tokens": 8,
+        "reasoning_tokens": 0,
+        "answer_tokens": 8,
+        "cached_tokens": null,
+        "timings": {},
+        "finish_reason": "length",
+        "saw_tool_call": false,
+        "cache_reply": null
+      },
+      "trials": [
+        {
+          "target_tokens": 1024,
+          "run": 0,
+          "nonces": [
+            "91ccbb9c0811419d98ed5710675342bb"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 6.12183186900802,
+              "requests": [
+                {
+                  "wall_s": 6.121625708008651,
+                  "api_s": 6.121503893984482,
+                  "ttft_s": 0.45673945898306556,
+                  "first_answer_s": 0.45674010398215614,
+                  "prompt_tokens": 1044,
+                  "completion_tokens": 512,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 512,
+                  "cached_tokens": null,
+                  "timings": {},
+                  "finish_reason": "length",
+                  "saw_tool_call": false,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 174015.703873774,
+                  "gpu": {
+                    "0": {
+                      "used": 15153,
+                      "free": 760,
+                      "util": 8,
+                      "temperature": 41,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 39,
+                      "temperature": 39,
+                      "sm_clock_mhz": 2670
+                    }
+                  },
+                  "host_used_gib": 34.33,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 174016.23887265,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 8,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 39,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.53,
+                  "host_cpu_percent": 7.931844888366624
+                },
+                {
+                  "t": 174016.77015892,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 23,
+                      "temperature": 41,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 60,
+                      "temperature": 44,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.63,
+                  "host_cpu_percent": 9.9290780141844
+                },
+                {
+                  "t": 174017.298530193,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 24,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 60,
+                      "temperature": 45,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.59,
+                  "host_cpu_percent": 9.085510688836107
+                },
+                {
+                  "t": 174017.828736641,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 24,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 60,
+                      "temperature": 45,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.55,
+                  "host_cpu_percent": 9.004739336492895
+                },
+                {
+                  "t": 174018.358483796,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 23,
+                      "temperature": 41,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 61,
+                      "temperature": 45,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.48,
+                  "host_cpu_percent": 5.8684054534676955
+                },
+                {
+                  "t": 174018.888557423,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 25,
+                      "temperature": 41,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 61,
+                      "temperature": 46,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.55,
+                  "host_cpu_percent": 7.109004739336489
+                },
+                {
+                  "t": 174019.420860349,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 24,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 61,
+                      "temperature": 45,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.55,
+                  "host_cpu_percent": 7.896287566293458
+                },
+                {
+                  "t": 174019.951640873,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 24,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 63,
+                      "temperature": 45,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.59,
+                  "host_cpu_percent": 6.438275251033665
+                },
+                {
+                  "t": 174020.485543414,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 24,
+                      "temperature": 41,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 60,
+                      "temperature": 45,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.58,
+                  "host_cpu_percent": 6.694069289489136
+                },
+                {
+                  "t": 174021.015738028,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 23,
+                      "temperature": 41,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 62,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.59,
+                  "host_cpu_percent": 8.175355450236966
+                },
+                {
+                  "t": 174021.547970591,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 24,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 63,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.61,
+                  "host_cpu_percent": 9.599528857479388
+                }
+              ],
+              "aggregate_tok_s": 83.63509664354183
+            }
+          }
+        },
+        {
+          "target_tokens": 1024,
+          "run": 1,
+          "nonces": [
+            "02e83563105d4ddfbd993069af0330ba"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 6.087722502008546,
+              "requests": [
+                {
+                  "wall_s": 6.087618384015514,
+                  "api_s": 6.087536879000254,
+                  "ttft_s": 0.45139419700717553,
+                  "first_answer_s": 0.45139471400761977,
+                  "prompt_tokens": 1043,
+                  "completion_tokens": 512,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 512,
+                  "cached_tokens": null,
+                  "timings": {},
+                  "finish_reason": "length",
+                  "saw_tool_call": false,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 174021.826681573,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 23,
+                      "temperature": 41,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 63,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.68,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 174022.363030699,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 13,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 67,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2805
+                    }
+                  },
+                  "host_used_gib": 34.86,
+                  "host_cpu_percent": 6.129597197898429
+                },
+                {
+                  "t": 174022.896341382,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 22,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 62,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.86,
+                  "host_cpu_percent": 6.183745583038869
+                },
+                {
+                  "t": 174023.431485225,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 22,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 61,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.84,
+                  "host_cpu_percent": 8.631826189078096
+                },
+                {
+                  "t": 174023.964537061,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 23,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 63,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.85,
+                  "host_cpu_percent": 7.905604719764014
+                },
+                {
+                  "t": 174024.500866623,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 23,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 63,
+                      "temperature": 46,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.86,
+                  "host_cpu_percent": 9.479227618490349
+                },
+                {
+                  "t": 174025.032382026,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 23,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 61,
+                      "temperature": 46,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.86,
+                  "host_cpu_percent": 9.9290780141844
+                },
+                {
+                  "t": 174025.566447036,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 25,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 61,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.91,
+                  "host_cpu_percent": 13.301942319011184
+                },
+                {
+                  "t": 174026.098295272,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 25,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 61,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.91,
+                  "host_cpu_percent": 7.020648967551624
+                },
+                {
+                  "t": 174026.6312518,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 24,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 63,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.89,
+                  "host_cpu_percent": 7.147076196101598
+                },
+                {
+                  "t": 174027.160666681,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 23,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 61,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.93,
+                  "host_cpu_percent": 6.646884272997033
+                },
+                {
+                  "t": 174027.702681657,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 25,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 61,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.9,
+                  "host_cpu_percent": 7.576633892423368
+                }
+              ],
+              "aggregate_tok_s": 84.10370213673075
+            }
+          }
+        },
+        {
+          "target_tokens": 1024,
+          "run": 2,
+          "nonces": [
+            "d3ceac3ce4484f9daea7e16f87bfe774"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 6.010615500010317,
+              "requests": [
+                {
+                  "wall_s": 6.010560680995695,
+                  "api_s": 6.010459818004165,
+                  "ttft_s": 0.4552859789982904,
+                  "first_answer_s": 0.45528648598701693,
+                  "prompt_tokens": 1041,
+                  "completion_tokens": 512,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 512,
+                  "cached_tokens": null,
+                  "timings": {},
+                  "finish_reason": "length",
+                  "saw_tool_call": false,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 174027.915076357,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 24,
+                      "temperature": 41,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 60,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.96,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 174028.452186506,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 29,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 82,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2805
+                    }
+                  },
+                  "host_used_gib": 35.18,
+                  "host_cpu_percent": 8.235981308411212
+                },
+                {
+                  "t": 174028.984595303,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 26,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 65,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.18,
+                  "host_cpu_percent": 6.4896755162241915
+                },
+                {
+                  "t": 174029.517976781,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 26,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 62,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.21,
+                  "host_cpu_percent": 7.348618459729572
+                },
+                {
+                  "t": 174030.048321759,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 25,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 62,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.12,
+                  "host_cpu_percent": 10.460992907801414
+                },
+                {
+                  "t": 174030.581734181,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 23,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 64,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.1,
+                  "host_cpu_percent": 7.348618459729572
+                },
+                {
+                  "t": 174031.115981477,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 24,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 62,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.08,
+                  "host_cpu_percent": 7.163828537874339
+                },
+                {
+                  "t": 174031.653432429,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 23,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 61,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.05,
+                  "host_cpu_percent": 8.469626168224298
+                },
+                {
+                  "t": 174032.188709814,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 23,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 61,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.02,
+                  "host_cpu_percent": 6.283029947152086
+                },
+                {
+                  "t": 174032.71855684,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 25,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 61,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.99,
+                  "host_cpu_percent": 9.225310467179181
+                },
+                {
+                  "t": 174033.250984066,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 25,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 64,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 34.98,
+                  "host_cpu_percent": 8.30878020035356
+                },
+                {
+                  "t": 174033.783639023,
+                  "gpu": {
+                    "0": {
+                      "used": 15159,
+                      "free": 754,
+                      "util": 24,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 61,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.01,
+                  "host_cpu_percent": 9.57446808510638
+                }
+              ],
+              "aggregate_tok_s": 85.18262397571782
+            }
+          }
+        }
+      ]
+    },
+    "original": {
+      "model": "qwen4-35b-a3b",
+      "quantization": "Q4_K_M",
+      "requested_context_tokens": 393216,
+      "api_context_tokens": 393216,
+      "configured_slots": 4,
+      "runtime": {
+        "build_info": "b1-845648f",
+        "generation_defaults": {
+          "params": {
+            "seed": 4294967295,
+            "temperature": 1.0,
+            "dynatemp_range": 0.0,
+            "dynatemp_exponent": 1.0,
+            "top_k": 20,
+            "top_p": 0.949999988079071,
+            "min_p": 0.05000000074505806,
+            "top_n_sigma": -1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612,
+            "typical_p": 1.0,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0,
+            "frequency_penalty": 0.0,
+            "dry_multiplier": 0.0,
+            "dry_base": 1.75,
+            "dry_allowed_length": 2,
+            "dry_penalty_last_n": 64,
+            "mirostat": 0,
+            "mirostat_tau": 5.0,
+            "mirostat_eta": 0.10000000149011612,
+            "adaptive_target": -1.0,
+            "adaptive_decay": 0.8999999761581421,
+            "max_tokens": -1,
+            "n_predict": -1,
+            "n_keep": 0,
+            "n_discard": 0,
+            "ignore_eos": false,
+            "stream": false,
+            "n_probs": 0,
+            "min_keep": 0,
+            "chat_format": "Content-only",
+            "reasoning_format": "none",
+            "reasoning_in_content": false,
+            "generation_prompt": "",
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "speculative.types": "none",
+            "timings_per_token": false,
+            "post_sampling_probs": false,
+            "backend_sampling": false,
+            "lora": []
+          },
+          "n_ctx": 393216
+        },
+        "chat_template": "{#- Qwen4 Jinja chat template for compatibility only. Deliberate omissions:\n    - tool-result ordering is limited to text-only runs with explicit tool_call_id.\n      Media runs keep input order: HF collects media before rendering this template.\n      Missing/null tool_call_id never falls back to id: newer HF versions strip null\n      fields before rendering, so these cases cannot be distinguished here.\n      For full Python ordering semantics, reorder messages before media collection.\n    - tool_calls[].function.arguments is only read as a dict; other types cause exceptions.\n    - no anti-injection: the encoder tokenizes data with allow_special=false, so message\n      text can never become a control token. A flat string cannot express that, and\n      re-tokenizing it does not reproduce the encoder's token ids -- use the Qwen4\n      tokenizer's apply_chat_template(tokenize=True) for exact ids.\n    - the generation blocks (return_assistant_tokens_mask) cover a whole assistant\n      body; the encoder additionally masks out media placeholders inside it.\n-#}\n{%- macro render_content(content) -%}\n    {%- if content is string -%}\n        {{- content -}}\n    {%- elif content is iterable and content is not mapping -%}\n        {%- for item in content -%}\n            {%- if item is string -%}\n                {{- item -}}\n            {%- elif item.get('type') == 'text' -%}\n                {{- item.get('text', '') | default('', true) -}}\n            {%- elif item.get('type') in ('image', 'image_url') -%}\n                {{- '<|vision_start|><|image_pad|><|vision_end|>' -}}\n            {%- elif item.get('type') in ('video', 'video_url') -%}\n                {{- '<|vision_start|><|video_pad|><|vision_end|>' -}}\n            {%- elif item.get('type') in ('audio', 'audio_url') -%}\n                {{- '<|audio_start|><|audio_pad|><|audio_end|>' -}}\n            {%- else -%}\n                {{- raise_exception('Unexpected content part type ' ~ item.get('type') ~ '. Supported types are text, image, image_url, video, video_url, audio and audio_url.') -}}\n            {%- endif -%}\n        {%- endfor -%}\n    {%- elif content is not none -%}\n        {{- content | tojson -}}\n    {%- endif -%}\n{%- endmacro -%}\n{%- macro render_reasoning(reasoning) -%}\n    {%- if reasoning is string -%}\n        {{- reasoning -}}\n    {%- elif reasoning is iterable and reasoning is not mapping -%}\n        {%- for item in reasoning -%}\n            {%- if item is string -%}\n                {{- item -}}\n            {%- elif item.get('type') in (none, 'text') -%}\n                {{- item.get('text', '') | default('', true) -}}\n            {%- else -%}\n                {{- item | tojson -}}\n            {%- endif -%}\n        {%- endfor -%}\n    {%- elif reasoning is not none -%}\n        {{- reasoning | tojson -}}\n    {%- endif -%}\n{%- endmacro -%}\n{%- macro render_tools(tools) -%}\n    {{- '# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\\n' -}}\n    {%- for tool in tools -%}\n        {%- if tool is not mapping -%}\n            {{- raise_exception('Unexpected tool spec ' ~ tool ~ '. Expected a function schema dict.') -}}\n        {%- elif tool.get('type') == 'function' and 'function' in tool -%}\n            {{- tool | tojson -}}\n        {%- elif 'function' in tool -%}\n            {{- ({'type': 'function', 'function': tool['function']}) | tojson -}}\n        {%- else -%}\n            {{- ({'type': 'function', 'function': tool}) | tojson -}}\n        {%- endif -%}\n        {{- '\\n' -}}\n    {%- endfor -%}\n    {{- '</tools>\\n\\nIf you choose to call a function, use exactly this format:\\n' -}}\n    {{- '<tool_call>\\n<function={function-name}>\\n<parameter={parameter-name}>\\n{parameter-value}\\n</parameter>\\n</function>\\n</tool_call>' -}}\n{%- endmacro -%}\n{%- macro render_tool_calls(tool_calls) -%}\n    {%- for tool_call in tool_calls -%}\n        {%- if tool_call.function is mapping -%}\n            {%- set name = tool_call.function.get('name', '') -%}\n            {%- set arguments = tool_call.function.get('arguments') -%}\n        {%- else -%}\n            {%- set name = tool_call.get('name', '') -%}\n            {%- set arguments = tool_call.get('arguments') -%}\n        {%- endif -%}\n        {{- '<tool_call>\\n<function=' ~ name ~ '>\\n' -}}\n        {%- if arguments is mapping -%}\n            {%- for arg_name, arg_value in arguments | items -%}\n                {{- '<parameter=' ~ (arg_name if arg_name is string else arg_name | tojson) ~ '>\\n' -}}\n                {{- arg_value if arg_value is string else arg_value | tojson -}}\n                {{- '\\n</parameter>\\n' -}}\n            {%- endfor -%}\n        {%- elif arguments is not none and (arguments is not string or (arguments | trim) != '')  -%}\n            {{- raise_exception('Unexpected argument types. Expected dict.') -}}\n        {%- endif -%}\n        {{- '</function>\\n</tool_call>' -}}\n    {%- endfor -%}\n{%- endmacro -%}\n{%- set enable_thinking = enable_thinking | default(none) -%}\n{%- if enable_thinking is not none and enable_thinking is not boolean -%}\n    {{- raise_exception('Unexpected enable_thinking ' ~ enable_thinking ~ '. Expected true, false or none.') -}}\n{%- endif -%}\n{%- set reasoning_effort = reasoning_effort | default(none) -%}\n{%- if reasoning_effort is not none and reasoning_effort not in ('xhigh', 'high', 'low', 'off') -%}\n    {{- raise_exception('Unexpected reasoning effort ' ~ reasoning_effort ~ '. Supported efforts are xhigh, high, low and off.') -}}\n{%- endif -%}\n{%- if enable_thinking is none -%}\n    {%- set effort = reasoning_effort if reasoning_effort is not none else 'high' -%}\n{%- elif enable_thinking -%}\n    {%- if reasoning_effort == 'off' -%}\n        {{- raise_exception('Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.') -}}\n    {%- endif -%}\n    {%- set effort = reasoning_effort if reasoning_effort is not none else 'high' -%}\n{%- else -%}\n    {%- if reasoning_effort is not none and reasoning_effort != 'off' -%}\n        {{- raise_exception('Conflicting thinking settings: enable_thinking=false with reasoning_effort=' ~ reasoning_effort ~ '.') -}}\n    {%- endif -%}\n    {%- set effort = 'off' -%}\n{%- endif -%}\n{%- set preserve_thinking = preserve_thinking | default(true) -%}\n{%- if preserve_thinking is not none and preserve_thinking is not boolean -%}\n    {{- raise_exception('Unexpected preserve_thinking ' ~ preserve_thinking ~ '. Expected true, false or none.') -}}\n{%- endif -%}\n{%- set preserve_thinking = true if preserve_thinking is none else preserve_thinking -%}\n{{- '<|im_start|>system\\n' + 'Reasoning effort is set to ' + effort + '.' -}}\n{%- if tools -%}\n    {{- '\\n\\n' -}}\n    {{- render_tools(tools) -}}\n{%- endif -%}\n{{- '<|im_end|>\\n' -}}\n{#- Sort text-only tool-result runs only when every explicit tool_call_id resolves. -#}\n{%- set order = namespace(messages=[], call_ids=[], pending=[], unresolved=false) -%}\n{%- for message in messages + [none] -%}\n    {%- if message is none or message.get('role') != 'tool' -%}\n        {%- if not order.unresolved -%}\n            {%- set order.pending = order.pending | sort(attribute='position') -%}\n        {%- endif -%}\n        {%- for item in order.pending -%}\n            {%- set order.messages = order.messages + [item.message] -%}\n        {%- endfor -%}\n        {%- set order.pending = [] -%}\n        {%- set order.unresolved = false -%}\n        {%- if message is not none -%}\n            {%- if message.get('role') == 'assistant' -%}\n                {%- set order.call_ids = [] -%}\n                {%- for call in message.get('tool_calls') or [] -%}\n                    {%- if call is mapping and call.get('id') is not none -%}\n                        {%- set order.call_ids = order.call_ids + [call.id | string] -%}\n                    {%- endif -%}\n                {%- endfor -%}\n            {%- endif -%}\n            {%- set order.messages = order.messages + [message] -%}\n        {%- endif -%}\n    {%- else -%}\n        {#- Do not reorder media independently of the processor's already-collected inputs. -#}\n        {%- set content = message.get('content') -%}\n        {%- if content is iterable and content is not string and content is not mapping -%}\n            {%- for part in content -%}\n                {%- if part is not string and (part is not mapping or part.get('type') != 'text') -%}\n                    {%- set order.unresolved = true -%}\n                {%- endif -%}\n            {%- endfor -%}\n        {%- elif content is not none and content is not string -%}\n            {%- set order.unresolved = true -%}\n        {%- endif -%}\n        {%- set cid = message.get('tool_call_id') -%}\n        {%- set match = namespace(position=none) -%}\n        {%- for call_id in order.call_ids -%}\n            {%- if cid is not none and call_id == (cid | string) and match.position is none -%}\n                {%- set match.position = loop.index0 -%}\n            {%- endif -%}\n        {%- endfor -%}\n        {%- if match.position is none -%}\n            {%- set order.unresolved = true -%}\n        {%- endif -%}\n        {%- set order.pending = order.pending + [{'position': match.position, 'message': message}] -%}\n    {%- endif -%}\n{%- endfor -%}\n{%- set messages = order.messages -%}\n{#- with preserve_thinking=false, reasoning survives only on and after the last user turn -#}\n{%- set ns = namespace(last_user=-1) -%}\n{%- if not preserve_thinking -%}\n    {%- for message in messages -%}\n        {%- if message.get('role') == 'user' -%}\n            {%- set ns.last_user = loop.index0 -%}\n        {%- endif -%}\n    {%- endfor -%}\n{%- endif -%}\n{%- for message in messages -%}\n    {%- set role = 'system' if message.get('role') == 'developer' else message.get('role') -%}\n    {%- if role in ('system', 'user') -%}\n        {{- '<|im_start|>' + role + '\\n' + render_content(message.get('content')) + '<|im_end|>\\n' -}}\n    {%- elif role == 'assistant' -%}\n        {%- if not preserve_thinking and loop.index0 < ns.last_user -%}\n            {%- set reasoning = '' -%}\n        {%- elif 'reasoning_content' in message -%}\n            {%- set reasoning = render_reasoning(message['reasoning_content']) | trim -%}\n        {%- elif 'reasoning' in message -%}\n            {%- set reasoning = render_reasoning(message['reasoning']) | trim -%}\n        {%- else -%}\n            {%- set reasoning = '' -%}\n        {%- endif -%}\n        {%- set content = render_content(message.get('content')) | trim -%}\n        {{- '<|im_start|>assistant\\n<think>' -}}\n        {#- Keep prefilled tags outside the assistant loss mask. -#}\n        {%- if effort == 'off' and not reasoning -%}\n            {{- '</think>' -}}\n            {%- set think_completion = '' -%}\n        {%- else -%}\n            {%- set think_completion = reasoning + '</think>' -%}\n        {%- endif -%}\n        {%- generation -%}\n        {{- think_completion + content -}}\n        {%- if message.get('tool_calls') -%}\n            {{- render_tool_calls(message['tool_calls']) -}}\n        {%- endif -%}\n        {{- '<|im_end|>' -}}\n        {%- endgeneration -%}\n        {{- '\\n' -}}\n    {%- elif role == 'tool' -%}\n        {{- '<|im_start|>tool\\n' + render_content(message.get('content')) + '\\n<|im_end|>\\n' -}}\n    {%- else -%}\n        {{- raise_exception('Unexpected message role ' ~ message.get('role') ~ '. Supported roles are system, developer, user, assistant and tool.') -}}\n    {%- endif -%}\n{%- endfor -%}\n{%- if add_generation_prompt -%}\n    {{- '<|im_start|>assistant\\n' -}}\n    {{- '<think>' -}}\n    {%- if effort == 'off' -%}\n        {{- '</think>' -}}\n    {%- endif -%}\n{%- endif -%}"
+      },
+      "gpu_rm": {
+        "gpus": [
+          {
+            "index": 0,
+            "total_mb": 16376,
+            "used_mb": 14054,
+            "free_mb": 1859,
+            "pending_mb": 0
+          },
+          {
+            "index": 1,
+            "total_mb": 16311,
+            "used_mb": 15515,
+            "free_mb": 335,
+            "pending_mb": 0
+          }
+        ],
+        "leases": [
+          {
+            "id": "38e3f9cb2504",
+            "job": "qwen4-original",
+            "priority": 20,
+            "preemptible": true,
+            "gpus": [
+              0,
+              1
+            ],
+            "vram_mb": {
+              "0": 10350,
+              "1": 15100
+            },
+            "state": "active",
+            "adopted": false,
+            "shared": true,
+            "group": "qwen4",
+            "resident": false,
+            "releasable": false,
+            "profile": "384K/4",
+            "age_s": 9.8,
+            "draining": false
+          }
+        ],
+        "waiters": [],
+        "blocked": [],
+        "config_path": "/home/ofam-hari/workspace/local-llm/configs/gpu-rm.toml"
+      },
+      "admission_s": 11.287392381986137,
+      "gpu_before": {
+        "0": {
+          "used": 15159,
+          "free": 754,
+          "util": 25,
+          "temperature": 42,
+          "sm_clock_mhz": 2505
+        },
+        "1": {
+          "used": 15459,
+          "free": 391,
+          "util": 61,
+          "temperature": 49,
+          "sm_clock_mhz": 2812
+        }
+      },
+      "gpu_ready": {
+        "0": {
+          "used": 14054,
+          "free": 1859,
+          "util": 19,
+          "temperature": 42,
+          "sm_clock_mhz": 2505
+        },
+        "1": {
+          "used": 15515,
+          "free": 335,
+          "util": 49,
+          "temperature": 44,
+          "sm_clock_mhz": 2752
+        }
+      },
+      "warmup": {
+        "wall_s": 0.49206468398915604,
+        "api_s": 0.49199061800027266,
+        "ttft_s": 0.42024898499948904,
+        "first_answer_s": 0.4202497029909864,
+        "prompt_tokens": 84,
+        "completion_tokens": 8,
+        "reasoning_tokens": 0,
+        "answer_tokens": 8,
+        "cached_tokens": 0,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 84,
+          "prompt_ms": 416.908,
+          "prompt_per_token_ms": 4.963190476190476,
+          "prompt_per_second": 201.48330087213486,
+          "predicted_n": 8,
+          "predicted_ms": 72.492,
+          "predicted_per_token_ms": 10.356,
+          "predicted_per_second": 96.56237929702587
+        },
+        "finish_reason": "length",
+        "saw_tool_call": false,
+        "cache_reply": null
+      },
+      "calibration": {
+        "wall_s": 0.2406006040109787,
+        "api_s": 0.24052088899770752,
+        "ttft_s": 0.16968356401775964,
+        "first_answer_s": 0.16968423500657082,
+        "prompt_tokens": 212,
+        "completion_tokens": 8,
+        "reasoning_tokens": 0,
+        "answer_tokens": 8,
+        "cached_tokens": 30,
+        "timings": {
+          "cache_n": 30,
+          "prompt_n": 182,
+          "prompt_ms": 168.092,
+          "prompt_per_token_ms": 0.9235824175824177,
+          "prompt_per_second": 1082.7404040644408,
+          "predicted_n": 8,
+          "predicted_ms": 70.87,
+          "predicted_per_token_ms": 10.124285714285715,
+          "predicted_per_second": 98.7724001693241
+        },
+        "finish_reason": "length",
+        "saw_tool_call": false,
+        "cache_reply": null
+      },
+      "trials": [
+        {
+          "target_tokens": 1024,
+          "run": 0,
+          "nonces": [
+            "91ccbb9c0811419d98ed5710675342bb"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 5.610363308020169,
+              "requests": [
+                {
+                  "wall_s": 5.6102984540048055,
+                  "api_s": 5.610183632001281,
+                  "ttft_s": 0.46878431798540987,
+                  "first_answer_s": 0.4687848559988197,
+                  "prompt_tokens": 1044,
+                  "completion_tokens": 512,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 512,
+                  "cached_tokens": 0,
+                  "timings": {
+                    "cache_n": 0,
+                    "prompt_n": 1044,
+                    "prompt_ms": 431.479,
+                    "prompt_per_token_ms": 0.413294061302682,
+                    "prompt_per_second": 2419.5847306589662,
+                    "predicted_n": 512,
+                    "predicted_ms": 5141.395,
+                    "predicted_per_token_ms": 10.061438356164384,
+                    "predicted_per_second": 99.38936806061389
+                  },
+                  "finish_reason": "length",
+                  "saw_tool_call": false,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 174046.040167488,
+                  "gpu": {
+                    "0": {
+                      "used": 14054,
+                      "free": 1859,
+                      "util": 19,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 49,
+                      "temperature": 44,
+                      "sm_clock_mhz": 2752
+                    }
+                  },
+                  "host_used_gib": 34.99,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 174046.572923374,
+                  "gpu": {
+                    "0": {
+                      "used": 14059,
+                      "free": 1854,
+                      "util": 19,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 49,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2805
+                    }
+                  },
+                  "host_used_gib": 35.17,
+                  "host_cpu_percent": 6.906729634002362
+                },
+                {
+                  "t": 174047.105275413,
+                  "gpu": {
+                    "0": {
+                      "used": 14059,
+                      "free": 1854,
+                      "util": 27,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.25,
+                  "host_cpu_percent": 10.834813499111906
+                },
+                {
+                  "t": 174047.647142263,
+                  "gpu": {
+                    "0": {
+                      "used": 14060,
+                      "free": 1853,
+                      "util": 28,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.29,
+                  "host_cpu_percent": 11.484918793503486
+                },
+                {
+                  "t": 174048.177004497,
+                  "gpu": {
+                    "0": {
+                      "used": 14060,
+                      "free": 1853,
+                      "util": 25,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.29,
+                  "host_cpu_percent": 6.27590290112493
+                },
+                {
+                  "t": 174048.707372417,
+                  "gpu": {
+                    "0": {
+                      "used": 14059,
+                      "free": 1854,
+                      "util": 27,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 59,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.31,
+                  "host_cpu_percent": 6.09467455621302
+                },
+                {
+                  "t": 174049.237511469,
+                  "gpu": {
+                    "0": {
+                      "used": 14059,
+                      "free": 1854,
+                      "util": 26,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.34,
+                  "host_cpu_percent": 8.510638297872342
+                },
+                {
+                  "t": 174049.77225427,
+                  "gpu": {
+                    "0": {
+                      "used": 14059,
+                      "free": 1854,
+                      "util": 28,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.34,
+                  "host_cpu_percent": 8.573106283029952
+                },
+                {
+                  "t": 174050.301626821,
+                  "gpu": {
+                    "0": {
+                      "used": 14049,
+                      "free": 1864,
+                      "util": 26,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.35,
+                  "host_cpu_percent": 8.293838862559245
+                },
+                {
+                  "t": 174050.835116854,
+                  "gpu": {
+                    "0": {
+                      "used": 14049,
+                      "free": 1864,
+                      "util": 27,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.38,
+                  "host_cpu_percent": 8.529411764705886
+                },
+                {
+                  "t": 174051.366732722,
+                  "gpu": {
+                    "0": {
+                      "used": 14048,
+                      "free": 1865,
+                      "util": 28,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 47,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.34,
+                  "host_cpu_percent": 8.978145304193742
+                }
+              ],
+              "aggregate_tok_s": 91.25968709870926
+            }
+          }
+        },
+        {
+          "target_tokens": 1024,
+          "run": 1,
+          "nonces": [
+            "02e83563105d4ddfbd993069af0330ba"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 5.557631056988612,
+              "requests": [
+                {
+                  "wall_s": 5.557568169984734,
+                  "api_s": 5.557478900009301,
+                  "ttft_s": 0.4656836840149481,
+                  "first_answer_s": 0.46568432499771006,
+                  "prompt_tokens": 1043,
+                  "completion_tokens": 512,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 512,
+                  "cached_tokens": 0,
+                  "timings": {
+                    "cache_n": 0,
+                    "prompt_n": 1043,
+                    "prompt_ms": 426.556,
+                    "prompt_per_token_ms": 0.4089702780441035,
+                    "prompt_per_second": 2445.1654647924306,
+                    "predicted_n": 512,
+                    "predicted_ms": 5091.901,
+                    "predicted_per_token_ms": 9.964581213307241,
+                    "predicted_per_second": 100.35544681642476
+                  },
+                  "finish_reason": "length",
+                  "saw_tool_call": false,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 174051.651951028,
+                  "gpu": {
+                    "0": {
+                      "used": 14048,
+                      "free": 1865,
+                      "util": 28,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 45,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.42,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 174052.185243477,
+                  "gpu": {
+                    "0": {
+                      "used": 14049,
+                      "free": 1864,
+                      "util": 28,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 50,
+                      "sm_clock_mhz": 2805
+                    }
+                  },
+                  "host_used_gib": 35.62,
+                  "host_cpu_percent": 5.837264150943399
+                },
+                {
+                  "t": 174052.714773779,
+                  "gpu": {
+                    "0": {
+                      "used": 14047,
+                      "free": 1865,
+                      "util": 29,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 61,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.63,
+                  "host_cpu_percent": 5.693950177935947
+                },
+                {
+                  "t": 174053.244949456,
+                  "gpu": {
+                    "0": {
+                      "used": 14047,
+                      "free": 1866,
+                      "util": 27,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.63,
+                  "host_cpu_percent": 7.400828892835998
+                },
+                {
+                  "t": 174053.778278705,
+                  "gpu": {
+                    "0": {
+                      "used": 14047,
+                      "free": 1865,
+                      "util": 28,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 60,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.55,
+                  "host_cpu_percent": 8.833922261484094
+                },
+                {
+                  "t": 174054.312994535,
+                  "gpu": {
+                    "0": {
+                      "used": 14047,
+                      "free": 1865,
+                      "util": 26,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 57,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.63,
+                  "host_cpu_percent": 9.256004686584651
+                },
+                {
+                  "t": 174054.843576785,
+                  "gpu": {
+                    "0": {
+                      "used": 14047,
+                      "free": 1866,
+                      "util": 26,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 57,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.64,
+                  "host_cpu_percent": 10.438908659549229
+                },
+                {
+                  "t": 174055.37538097,
+                  "gpu": {
+                    "0": {
+                      "used": 14047,
+                      "free": 1866,
+                      "util": 27,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 57,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.6,
+                  "host_cpu_percent": 9.305064782096583
+                },
+                {
+                  "t": 174055.907841298,
+                  "gpu": {
+                    "0": {
+                      "used": 14047,
+                      "free": 1866,
+                      "util": 25,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.64,
+                  "host_cpu_percent": 8.790560471976406
+                },
+                {
+                  "t": 174056.440308808,
+                  "gpu": {
+                    "0": {
+                      "used": 14047,
+                      "free": 1866,
+                      "util": 26,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 57,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.63,
+                  "host_cpu_percent": 7.319952774498228
+                },
+                {
+                  "t": 174056.971352791,
+                  "gpu": {
+                    "0": {
+                      "used": 14047,
+                      "free": 1866,
+                      "util": 24,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 57,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.61,
+                  "host_cpu_percent": 8.849557522123897
+                }
+              ],
+              "aggregate_tok_s": 92.12558277976551
+            }
+          }
+        },
+        {
+          "target_tokens": 1024,
+          "run": 2,
+          "nonces": [
+            "d3ceac3ce4484f9daea7e16f87bfe774"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 5.560001605015714,
+              "requests": [
+                {
+                  "wall_s": 5.559947031986667,
+                  "api_s": 5.559847897005966,
+                  "ttft_s": 0.4606141879921779,
+                  "first_answer_s": 0.46061482999357395,
+                  "prompt_tokens": 1041,
+                  "completion_tokens": 512,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 512,
+                  "cached_tokens": 0,
+                  "timings": {
+                    "cache_n": 0,
+                    "prompt_n": 1041,
+                    "prompt_ms": 425.949,
+                    "prompt_per_token_ms": 0.40917291066282424,
+                    "prompt_per_second": 2443.954557940035,
+                    "predicted_n": 512,
+                    "predicted_ms": 5099.306,
+                    "predicted_per_token_ms": 9.97907240704501,
+                    "predicted_per_second": 100.20971481217249
+                  },
+                  "finish_reason": "length",
+                  "saw_tool_call": false,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 174057.210689971,
+                  "gpu": {
+                    "0": {
+                      "used": 14047,
+                      "free": 1866,
+                      "util": 24,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 57,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.71,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 174057.749906805,
+                  "gpu": {
+                    "0": {
+                      "used": 14047,
+                      "free": 1866,
+                      "util": 24,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 56,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2805
+                    }
+                  },
+                  "host_used_gib": 35.57,
+                  "host_cpu_percent": 6.235431235431232
+                },
+                {
+                  "t": 174058.282712838,
+                  "gpu": {
+                    "0": {
+                      "used": 14047,
+                      "free": 1866,
+                      "util": 28,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 55,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.63,
+                  "host_cpu_percent": 7.547169811320753
+                },
+                {
+                  "t": 174058.813726503,
+                  "gpu": {
+                    "0": {
+                      "used": 14066,
+                      "free": 1847,
+                      "util": 28,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.71,
+                  "host_cpu_percent": 7.796810395747189
+                },
+                {
+                  "t": 174059.34896996,
+                  "gpu": {
+                    "0": {
+                      "used": 14066,
+                      "free": 1847,
+                      "util": 27,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 60,
+                      "temperature": 50,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.72,
+                  "host_cpu_percent": 8.450704225352112
+                },
+                {
+                  "t": 174059.882292211,
+                  "gpu": {
+                    "0": {
+                      "used": 14066,
+                      "free": 1847,
+                      "util": 27,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 60,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.76,
+                  "host_cpu_percent": 6.4306784660767
+                },
+                {
+                  "t": 174060.41536261,
+                  "gpu": {
+                    "0": {
+                      "used": 14066,
+                      "free": 1847,
+                      "util": 29,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 50,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.83,
+                  "host_cpu_percent": 9.219858156028371
+                },
+                {
+                  "t": 174060.950761302,
+                  "gpu": {
+                    "0": {
+                      "used": 14064,
+                      "free": 1849,
+                      "util": 27,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 56,
+                      "temperature": 50,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.88,
+                  "host_cpu_percent": 11.104582843713274
+                },
+                {
+                  "t": 174061.484654856,
+                  "gpu": {
+                    "0": {
+                      "used": 14076,
+                      "free": 1837,
+                      "util": 25,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 60,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 35.99,
+                  "host_cpu_percent": 9.964622641509436
+                },
+                {
+                  "t": 174062.01861755,
+                  "gpu": {
+                    "0": {
+                      "used": 14075,
+                      "free": 1837,
+                      "util": 26,
+                      "temperature": 43,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 56,
+                      "temperature": 50,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 36.21,
+                  "host_cpu_percent": 14.479105356091814
+                },
+                {
+                  "t": 174062.551648648,
+                  "gpu": {
+                    "0": {
+                      "used": 14072,
+                      "free": 1841,
+                      "util": 27,
+                      "temperature": 44,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 57,
+                      "temperature": 50,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 36.17,
+                  "host_cpu_percent": 7.945850500294293
+                }
+              ],
+              "aggregate_tok_s": 92.0863043525242
+            }
+          }
+        }
+      ]
+    },
+    "yasakani": {
+      "model": "qwen4-yasakani",
+      "quantization": "Speed-Light v2",
+      "requested_context_tokens": 524288,
+      "api_context_tokens": 524288,
+      "configured_slots": 1,
+      "runtime": {
+        "status": "ok",
+        "version": "0.6.6",
+        "model": "qwen4-yasakani",
+        "requests_total": 0,
+        "cached_tokens_total": 0,
+        "draft_accept_rate": 0.0,
+        "max_context_tokens": 524288,
+        "thinking_budget": 0
+      },
+      "gpu_rm": {
+        "gpus": [
+          {
+            "index": 0,
+            "total_mb": 16376,
+            "used_mb": 3423,
+            "free_mb": 12490,
+            "pending_mb": 0
+          },
+          {
+            "index": 1,
+            "total_mb": 16311,
+            "used_mb": 15187,
+            "free_mb": 663,
+            "pending_mb": 0
+          }
+        ],
+        "leases": [
+          {
+            "id": "15cf0fe4b934",
+            "job": "qwen4-yasakani",
+            "priority": 20,
+            "preemptible": true,
+            "gpus": [
+              1
+            ],
+            "vram_mb": {
+              "1": 15150
+            },
+            "state": "active",
+            "adopted": false,
+            "shared": true,
+            "group": "qwen4",
+            "resident": false,
+            "releasable": false,
+            "profile": "512K/1",
+            "age_s": 71.5,
+            "draining": false
+          }
+        ],
+        "waiters": [],
+        "blocked": [],
+        "config_path": "/home/ofam-hari/workspace/local-llm/configs/gpu-rm.toml"
+      },
+      "admission_s": 74.20086699799867,
+      "gpu_before": {
+        "0": {
+          "used": 14072,
+          "free": 1841,
+          "util": 27,
+          "temperature": 43,
+          "sm_clock_mhz": 2505
+        },
+        "1": {
+          "used": 15515,
+          "free": 335,
+          "util": 58,
+          "temperature": 50,
+          "sm_clock_mhz": 2812
+        }
+      },
+      "gpu_ready": {
+        "0": {
+          "used": 3423,
+          "free": 12490,
+          "util": 4,
+          "temperature": 39,
+          "sm_clock_mhz": 210
+        },
+        "1": {
+          "used": 15187,
+          "free": 663,
+          "util": 29,
+          "temperature": 46,
+          "sm_clock_mhz": 2745
+        }
+      },
+      "warmup": {
+        "wall_s": 0.0947695930080954,
+        "api_s": 0.09469975001411512,
+        "ttft_s": 0.05543008301174268,
+        "first_answer_s": 0.05543041598866694,
+        "prompt_tokens": 84,
+        "completion_tokens": 8,
+        "reasoning_tokens": 0,
+        "answer_tokens": 8,
+        "cached_tokens": 0,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 84,
+          "prompt_ms": 35.11285001877695,
+          "prompt_per_token_ms": 0.4180101192711542,
+          "prompt_per_second": 2392.2865832616876,
+          "predicted_n": 8,
+          "predicted_ms": 38.990759989246726,
+          "predicted_per_token_ms": 4.873844998655841,
+          "predicted_per_second": 205.17681630741032,
+          "draft_n": 7,
+          "draft_n_accepted": 5,
+          "draft_mode": "dflash2",
+          "draft_passes": 2,
+          "tokens_per_pass": 4.0
+        },
+        "finish_reason": "length",
+        "saw_tool_call": false,
+        "cache_reply": null
+      },
+      "calibration": {
+        "wall_s": 0.11020310598541982,
+        "api_s": 0.11014975502621382,
+        "ttft_s": 0.0634677660127636,
+        "first_answer_s": 0.06346821101033129,
+        "prompt_tokens": 212,
+        "completion_tokens": 8,
+        "reasoning_tokens": 0,
+        "answer_tokens": 8,
+        "cached_tokens": 0,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 212,
+          "prompt_ms": 60.83982897689566,
+          "prompt_per_token_ms": 0.2869803253627154,
+          "prompt_per_second": 3484.5594335991386,
+          "predicted_n": 8,
+          "predicted_ms": 46.638987987535074,
+          "predicted_per_token_ms": 5.829873498441884,
+          "predicted_per_second": 171.5303085508226,
+          "draft_n": 10,
+          "draft_n_accepted": 4,
+          "draft_mode": "dflash2",
+          "draft_passes": 3,
+          "tokens_per_pass": 2.667
+        },
+        "finish_reason": "length",
+        "saw_tool_call": false,
+        "cache_reply": null
+      },
+      "trials": [
+        {
+          "target_tokens": 1024,
+          "run": 0,
+          "nonces": [
+            "91ccbb9c0811419d98ed5710675342bb"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 3.7763291890150867,
+              "requests": [
+                {
+                  "wall_s": 3.776261835009791,
+                  "api_s": 3.7761626449937467,
+                  "ttft_s": 0.2812057389819529,
+                  "first_answer_s": 0.2812074550020043,
+                  "prompt_tokens": 1044,
+                  "completion_tokens": 512,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 512,
+                  "cached_tokens": 0,
+                  "timings": {
+                    "cache_n": 0,
+                    "prompt_n": 1044,
+                    "prompt_ms": 279.1852510126773,
+                    "prompt_per_token_ms": 0.2674188228090779,
+                    "prompt_per_second": 3739.452554220329,
+                    "predicted_n": 512,
+                    "predicted_ms": 3494.5028410002124,
+                    "predicted_per_token_ms": 6.82520086132854,
+                    "predicted_per_second": 146.51583452524912,
+                    "draft_n": 1469,
+                    "draft_n_accepted": 298,
+                    "draft_mode": "dflash2",
+                    "draft_passes": 212,
+                    "tokens_per_pass": 2.404
+                  },
+                  "finish_reason": "length",
+                  "saw_tool_call": false,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 174137.27595944,
+                  "gpu": {
+                    "0": {
+                      "used": 3423,
+                      "free": 12490,
+                      "util": 4,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15187,
+                      "free": 663,
+                      "util": 65,
+                      "temperature": 38,
+                      "sm_clock_mhz": 2745
+                    }
+                  },
+                  "host_used_gib": 44.03,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 174137.81152342,
+                  "gpu": {
+                    "0": {
+                      "used": 3423,
+                      "free": 12490,
+                      "util": 10,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15187,
+                      "free": 663,
+                      "util": 100,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2805
+                    }
+                  },
+                  "host_used_gib": 44.02,
+                  "host_cpu_percent": 9.953161592505854
+                },
+                {
+                  "t": 174138.35724509,
+                  "gpu": {
+                    "0": {
+                      "used": 3423,
+                      "free": 12490,
+                      "util": 5,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15187,
+                      "free": 663,
+                      "util": 99,
+                      "temperature": 48,
+                      "sm_clock_mhz": 2805
+                    }
+                  },
+                  "host_used_gib": 44.01,
+                  "host_cpu_percent": 11.507479861910241
+                },
+                {
+                  "t": 174138.897751323,
+                  "gpu": {
+                    "0": {
+                      "used": 3423,
+                      "free": 12490,
+                      "util": 12,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15187,
+                      "free": 663,
+                      "util": 99,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2805
+                    }
+                  },
+                  "host_used_gib": 44.07,
+                  "host_cpu_percent": 10.737086477074865
+                },
+                {
+                  "t": 174139.453135366,
+                  "gpu": {
+                    "0": {
+                      "used": 3423,
+                      "free": 12490,
+                      "util": 12,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15187,
+                      "free": 663,
+                      "util": 100,
+                      "temperature": 49,
+                      "sm_clock_mhz": 2805
+                    }
+                  },
+                  "host_used_gib": 44.07,
+                  "host_cpu_percent": 13.276836158192095
+                },
+                {
+                  "t": 174140.003414764,
+                  "gpu": {
+                    "0": {
+                      "used": 3424,
+                      "free": 12489,
+                      "util": 7,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15187,
+                      "free": 663,
+                      "util": 100,
+                      "temperature": 50,
+                      "sm_clock_mhz": 2805
+                    }
+                  },
+                  "host_used_gib": 43.99,
+                  "host_cpu_percent": 15.03416856492027
+                },
+                {
+                  "t": 174140.558016271,
+                  "gpu": {
+                    "0": {
+                      "used": 3424,
+                      "free": 12489,
+                      "util": 31,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15187,
+                      "free": 663,
+                      "util": 100,
+                      "temperature": 50,
+                      "sm_clock_mhz": 2805
+                    }
+                  },
+                  "host_used_gib": 43.98,
+                  "host_cpu_percent": 12.535290796160359
+                }
+              ],
+              "aggregate_tok_s": 135.58140044817858
+            }
+          }
+        },
+        {
+          "target_tokens": 1024,
+          "run": 1,
+          "nonces": [
+            "02e83563105d4ddfbd993069af0330ba"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 3.583632925990969,
+              "requests": [
+                {
+                  "wall_s": 3.583592540002428,
+                  "api_s": 3.5834994180186186,
+                  "ttft_s": 0.28009982701041736,
+                  "first_answer_s": 0.2801001740153879,
+                  "prompt_tokens": 1043,
+                  "completion_tokens": 512,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 512,
+                  "cached_tokens": 0,
+                  "timings": {
+                    "cache_n": 0,
+                    "prompt_n": 1043,
+                    "prompt_ms": 277.92151799076237,
+                    "prompt_per_token_ms": 0.2664635838837607,
+                    "prompt_per_second": 3752.8580281958143,
+                    "predicted_n": 512,
+                    "predicted_ms": 3303.3194899908267,
+                    "predicted_per_token_ms": 6.451795878888333,
+                    "predicted_per_second": 154.99560413437993,
+                    "draft_n": 1397,
+                    "draft_n_accepted": 310,
+                    "draft_mode": "dflash2",
+                    "draft_passes": 201,
+                    "tokens_per_pass": 2.547
+                  },
+                  "finish_reason": "length",
+                  "saw_tool_call": false,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 174141.053559001,
+                  "gpu": {
+                    "0": {
+                      "used": 3424,
+                      "free": 12489,
+                      "util": 31,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15187,
+                      "free": 663,
+                      "util": 100,
+                      "temperature": 50,
+                      "sm_clock_mhz": 2805
+                    }
+                  },
+                  "host_used_gib": 44.03,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 174141.612687389,
+                  "gpu": {
+                    "0": {
+                      "used": 3423,
+                      "free": 12490,
+                      "util": 24,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15187,
+                      "free": 663,
+                      "util": 100,
+                      "temperature": 51,
+                      "sm_clock_mhz": 2790
+                    }
+                  },
+                  "host_used_gib": 43.99,
+                  "host_cpu_percent": 9.304932735426007
+                },
+                {
+                  "t": 174142.155242974,
+                  "gpu": {
+                    "0": {
+                      "used": 3423,
+                      "free": 12490,
+                      "util": 5,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15187,
+                      "free": 663,
+                      "util": 99,
+                      "temperature": 51,
+                      "sm_clock_mhz": 2797
+                    }
+                  },
+                  "host_used_gib": 44.04,
+                  "host_cpu_percent": 10.859465737514517
+                },
+                {
+                  "t": 174142.70231953,
+                  "gpu": {
+                    "0": {
+                      "used": 3423,
+                      "free": 12490,
+                      "util": 12,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15187,
+                      "free": 663,
+                      "util": 100,
+                      "temperature": 51,
+                      "sm_clock_mhz": 2797
+                    }
+                  },
+                  "host_used_gib": 44.02,
+                  "host_cpu_percent": 8.610792192881744
+                },
+                {
+                  "t": 174143.243207092,
+                  "gpu": {
+                    "0": {
+                      "used": 3423,
+                      "free": 12490,
+                      "util": 5,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15187,
+                      "free": 663,
+                      "util": 100,
+                      "temperature": 51,
+                      "sm_clock_mhz": 2797
+                    }
+                  },
+                  "host_used_gib": 44.06,
+                  "host_cpu_percent": 7.7056778679026605
+                },
+                {
+                  "t": 174143.788885901,
+                  "gpu": {
+                    "0": {
+                      "used": 3424,
+                      "free": 12489,
+                      "util": 25,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15189,
+                      "free": 661,
+                      "util": 100,
+                      "temperature": 51,
+                      "sm_clock_mhz": 2797
+                    }
+                  },
+                  "host_used_gib": 44.06,
+                  "host_cpu_percent": 9.106628242074933
+                },
+                {
+                  "t": 174144.330041493,
+                  "gpu": {
+                    "0": {
+                      "used": 3424,
+                      "free": 12489,
+                      "util": 33,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15189,
+                      "free": 661,
+                      "util": 100,
+                      "temperature": 51,
+                      "sm_clock_mhz": 2797
+                    }
+                  },
+                  "host_used_gib": 44.1,
+                  "host_cpu_percent": 7.3794305636257995
+                }
+              ],
+              "aggregate_tok_s": 142.8717758134836
+            }
+          }
+        },
+        {
+          "target_tokens": 1024,
+          "run": 2,
+          "nonces": [
+            "d3ceac3ce4484f9daea7e16f87bfe774"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 2.752625678986078,
+              "requests": [
+                {
+                  "wall_s": 2.752591559983557,
+                  "api_s": 2.7525072430144064,
+                  "ttft_s": 0.2796024029958062,
+                  "first_answer_s": 0.2796026740106754,
+                  "prompt_tokens": 1041,
+                  "completion_tokens": 384,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 384,
+                  "cached_tokens": 0,
+                  "timings": {
+                    "cache_n": 0,
+                    "prompt_n": 1041,
+                    "prompt_ms": 277.8482850117143,
+                    "prompt_per_token_ms": 0.2669051729219158,
+                    "prompt_per_second": 3746.6490029121846,
+                    "predicted_n": 384,
+                    "predicted_ms": 2472.660368977813,
+                    "predicted_per_token_ms": 6.439219710879722,
+                    "predicted_per_second": 155.29831950141374,
+                    "draft_n": 1057,
+                    "draft_n_accepted": 232,
+                    "draft_mode": "dflash2",
+                    "draft_passes": 151,
+                    "tokens_per_pass": 2.543
+                  },
+                  "finish_reason": "stop",
+                  "saw_tool_call": false,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 174144.638326243,
+                  "gpu": {
+                    "0": {
+                      "used": 3424,
+                      "free": 12489,
+                      "util": 33,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15189,
+                      "free": 661,
+                      "util": 100,
+                      "temperature": 52,
+                      "sm_clock_mhz": 2797
+                    }
+                  },
+                  "host_used_gib": 44.11,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 174145.174135134,
+                  "gpu": {
+                    "0": {
+                      "used": 3424,
+                      "free": 12489,
+                      "util": 33,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15189,
+                      "free": 661,
+                      "util": 100,
+                      "temperature": 52,
+                      "sm_clock_mhz": 2782
+                    }
+                  },
+                  "host_used_gib": 44.22,
+                  "host_cpu_percent": 9.20821114369501
+                },
+                {
+                  "t": 174145.725561365,
+                  "gpu": {
+                    "0": {
+                      "used": 3424,
+                      "free": 12489,
+                      "util": 14,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15189,
+                      "free": 661,
+                      "util": 100,
+                      "temperature": 52,
+                      "sm_clock_mhz": 2797
+                    }
+                  },
+                  "host_used_gib": 44.1,
+                  "host_cpu_percent": 8.499714774671997
+                },
+                {
+                  "t": 174146.264302667,
+                  "gpu": {
+                    "0": {
+                      "used": 3424,
+                      "free": 12489,
+                      "util": 14,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15189,
+                      "free": 661,
+                      "util": 100,
+                      "temperature": 52,
+                      "sm_clock_mhz": 2797
+                    }
+                  },
+                  "host_used_gib": 44.08,
+                  "host_cpu_percent": 6.99708454810496
+                },
+                {
+                  "t": 174146.810061434,
+                  "gpu": {
+                    "0": {
+                      "used": 3424,
+                      "free": 12489,
+                      "util": 22,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15189,
+                      "free": 661,
+                      "util": 100,
+                      "temperature": 52,
+                      "sm_clock_mhz": 2797
+                    }
+                  },
+                  "host_used_gib": 44.08,
+                  "host_cpu_percent": 8.453133985048877
+                },
+                {
+                  "t": 174147.350596802,
+                  "gpu": {
+                    "0": {
+                      "used": 3424,
+                      "free": 12489,
+                      "util": 19,
+                      "temperature": 39,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15189,
+                      "free": 661,
+                      "util": 100,
+                      "temperature": 53,
+                      "sm_clock_mhz": 2797
+                    }
+                  },
+                  "host_used_gib": 44.05,
+                  "host_cpu_percent": 8.260616637579988
+                }
+              ],
+              "aggregate_tok_s": 139.5031670784403
+            }
+          }
+        }
+      ]
+    }
+  }
+}

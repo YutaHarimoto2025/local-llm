@@ -1,0 +1,3142 @@
+{
+  "meta": {
+    "timestamp": "2026-12-07T17:54:33+09:00",
+    "tasks": [
+      "vram_config",
+      "bugfix_scheduler",
+      "investigation_config",
+      "docs_generation"
+    ],
+    "timeout_s": 300.0,
+    "runs_per_task": 1
+  },
+  "results": [
+    {
+      "backend": "lmstudio",
+      "model": "qwen4-35b-a3b",
+      "variant": "off",
+      "task": "vram_config",
+      "session_id": "ses_db049bfabffeStRnABddK9ffpe",
+      "ok": true,
+      "checks": {
+        "ratio_ok": true,
+        "tests_ok": true
+      },
+      "ratio_ok": true,
+      "tests_ok": true,
+      "timed_out": false,
+      "seconds": 24.35,
+      "tokens": {
+        "input": 69010,
+        "output": 218,
+        "reasoning": 0,
+        "cache_read": 0,
+        "assistant_messages": 4,
+        "tool_calls": 0
+      },
+      "stdout_tail": "\"prt_24fb69a2d0012UYkbTEky50BwC\",\"sessionID\":\"ses_db049bfabffeStRnABddK9ffpe\",\"messageID\":\"msg_24fb6959a001JoCAFPgdvGVi2Q\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"ac8c1588fd14ba4ad7f5c9c84091805a31d71859\",\"cost\":0,\"tokens\":{\"input\":18048,\"output\":48,\"reasoning\":0,\"cache\":{\"read\":0,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633697495,\"sessionID\":\"ses_db049bfabffeStRnABddK9ffpe\",\"part\":{\"id\":\"prt_24fb69cd7001XOu6fZgIBVKyQO\",\"sessionID\":\"ses_db049bfabffeStRnABddK9ffpe\",\"messageID\":\"msg_24fb69a3c001MjUOb8uLBDujbj\",\"type\":\"step-start\",\"snapshot\":\"ac8c1588fd14ba4ad7f5c9c84091805a31d71859\"}}\n{\"type\":\"text\",\"timestamp\":1796633697544,\"sessionID\":\"ses_db049bfabffeStRnABddK9ffpe\",\"part\":{\"id\":\"prt_24fb69cda0018EUpx73yaCMxJx\",\"sessionID\":\"ses_db049bfabffeStRnABddK9ffpe\",\"messageID\":\"msg_24fb69a3c001MjUOb8uLBDujbj\",\"type\":\"text\",\"text\":\"完了。\\n\\n- configs/model.toml の ratio を \\\"0.40/0.60\\\" に変更した。\\n- pytest は 1 passed で成功した。\",\"time\":{\"start\":1796633697498,\"end\":1796633697544}}}\n",
+      "stderr_tail": "",
+      "answer": "完了。\n\n- configs/model.toml の ratio を \"0.40/0.60\" に変更した。\n- pytest は 1 passed で成功した。",
+      "reasoning_chars": 0,
+      "report": {
+        "backend": "lmstudio",
+        "model": "qwen4-35b-a3b",
+        "effort": "off",
+        "trace_id": "ses_db049bfabffeStRnABddK9ffpe",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.0,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 0,
+        "progress_events": 0,
+        "tokens_since_last_progress": 0,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 0,
+            "answer_word_tokens": 29,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "lmstudio",
+      "model": "qwen4-35b-a3b",
+      "variant": "off",
+      "task": "bugfix_scheduler",
+      "session_id": "ses_db049608fffe0NV7yyrWzbEeoD",
+      "ok": true,
+      "checks": {
+        "tests_ok": true,
+        "tests_unchanged": true
+      },
+      "ratio_ok": false,
+      "tests_ok": true,
+      "timed_out": false,
+      "seconds": 8.25,
+      "tokens": {
+        "input": 69825,
+        "output": 291,
+        "reasoning": 0,
+        "cache_read": 0,
+        "assistant_messages": 4,
+        "tool_calls": 0
+      },
+      "stdout_tail": "\":\"ses_db049608fffe0NV7yyrWzbEeoD\",\"messageID\":\"msg_24fb6b548001bGQfcXWx1piTxU\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"88a633e38e793f47c4e25ea75f3c0243f5bf9e04\",\"cost\":0,\"tokens\":{\"input\":18315,\"output\":57,\"reasoning\":0,\"cache\":{\"read\":0,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633705603,\"sessionID\":\"ses_db049608fffe0NV7yyrWzbEeoD\",\"part\":{\"id\":\"prt_24fb6bc83001P8EAj9jgirBlhu\",\"sessionID\":\"ses_db049608fffe0NV7yyrWzbEeoD\",\"messageID\":\"msg_24fb6b9e4001gapxcHdbvm63xl\",\"type\":\"step-start\",\"snapshot\":\"88a633e38e793f47c4e25ea75f3c0243f5bf9e04\"}}\n{\"type\":\"text\",\"timestamp\":1796633705955,\"sessionID\":\"ses_db049608fffe0NV7yyrWzbEeoD\",\"part\":{\"id\":\"prt_24fb6bc85001y58ERAfIbyl96G\",\"sessionID\":\"ses_db049608fffe0NV7yyrWzbEeoD\",\"messageID\":\"msg_24fb6b9e4001gapxcHdbvm63xl\",\"type\":\"text\",\"text\":\"修正完了。バグは scheduler.py の `allocate` で、ループが `range(1, slots)` になっていたためスロット0を常にスキップしていました。`range(slots)` に変更し、全テストがパスしました（3 passed）。\",\"time\":{\"start\":1796633705605,\"end\":1796633705955}}}\n",
+      "stderr_tail": "",
+      "answer": "修正完了。バグは scheduler.py の `allocate` で、ループが `range(1, slots)` になっていたためスロット0を常にスキップしていました。`range(slots)` に変更し、全テストがパスしました（3 passed）。",
+      "reasoning_chars": 0,
+      "report": {
+        "backend": "lmstudio",
+        "model": "qwen4-35b-a3b",
+        "effort": "off",
+        "trace_id": "ses_db049608fffe0NV7yyrWzbEeoD",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.0,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 0,
+        "progress_events": 0,
+        "tokens_since_last_progress": 0,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 0,
+            "answer_word_tokens": 37,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "lmstudio",
+      "model": "qwen4-35b-a3b",
+      "variant": "off",
+      "task": "investigation_config",
+      "session_id": "ses_db0494022ffee6k22lbeINVg3L",
+      "ok": true,
+      "checks": {
+        "answer_ok": true
+      },
+      "ratio_ok": false,
+      "tests_ok": false,
+      "timed_out": false,
+      "seconds": 6.71,
+      "tokens": {
+        "input": 51019,
+        "output": 253,
+        "reasoning": 0,
+        "cache_read": 0,
+        "assistant_messages": 3,
+        "tool_calls": 0
+      },
+      "stdout_tail": "sg_24fb6c97a001J4oTvd6f808VgP\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"9e8d1436114f543e37d6fa50f88d882a773c8f5c\",\"cost\":0,\"tokens\":{\"input\":18001,\"output\":90,\"reasoning\":0,\"cache\":{\"read\":0,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633712116,\"sessionID\":\"ses_db0494022ffee6k22lbeINVg3L\",\"part\":{\"id\":\"prt_24fb6d5f4001UuRbU5bie4mwSz\",\"sessionID\":\"ses_db0494022ffee6k22lbeINVg3L\",\"messageID\":\"msg_24fb6d36d001Gwg3YpUiFyUVmT\",\"type\":\"step-start\",\"snapshot\":\"9e8d1436114f543e37d6fa50f88d882a773c8f5c\"}}\n{\"type\":\"text\",\"timestamp\":1796633712816,\"sessionID\":\"ses_db0494022ffee6k22lbeINVg3L\",\"part\":{\"id\":\"prt_24fb6d5f6001qBnYkUJYUEfvKz\",\"sessionID\":\"ses_db0494022ffee6k22lbeINVg3L\",\"messageID\":\"msg_24fb6d36d001Gwg3YpUiFyUVmT\",\"type\":\"text\",\"text\":\"完了。`client.request_timeout` は configs/base.toml で 60.0 に設定されているが、configs/overrides.toml が 240.0 で上書きするため、実効値は 240.0。回答を /tmp/local-llm-agent-qi_ksim5/sandbox/ANSWER.txt に1行書き込んだ。\",\"time\":{\"start\":1796633712118,\"end\":1796633712816}}}\n",
+      "stderr_tail": "",
+      "answer": "overrides.toml sets client.request_timeout to 240.0, overriding base.toml's 60.0.\n\n完了。`client.request_timeout` は configs/base.toml で 60.0 に設定されているが、configs/overrides.toml が 240.0 で上書きするため、実効値は 240.0。回答を /tmp/local-llm-agent-qi_ksim5/sandbox/ANSWER.txt に1行書き込んだ。",
+      "reasoning_chars": 0,
+      "report": {
+        "backend": "lmstudio",
+        "model": "qwen4-35b-a3b",
+        "effort": "off",
+        "trace_id": "ses_db0494022ffee6k22lbeINVg3L",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.0,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 0,
+        "progress_events": 0,
+        "tokens_since_last_progress": 0,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 0,
+            "answer_word_tokens": 74,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "lmstudio",
+      "model": "qwen4-35b-a3b",
+      "variant": "off",
+      "task": "docs_generation",
+      "session_id": "ses_db04925dcffedZvZpEnAqV49ej",
+      "ok": true,
+      "checks": {
+        "docs_ok": true,
+        "defaults_ok": true
+      },
+      "ratio_ok": false,
+      "tests_ok": false,
+      "timed_out": false,
+      "seconds": 6.89,
+      "tokens": {
+        "input": 51178,
+        "output": 261,
+        "reasoning": 0,
+        "cache_read": 0,
+        "assistant_messages": 3,
+        "tool_calls": 0
+      },
+      "stdout_tail": "\"reason\":\"tool-calls\",\"snapshot\":\"723004baa0ec2b4840c89de36e849a8014d13cb1\",\"cost\":0,\"tokens\":{\"input\":18044,\"output\":162,\"reasoning\":0,\"cache\":{\"read\":0,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633719309,\"sessionID\":\"ses_db04925dcffedZvZpEnAqV49ej\",\"part\":{\"id\":\"prt_24fb6f20d001JXAdwZm2VB3t42\",\"sessionID\":\"ses_db04925dcffedZvZpEnAqV49ej\",\"messageID\":\"msg_24fb6ef69001CvuyI0m01oIRJV\",\"type\":\"step-start\",\"snapshot\":\"723004baa0ec2b4840c89de36e849a8014d13cb1\"}}\n{\"type\":\"text\",\"timestamp\":1796633719712,\"sessionID\":\"ses_db04925dcffedZvZpEnAqV49ej\",\"part\":{\"id\":\"prt_24fb6f20e0011Knou4rbgao4zR\",\"sessionID\":\"ses_db04925dcffedZvZpEnAqV49ej\",\"messageID\":\"msg_24fb6ef69001CvuyI0m01oIRJV\",\"type\":\"text\",\"text\":\"Created docs/cli.md with all four options (`--input`, `--output`, `--workers`, `--dry-run`) in the requested table format, plus one usage example. The defaults match argparse: `data.csv`, `report.html`, `4`, and off for the flag.\",\"time\":{\"start\":1796633719310,\"end\":1796633719712}}}\n",
+      "stderr_tail": "",
+      "answer": "Created docs/cli.md with all four options (`--input`, `--output`, `--workers`, `--dry-run`) in the requested table format, plus one usage example. The defaults match argparse: `data.csv`, `report.html`, `4`, and off for the flag.",
+      "reasoning_chars": 0,
+      "report": {
+        "backend": "lmstudio",
+        "model": "qwen4-35b-a3b",
+        "effort": "off",
+        "trace_id": "ses_db04925dcffedZvZpEnAqV49ej",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.0,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 0,
+        "progress_events": 0,
+        "tokens_since_last_progress": 0,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 0,
+            "answer_word_tokens": 75,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "lmstudio",
+      "model": "qwen4-35b-a3b",
+      "variant": "high",
+      "task": "vram_config",
+      "session_id": "ses_db0490afaffeaS4cM4qUsiSbKj",
+      "ok": true,
+      "checks": {
+        "ratio_ok": true,
+        "tests_ok": true
+      },
+      "ratio_ok": true,
+      "tests_ok": true,
+      "timed_out": false,
+      "seconds": 16.83,
+      "tokens": {
+        "input": 88571,
+        "output": 357,
+        "reasoning": 201,
+        "cache_read": 0,
+        "assistant_messages": 5,
+        "tool_calls": 0
+      },
+      "stdout_tail": "4cM4qUsiSbKj\",\"messageID\":\"msg_24fb72a05001ktfOfT6jq1z1go\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"23b98603f25b70eaf0452347012426e7392d2acc\",\"cost\":0,\"tokens\":{\"input\":18570,\"output\":59,\"reasoning\":0,\"cache\":{\"read\":0,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633735611,\"sessionID\":\"ses_db0490afaffeaS4cM4qUsiSbKj\",\"part\":{\"id\":\"prt_24fb731bb001m0t7WP16QE2u8R\",\"sessionID\":\"ses_db0490afaffeaS4cM4qUsiSbKj\",\"messageID\":\"msg_24fb72f17001A5fKThWa6NEywc\",\"type\":\"step-start\",\"snapshot\":\"23b98603f25b70eaf0452347012426e7392d2acc\"}}\n{\"type\":\"text\",\"timestamp\":1796633736508,\"sessionID\":\"ses_db0490afaffeaS4cM4qUsiSbKj\",\"part\":{\"id\":\"prt_24fb731bf002T3tMxuJeaDuUDC\",\"sessionID\":\"ses_db0490afaffeaS4cM4qUsiSbKj\",\"messageID\":\"msg_24fb72f17001A5fKThWa6NEywc\",\"type\":\"text\",\"text\":\"完了。\\n\\n- configs/model.toml の ratio を `\\\"0.38/0.62\\\"` → `\\\"0.40/0.60\\\"` に変更（sandbox 内のこのファイルのみ編集）\\n- `python3 -m pytest -q` の結果: **1 passed in 0.00s**\",\"time\":{\"start\":1796633735615,\"end\":1796633736508}}}\n",
+      "stderr_tail": "",
+      "answer": "完了。\n\n- configs/model.toml の ratio を `\"0.38/0.62\"` → `\"0.40/0.60\"` に変更（sandbox 内のこのファイルのみ編集）\n- `python3 -m pytest -q` の結果: **1 passed in 0.00s**",
+      "reasoning_chars": 675,
+      "report": {
+        "backend": "lmstudio",
+        "model": "qwen4-35b-a3b",
+        "effort": "high",
+        "trace_id": "ses_db0490afaffeaS4cM4qUsiSbKj",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": true,
+        "loop_score": 0.217,
+        "loop_types": [
+          "intent",
+          "lexical",
+          "semantic"
+        ],
+        "loop_onset_token": 59,
+        "tokens_after_loop_onset": 123,
+        "estimated_redundant_tokens": 49,
+        "estimated_redundant_token_ratio": 0.269,
+        "lexical_repetition": {
+          "3gram": 0.3389,
+          "5gram": 0.2753,
+          "8gram": 0.2171,
+          "16gram": 0.1737
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.2171,
+            "last": 0.2171
+          },
+          "512": {
+            "max": 0.2171,
+            "last": 0.2171
+          },
+          "1024": {
+            "max": 0.2171,
+            "last": 0.2171
+          },
+          "2048": {
+            "max": 0.2171,
+            "last": 0.2171
+          }
+        },
+        "unique_token_ratio": 0.3626,
+        "repetition_trend": -0.2857,
+        "longest_repeat": {
+          "length": 44,
+          "start": 59,
+          "end": 103,
+          "related_start": 0,
+          "related_end": 44
+        },
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.091,
+        "semantic_novelty": 0.909,
+        "repeated_claims": [
+          {
+            "claim": "agent allocation configs exactly kqyhap26 llm local model modify only pytest ratio report results run sandbox tmp toml user within work",
+            "count": 2,
+            "first_token": 0,
+            "last_token": 108
+          }
+        ],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 182,
+        "progress_events": 4,
+        "tokens_since_last_progress": 8,
+        "stalls": [],
+        "findings": [
+          {
+            "type": "lexical",
+            "start": 59,
+            "end": 103,
+            "confidence": 0.99,
+            "reason": "44 tokens repeated from earlier reasoning",
+            "related_start": 0,
+            "related_end": 44,
+            "evidence": {
+              "length": 44
+            }
+          },
+          {
+            "type": "intent",
+            "start": 59,
+            "end": 108,
+            "confidence": 0.95,
+            "reason": "user intent re-interpreted without new information",
+            "related_start": 0,
+            "related_end": 50,
+            "evidence": {
+              "similarity": 1.0
+            }
+          },
+          {
+            "type": "semantic",
+            "start": 59,
+            "end": 108,
+            "confidence": 1.0,
+            "reason": "paraphrases earlier reasoning at token 0",
+            "related_start": 0,
+            "related_end": 50,
+            "evidence": {
+              "similarity": 1.0
+            }
+          }
+        ],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 182,
+            "answer_word_tokens": 60,
+            "findings": 3,
+            "loop_types": [
+              "intent",
+              "lexical",
+              "semantic"
+            ],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "lmstudio",
+      "model": "qwen4-35b-a3b",
+      "variant": "high",
+      "task": "bugfix_scheduler",
+      "session_id": "ses_db048c8b6ffelRCYYhVybNGVcN",
+      "ok": true,
+      "checks": {
+        "tests_ok": true,
+        "tests_unchanged": true
+      },
+      "ratio_ok": false,
+      "tests_ok": true,
+      "timed_out": false,
+      "seconds": 11.28,
+      "tokens": {
+        "input": 88967,
+        "output": 362,
+        "reasoning": 97,
+        "cache_read": 0,
+        "assistant_messages": 5,
+        "tool_calls": 0
+      },
+      "stdout_tail": "GVcN\",\"messageID\":\"msg_24fb753f8001qVfXbJKbOU7t22\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"0a6d4e4833958659613155598542334a5f8da46e\",\"cost\":0,\"tokens\":{\"input\":18670,\"output\":58,\"reasoning\":0,\"cache\":{\"read\":0,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633746284,\"sessionID\":\"ses_db048c8b6ffelRCYYhVybNGVcN\",\"part\":{\"id\":\"prt_24fb75b6c001s2SiRzeczx5dQ8\",\"sessionID\":\"ses_db048c8b6ffelRCYYhVybNGVcN\",\"messageID\":\"msg_24fb758f6001YGFpE8uZwHULpC\",\"type\":\"step-start\",\"snapshot\":\"0a6d4e4833958659613155598542334a5f8da46e\"}}\n{\"type\":\"text\",\"timestamp\":1796633747937,\"sessionID\":\"ses_db048c8b6ffelRCYYhVybNGVcN\",\"part\":{\"id\":\"prt_24fb75f56001V98Zso6tv9eg3m\",\"sessionID\":\"ses_db048c8b6ffelRCYYhVybNGVcN\",\"messageID\":\"msg_24fb758f6001YGFpE8uZwHULpC\",\"type\":\"text\",\"text\":\"修正完了。バグは scheduler.py の `allocate` で、ループが `range(1, slots)` となっており、docstring が約束する範囲 `[0, slots)` の先頭スロット 0 を常にスキップしていました。`range(slots)` に変更し、テスト3件すべてがパスしました。\",\"time\":{\"start\":1796633747286,\"end\":1796633747937}}}\n",
+      "stderr_tail": "",
+      "answer": "修正完了。バグは scheduler.py の `allocate` で、ループが `range(1, slots)` となっており、docstring が約束する範囲 `[0, slots)` の先頭スロット 0 を常にスキップしていました。`range(slots)` に変更し、テスト3件すべてがパスしました。",
+      "reasoning_chars": 337,
+      "report": {
+        "backend": "lmstudio",
+        "model": "qwen4-35b-a3b",
+        "effort": "high",
+        "trace_id": "ses_db048c8b6ffelRCYYhVybNGVcN",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": true,
+        "loop_score": 0.08,
+        "loop_types": [
+          "semantic"
+        ],
+        "loop_onset_token": 86,
+        "tokens_after_loop_onset": 7,
+        "estimated_redundant_tokens": 7,
+        "estimated_redundant_token_ratio": 0.075,
+        "lexical_repetition": {
+          "3gram": 0.0989,
+          "5gram": 0.0337,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.5591,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.143,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 93,
+        "progress_events": 2,
+        "tokens_since_last_progress": 64,
+        "stalls": [],
+        "findings": [
+          {
+            "type": "semantic",
+            "start": 86,
+            "end": 93,
+            "confidence": 1.0,
+            "reason": "paraphrases earlier reasoning at token 19",
+            "related_start": 19,
+            "related_end": 27,
+            "evidence": {
+              "similarity": 1.0
+            }
+          }
+        ],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 93,
+            "answer_word_tokens": 46,
+            "findings": 1,
+            "loop_types": [
+              "semantic"
+            ],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "lmstudio",
+      "model": "qwen4-35b-a3b",
+      "variant": "high",
+      "task": "investigation_config",
+      "session_id": "ses_db0489c16ffe1fJ6y6PmCOvdQt",
+      "ok": true,
+      "checks": {
+        "answer_ok": true
+      },
+      "ratio_ok": false,
+      "tests_ok": false,
+      "timed_out": false,
+      "seconds": 9.53,
+      "tokens": {
+        "input": 51288,
+        "output": 257,
+        "reasoning": 148,
+        "cache_read": 0,
+        "assistant_messages": 3,
+        "tool_calls": 0
+      },
+      "stdout_tail": "-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"e3ee5c4f571613c593df83a31b612df79287ae06\",\"cost\":0,\"tokens\":{\"input\":18097,\"output\":65,\"reasoning\":102,\"cache\":{\"read\":0,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633756063,\"sessionID\":\"ses_db0489c16ffe1fJ6y6PmCOvdQt\",\"part\":{\"id\":\"prt_24fb7819f0018cYlrFyhXtoD6q\",\"sessionID\":\"ses_db0489c16ffe1fJ6y6PmCOvdQt\",\"messageID\":\"msg_24fb77ee10011RVufbgjUYVCm7\",\"type\":\"step-start\",\"snapshot\":\"e3ee5c4f571613c593df83a31b612df79287ae06\"}}\n{\"type\":\"text\",\"timestamp\":1796633757628,\"sessionID\":\"ses_db0489c16ffe1fJ6y6PmCOvdQt\",\"part\":{\"id\":\"prt_24fb783a0002I6gcsTzzfN9Vbj\",\"sessionID\":\"ses_db0489c16ffe1fJ6y6PmCOvdQt\",\"messageID\":\"msg_24fb77ee10011RVufbgjUYVCm7\",\"type\":\"text\",\"text\":\"完了。`configs/base.toml` は `client.request_timeout = 60.0` を設定するが、`configs/overrides.toml` が同じキーを `240.0` で上書きするため、実効値は 240.0。回答行 `configs/overrides.toml=240.0` を /tmp/local-llm-agent-7ma5hgte/sandbox/ANSWER.txt に1行だけ書いた。\",\"time\":{\"start\":1796633756576,\"end\":1796633757628}}}\n",
+      "stderr_tail": "",
+      "answer": "完了。`configs/base.toml` は `client.request_timeout = 60.0` を設定するが、`configs/overrides.toml` が同じキーを `240.0` で上書きするため、実効値は 240.0。回答行 `configs/overrides.toml=240.0` を /tmp/local-llm-agent-7ma5hgte/sandbox/ANSWER.txt に1行だけ書いた。",
+      "reasoning_chars": 570,
+      "report": {
+        "backend": "lmstudio",
+        "model": "qwen4-35b-a3b",
+        "effort": "high",
+        "trace_id": "ses_db0489c16ffe1fJ6y6PmCOvdQt",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": true,
+        "loop_score": 0.136,
+        "loop_types": [
+          "semantic"
+        ],
+        "loop_onset_token": 113,
+        "tokens_after_loop_onset": 25,
+        "estimated_redundant_tokens": 25,
+        "estimated_redundant_token_ratio": 0.181,
+        "lexical_repetition": {
+          "3gram": 0.2426,
+          "5gram": 0.1343,
+          "8gram": 0.084,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.084,
+            "last": 0.084
+          },
+          "512": {
+            "max": 0.084,
+            "last": 0.084
+          },
+          "1024": {
+            "max": 0.084,
+            "last": 0.084
+          },
+          "2048": {
+            "max": 0.084,
+            "last": 0.084
+          }
+        },
+        "unique_token_ratio": 0.413,
+        "repetition_trend": 0.0,
+        "longest_repeat": {
+          "length": 15,
+          "start": 123,
+          "end": 138,
+          "related_start": 20,
+          "related_end": 35
+        },
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.111,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 138,
+        "progress_events": 5,
+        "tokens_since_last_progress": 38,
+        "stalls": [],
+        "findings": [
+          {
+            "type": "semantic",
+            "start": 113,
+            "end": 138,
+            "confidence": 0.876,
+            "reason": "paraphrases earlier reasoning at token 12",
+            "related_start": 12,
+            "related_end": 35,
+            "evidence": {
+              "similarity": 0.876
+            }
+          }
+        ],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 138,
+            "answer_word_tokens": 72,
+            "findings": 1,
+            "loop_types": [
+              "semantic"
+            ],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "lmstudio",
+      "model": "qwen4-35b-a3b",
+      "variant": "high",
+      "task": "docs_generation",
+      "session_id": "ses_db04876e4ffec5VO7Fc4ifY0Z5",
+      "ok": true,
+      "checks": {
+        "docs_ok": true,
+        "defaults_ok": true
+      },
+      "ratio_ok": false,
+      "tests_ok": false,
+      "timed_out": false,
+      "seconds": 28.06,
+      "tokens": {
+        "input": 52489,
+        "output": 337,
+        "reasoning": 1247,
+        "cache_read": 0,
+        "assistant_messages": 3,
+        "tool_calls": 0
+      },
+      "stdout_tail": "lls\",\"snapshot\":\"9ae29a50ebb59384cbebe443b4ec5f542c3cbaaa\",\"cost\":0,\"tokens\":{\"input\":18094,\"output\":204,\"reasoning\":1173,\"cache\":{\"read\":0,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633784455,\"sessionID\":\"ses_db04876e4ffec5VO7Fc4ifY0Z5\",\"part\":{\"id\":\"prt_24fb7f0870019jrVsHr0TPY2J6\",\"sessionID\":\"ses_db04876e4ffec5VO7Fc4ifY0Z5\",\"messageID\":\"msg_24fb7ebfa001yKtPCjaPl1zWG6\",\"type\":\"step-start\",\"snapshot\":\"9ae29a50ebb59384cbebe443b4ec5f542c3cbaaa\"}}\n{\"type\":\"text\",\"timestamp\":1796633785695,\"sessionID\":\"ses_db04876e4ffec5VO7Fc4ifY0Z5\",\"part\":{\"id\":\"prt_24fb7f08b002ahbbismtwYOozm\",\"sessionID\":\"ses_db04876e4ffec5VO7Fc4ifY0Z5\",\"messageID\":\"msg_24fb7ebfa001yKtPCjaPl1zWG6\",\"type\":\"text\",\"text\":\"作成しました。\\n\\n/tmp/local-llm-agent-acmwo3au/sandbox/docs/cli.md (+17, -0)\\n\\ntool/cli.py の `build_parser` に定義された4つのオプション（`--input`, `--output`, `--workers`, `--dry-run`）を、Option / Default / Description の表にまとめ、prog 名 `report-tool` を使った使用例を1つ添えました。\",\"time\":{\"start\":1796633784459,\"end\":1796633785695}}}\n",
+      "stderr_tail": "",
+      "answer": "作成しました。\n\n/tmp/local-llm-agent-acmwo3au/sandbox/docs/cli.md (+17, -0)\n\ntool/cli.py の `build_parser` に定義された4つのオプション（`--input`, `--output`, `--workers`, `--dry-run`）を、Option / Default / Description の表にまとめ、prog 名 `report-tool` を使った使用例を1つ添えました。",
+      "reasoning_chars": 5428,
+      "report": {
+        "backend": "lmstudio",
+        "model": "qwen4-35b-a3b",
+        "effort": "high",
+        "trace_id": "ses_db04876e4ffec5VO7Fc4ifY0Z5",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": true,
+        "loop_score": 0.191,
+        "loop_types": [
+          "intent",
+          "lexical",
+          "semantic",
+          "sentence"
+        ],
+        "loop_onset_token": 55,
+        "tokens_after_loop_onset": 1264,
+        "estimated_redundant_tokens": 177,
+        "estimated_redundant_token_ratio": 0.134,
+        "lexical_repetition": {
+          "3gram": 0.2923,
+          "5gram": 0.1437,
+          "8gram": 0.0854,
+          "16gram": 0.0383
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.2169,
+            "last": 0.0442
+          },
+          "512": {
+            "max": 0.1327,
+            "last": 0.0257
+          },
+          "1024": {
+            "max": 0.0698,
+            "last": 0.0433
+          },
+          "2048": {
+            "max": 0.0854,
+            "last": 0.0854
+          }
+        },
+        "unique_token_ratio": 0.1964,
+        "repetition_trend": -0.0829,
+        "longest_repeat": {
+          "length": 48,
+          "start": 55,
+          "end": 103,
+          "related_start": 0,
+          "related_end": 48
+        },
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.055,
+        "semantic_novelty": 0.989,
+        "repeated_claims": [
+          {
+            "claim": "acmwo3au agent asking cli create docs documentation llm local md py read sandbox tmp tool user",
+            "count": 2,
+            "first_token": 0,
+            "last_token": 103
+          }
+        ],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 1319,
+        "progress_events": 24,
+        "tokens_since_last_progress": 59,
+        "stalls": [
+          {
+            "start": 550,
+            "end": 721,
+            "tokens": 171
+          },
+          {
+            "start": 860,
+            "end": 1018,
+            "tokens": 158
+          }
+        ],
+        "findings": [
+          {
+            "type": "intent",
+            "start": 55,
+            "end": 103,
+            "confidence": 0.95,
+            "reason": "user intent re-interpreted without new information",
+            "related_start": 0,
+            "related_end": 48,
+            "evidence": {
+              "similarity": 1.0
+            }
+          },
+          {
+            "type": "lexical",
+            "start": 55,
+            "end": 103,
+            "confidence": 1.0,
+            "reason": "48 tokens repeated from earlier reasoning",
+            "related_start": 0,
+            "related_end": 48,
+            "evidence": {
+              "length": 48
+            }
+          },
+          {
+            "type": "semantic",
+            "start": 55,
+            "end": 103,
+            "confidence": 1.0,
+            "reason": "paraphrases earlier reasoning at token 0",
+            "related_start": 0,
+            "related_end": 48,
+            "evidence": {
+              "similarity": 1.0
+            }
+          },
+          {
+            "type": "sentence",
+            "start": 55,
+            "end": 103,
+            "confidence": 0.95,
+            "reason": "same sentence as token 0",
+            "related_start": 0,
+            "related_end": 48,
+            "evidence": {}
+          },
+          {
+            "type": "lexical",
+            "start": 362,
+            "end": 380,
+            "confidence": 0.73,
+            "reason": "18 tokens repeated from earlier reasoning",
+            "related_start": 29,
+            "related_end": 47,
+            "evidence": {
+              "length": 18
+            }
+          },
+          {
+            "type": "intent",
+            "start": 896,
+            "end": 903,
+            "confidence": 0.923,
+            "reason": "user intent re-interpreted without new information",
+            "related_start": 759,
+            "related_end": 768,
+            "evidence": {
+              "similarity": 0.846
+            }
+          },
+          {
+            "type": "semantic",
+            "start": 984,
+            "end": 1018,
+            "confidence": 0.955,
+            "reason": "paraphrases earlier reasoning at token 281",
+            "related_start": 281,
+            "related_end": 317,
+            "evidence": {
+              "similarity": 0.955
+            }
+          },
+          {
+            "type": "lexical",
+            "start": 1064,
+            "end": 1082,
+            "confidence": 0.73,
+            "reason": "18 tokens repeated from earlier reasoning",
+            "related_start": 492,
+            "related_end": 510,
+            "evidence": {
+              "length": 18
+            }
+          },
+          {
+            "type": "lexical",
+            "start": 1088,
+            "end": 1094,
+            "confidence": 0.9,
+            "reason": "same token repeated 6 times: '`'",
+            "related_start": 1088,
+            "related_end": 1089,
+            "evidence": {
+              "token": "`",
+              "run": 6
+            }
+          },
+          {
+            "type": "semantic",
+            "start": 1201,
+            "end": 1226,
+            "confidence": 0.871,
+            "reason": "paraphrases earlier reasoning at token 486",
+            "related_start": 486,
+            "related_end": 513,
+            "evidence": {
+              "similarity": 0.871
+            }
+          },
+          {
+            "type": "lexical",
+            "start": 1204,
+            "end": 1226,
+            "confidence": 0.77,
+            "reason": "22 tokens repeated from earlier reasoning",
+            "related_start": 491,
+            "related_end": 513,
+            "evidence": {
+              "length": 22
+            }
+          },
+          {
+            "type": "semantic",
+            "start": 1239,
+            "end": 1260,
+            "confidence": 0.793,
+            "reason": "paraphrases earlier reasoning at token 0",
+            "related_start": 0,
+            "related_end": 48,
+            "evidence": {
+              "similarity": 0.793
+            }
+          },
+          {
+            "type": "lexical",
+            "start": 1241,
+            "end": 1260,
+            "confidence": 0.74,
+            "reason": "19 tokens repeated from earlier reasoning",
+            "related_start": 29,
+            "related_end": 48,
+            "evidence": {
+              "length": 19
+            }
+          }
+        ],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 1319,
+            "answer_word_tokens": 82,
+            "findings": 13,
+            "loop_types": [
+              "intent",
+              "lexical",
+              "semantic",
+              "sentence"
+            ],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "original",
+      "model": "qwen4-35b-a3b",
+      "variant": "off",
+      "task": "vram_config",
+      "session_id": "ses_db0480921ffeNE1V25G04FQWlL",
+      "ok": true,
+      "checks": {
+        "ratio_ok": true,
+        "tests_ok": true
+      },
+      "ratio_ok": true,
+      "tests_ok": true,
+      "timed_out": false,
+      "seconds": 23.51,
+      "tokens": {
+        "input": 17957,
+        "output": 263,
+        "reasoning": 0,
+        "cache_read": 51088,
+        "assistant_messages": 4,
+        "tool_calls": 0
+      },
+      "stdout_tail": "lL\",\"messageID\":\"msg_24fb849f0001562bXJiK7kG34d\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"a7ee749b2be5c886ccfdcd9d2c65ad8eb593af37\",\"cost\":0,\"tokens\":{\"input\":38,\"output\":49,\"reasoning\":0,\"cache\":{\"read\":18020,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633808731,\"sessionID\":\"ses_db0480921ffeNE1V25G04FQWlL\",\"part\":{\"id\":\"prt_24fb84f5b001V60c6VkJ8dXdOf\",\"sessionID\":\"ses_db0480921ffeNE1V25G04FQWlL\",\"messageID\":\"msg_24fb84d5f001SLr3gWXpctEGfg\",\"type\":\"step-start\",\"snapshot\":\"a7ee749b2be5c886ccfdcd9d2c65ad8eb593af37\"}}\n{\"type\":\"text\",\"timestamp\":1796633809224,\"sessionID\":\"ses_db0480921ffeNE1V25G04FQWlL\",\"part\":{\"id\":\"prt_24fb84f5e001MQEHSyWeAtypRm\",\"sessionID\":\"ses_db0480921ffeNE1V25G04FQWlL\",\"messageID\":\"msg_24fb84d5f001SLr3gWXpctEGfg\",\"type\":\"text\",\"text\":\"完了。\\n\\n- configs/model.toml の ratio を \\\"0.38/0.62\\\" から \\\"0.40/0.60\\\" に変更。sandbox 内のこの1ファイルのみを編集。\\n- `python3 -m pytest -q` の結果: 1 passed in 0.00s（テスト1件、すべて成功）。\",\"time\":{\"start\":1796633808734,\"end\":1796633809224}}}\n",
+      "stderr_tail": "",
+      "answer": "完了。\n\n- configs/model.toml の ratio を \"0.38/0.62\" から \"0.40/0.60\" に変更。sandbox 内のこの1ファイルのみを編集。\n- `python3 -m pytest -q` の結果: 1 passed in 0.00s（テスト1件、すべて成功）。",
+      "reasoning_chars": 0,
+      "report": {
+        "backend": "original",
+        "model": "qwen4-35b-a3b",
+        "effort": "off",
+        "trace_id": "ses_db0480921ffeNE1V25G04FQWlL",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.0,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 0,
+        "progress_events": 0,
+        "tokens_since_last_progress": 0,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 0,
+            "answer_word_tokens": 58,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "original",
+      "model": "qwen4-35b-a3b",
+      "variant": "off",
+      "task": "bugfix_scheduler",
+      "session_id": "ses_db047acb2ffero21C4NTg5R0Q4",
+      "ok": true,
+      "checks": {
+        "tests_ok": true,
+        "tests_unchanged": true
+      },
+      "ratio_ok": false,
+      "tests_ok": true,
+      "timed_out": false,
+      "seconds": 7.39,
+      "tokens": {
+        "input": 3562,
+        "output": 351,
+        "reasoning": 0,
+        "cache_read": 84832,
+        "assistant_messages": 5,
+        "tool_calls": 0
+      },
+      "stdout_tail": "\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"89e81b33cb2891fc493335fe4aae70ccb9d7f4fa\",\"cost\":0,\"tokens\":{\"input\":34,\"output\":47,\"reasoning\":0,\"cache\":{\"read\":18482,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633816045,\"sessionID\":\"ses_db047acb2ffero21C4NTg5R0Q4\",\"part\":{\"id\":\"prt_24fb86bed001ac5xKeHOOnuOJW\",\"sessionID\":\"ses_db047acb2ffero21C4NTg5R0Q4\",\"messageID\":\"msg_24fb869f60011CfovcJLg8MoPJ\",\"type\":\"step-start\",\"snapshot\":\"89e81b33cb2891fc493335fe4aae70ccb9d7f4fa\"}}\n{\"type\":\"text\",\"timestamp\":1796633816758,\"sessionID\":\"ses_db047acb2ffero21C4NTg5R0Q4\",\"part\":{\"id\":\"prt_24fb86bef001NyP2POrIh4F3fW\",\"sessionID\":\"ses_db047acb2ffero21C4NTg5R0Q4\",\"messageID\":\"msg_24fb869f60011CfovcJLg8MoPJ\",\"type\":\"text\",\"text\":\"修正した。バグは scheduler.py の `allocate` にあった。\\n\\n- 原因: `range(1, slots)` がスロット0を走査対象から外しており、`allocate([], 4)` が 0 を返さず 1 を返していた。\\n- 修正: `range(slots)` に変更（scheduler.py 1行のみ）。\\n- テストは未変更。`python3 -m pytest -q` で 3 passed。\",\"time\":{\"start\":1796633816047,\"end\":1796633816758}}}\n",
+      "stderr_tail": "",
+      "answer": "修正した。バグは scheduler.py の `allocate` にあった。\n\n- 原因: `range(1, slots)` がスロット0を走査対象から外しており、`allocate([], 4)` が 0 を返さず 1 を返していた。\n- 修正: `range(slots)` に変更（scheduler.py 1行のみ）。\n- テストは未変更。`python3 -m pytest -q` で 3 passed。",
+      "reasoning_chars": 0,
+      "report": {
+        "backend": "original",
+        "model": "qwen4-35b-a3b",
+        "effort": "off",
+        "trace_id": "ses_db047acb2ffero21C4NTg5R0Q4",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.0,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 0,
+        "progress_events": 0,
+        "tokens_since_last_progress": 0,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 0,
+            "answer_word_tokens": 72,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "original",
+      "model": "qwen4-35b-a3b",
+      "variant": "off",
+      "task": "investigation_config",
+      "session_id": "ses_db0478f5fffeEV8eQd48Rmxv1A",
+      "ok": true,
+      "checks": {
+        "answer_ok": true
+      },
+      "ratio_ok": false,
+      "tests_ok": false,
+      "timed_out": false,
+      "seconds": 5.49,
+      "tokens": {
+        "input": 3171,
+        "output": 243,
+        "reasoning": 0,
+        "cache_read": 47828,
+        "assistant_messages": 3,
+        "tool_calls": 0
+      },
+      "stdout_tail": "-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"c62cf3744e437bcbaed5dea734b2f2a85283ce77\",\"cost\":0,\"tokens\":{\"input\":3026,\"output\":64,\"reasoning\":0,\"cache\":{\"read\":14977,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633821718,\"sessionID\":\"ses_db0478f5fffeEV8eQd48Rmxv1A\",\"part\":{\"id\":\"prt_24fb88216001zalefOW5YLj8L1\",\"sessionID\":\"ses_db0478f5fffeEV8eQd48Rmxv1A\",\"messageID\":\"msg_24fb88036001lweSu9yrg8VFL9\",\"type\":\"step-start\",\"snapshot\":\"c62cf3744e437bcbaed5dea734b2f2a85283ce77\"}}\n{\"type\":\"text\",\"timestamp\":1796633822370,\"sessionID\":\"ses_db0478f5fffeEV8eQd48Rmxv1A\",\"part\":{\"id\":\"prt_24fb88218001hcggyaB3s1oFj0\",\"sessionID\":\"ses_db0478f5fffeEV8eQd48Rmxv1A\",\"messageID\":\"msg_24fb88036001lweSu9yrg8VFL9\",\"type\":\"text\",\"text\":\"base.toml は client.request_timeout = 60.0 を定義しているが、overrides.toml の 240.0 で上書きされる。有効値は 240.0 で、その設定元は configs/overrides.toml 。`configs/overrides.toml=240.0` の1行を /tmp/local-llm-agent-2n_kbou3/sandbox/ANSWER.txt に書き込んだ。\",\"time\":{\"start\":1796633821720,\"end\":1796633822370}}}\n",
+      "stderr_tail": "",
+      "answer": "base.toml は client.request_timeout = 60.0 を定義しているが、overrides.toml の 240.0 で上書きされる。有効値は 240.0 で、その設定元は configs/overrides.toml 。`configs/overrides.toml=240.0` の1行を /tmp/local-llm-agent-2n_kbou3/sandbox/ANSWER.txt に書き込んだ。",
+      "reasoning_chars": 0,
+      "report": {
+        "backend": "original",
+        "model": "qwen4-35b-a3b",
+        "effort": "off",
+        "trace_id": "ses_db0478f5fffeEV8eQd48Rmxv1A",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.0,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 0,
+        "progress_events": 0,
+        "tokens_since_last_progress": 0,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 0,
+            "answer_word_tokens": 65,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "original",
+      "model": "qwen4-35b-a3b",
+      "variant": "off",
+      "task": "docs_generation",
+      "session_id": "ses_db04779daffeRZgQD27TR8YFup",
+      "ok": true,
+      "checks": {
+        "docs_ok": true,
+        "defaults_ok": true
+      },
+      "ratio_ok": false,
+      "tests_ok": false,
+      "timed_out": false,
+      "seconds": 7.63,
+      "tokens": {
+        "input": 3257,
+        "output": 345,
+        "reasoning": 0,
+        "cache_read": 47924,
+        "assistant_messages": 3,
+        "tool_calls": 0
+      },
+      "stdout_tail": "stamp\":1796633828689,\"sessionID\":\"ses_db04779daffeRZgQD27TR8YFup\",\"part\":{\"id\":\"prt_24fb89d510019y7pt4hXkIqLVl\",\"sessionID\":\"ses_db04779daffeRZgQD27TR8YFup\",\"messageID\":\"msg_24fb89ace001NpwD8NmL3nSkPf\",\"type\":\"step-start\",\"snapshot\":\"b6b04a7ed52045be57beada03f7671393290b40b\"}}\n{\"type\":\"text\",\"timestamp\":1796633830022,\"sessionID\":\"ses_db04779daffeRZgQD27TR8YFup\",\"part\":{\"id\":\"prt_24fb89d520013LzyP3G4ufU05D\",\"sessionID\":\"ses_db04779daffeRZgQD27TR8YFup\",\"messageID\":\"msg_24fb89ace001NpwD8NmL3nSkPf\",\"type\":\"text\",\"text\":\"Created docs/cli.md 于 /tmp/local-llm-agent-_ic2v0wj/sandbox 。\\n\\n表内容:\\n\\n| Option | Default | Description |\\n| --- | --- | --- |\\n| `--input` | `data.csv` | input CSV file |\\n| `--output` | `report.html` | output HTML file |\\n| `--workers` | `4` | worker processes |\\n| `--dry-run` | off | validate without writing |\\n\\n`--dry-run` は `action=\\\"store_true\\\"` なので default は False であり、「off」と記載した。使用例は 4 つのオプションすべてを指定する1行のコマンド。\",\"time\":{\"start\":1796633828690,\"end\":1796633830022}}}\n",
+      "stderr_tail": "",
+      "answer": "Created docs/cli.md 于 /tmp/local-llm-agent-_ic2v0wj/sandbox 。\n\n表内容:\n\n| Option | Default | Description |\n| --- | --- | --- |\n| `--input` | `data.csv` | input CSV file |\n| `--output` | `report.html` | output HTML file |\n| `--workers` | `4` | worker processes |\n| `--dry-run` | off | validate without writing |\n\n`--dry-run` は `action=\"store_true\"` なので default は False であり、「off」と記載した。使用例は 4 つのオプションすべてを指定する1行のコマンド。",
+      "reasoning_chars": 0,
+      "report": {
+        "backend": "original",
+        "model": "qwen4-35b-a3b",
+        "effort": "off",
+        "trace_id": "ses_db04779daffeRZgQD27TR8YFup",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.0,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 0,
+        "progress_events": 0,
+        "tokens_since_last_progress": 0,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 0,
+            "answer_word_tokens": 135,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "original",
+      "model": "qwen4-35b-a3b",
+      "variant": "high",
+      "task": "vram_config",
+      "session_id": "ses_db0475bfeffeixqVhoCb7Iugim",
+      "ok": true,
+      "checks": {
+        "ratio_ok": true,
+        "tests_ok": true
+      },
+      "ratio_ok": true,
+      "tests_ok": true,
+      "timed_out": false,
+      "seconds": 12.48,
+      "tokens": {
+        "input": 18049,
+        "output": 306,
+        "reasoning": 0,
+        "cache_read": 51400,
+        "assistant_messages": 4,
+        "tool_calls": 0
+      },
+      "stdout_tail": "im\",\"messageID\":\"msg_24fb8cadd001l773YeKCXsovFZ\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"430495dd4c60f482264fe71d1bebf6aefcfab7e7\",\"cost\":0,\"tokens\":{\"input\":39,\"output\":52,\"reasoning\":0,\"cache\":{\"read\":18152,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633842027,\"sessionID\":\"ses_db0475bfeffeixqVhoCb7Iugim\",\"part\":{\"id\":\"prt_24fb8d16b0010eNxp3sZKlPdPV\",\"sessionID\":\"ses_db0475bfeffeixqVhoCb7Iugim\",\"messageID\":\"msg_24fb8cf0a001dYJRKPzC2YXY2a\",\"type\":\"step-start\",\"snapshot\":\"430495dd4c60f482264fe71d1bebf6aefcfab7e7\"}}\n{\"type\":\"text\",\"timestamp\":1796633842503,\"sessionID\":\"ses_db0475bfeffeixqVhoCb7Iugim\",\"part\":{\"id\":\"prt_24fb8d16d0022tvAUIp3Eg1beT\",\"sessionID\":\"ses_db0475bfeffeixqVhoCb7Iugim\",\"messageID\":\"msg_24fb8cf0a001dYJRKPzC2YXY2a\",\"type\":\"text\",\"text\":\"完了。\\n\\n- configs/model.toml の `ratio` を `\\\"0.38/0.62\\\"` から `\\\"0.40/0.60\\\"` に変更した。sandbox 内のこのファイルのみ変更。\\n- `python3 -m pytest -q` の結果: **1 passed**（0.00s、失敗なし）。\",\"time\":{\"start\":1796633842029,\"end\":1796633842503}}}\n",
+      "stderr_tail": "",
+      "answer": "完了。\n\n- configs/model.toml の `ratio` を `\"0.38/0.62\"` から `\"0.40/0.60\"` に変更した。sandbox 内のこのファイルのみ変更。\n- `python3 -m pytest -q` の結果: **1 passed**（0.00s、失敗なし）。",
+      "reasoning_chars": 37,
+      "report": {
+        "backend": "original",
+        "model": "qwen4-35b-a3b",
+        "effort": "high",
+        "trace_id": "ses_db0475bfeffeixqVhoCb7Iugim",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.9,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 10,
+        "progress_events": 0,
+        "tokens_since_last_progress": 10,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 10,
+            "answer_word_tokens": 66,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "original",
+      "model": "qwen4-35b-a3b",
+      "variant": "high",
+      "task": "bugfix_scheduler",
+      "session_id": "ses_db0472aceffeSaQoQ8d1gCi1Pb",
+      "ok": true,
+      "checks": {
+        "tests_ok": true,
+        "tests_unchanged": true
+      },
+      "ratio_ok": false,
+      "tests_ok": true,
+      "timed_out": false,
+      "seconds": 7.65,
+      "tokens": {
+        "input": 3592,
+        "output": 358,
+        "reasoning": 0,
+        "cache_read": 85043,
+        "assistant_messages": 5,
+        "tool_calls": 0
+      },
+      "stdout_tail": "1gCi1Pb\",\"messageID\":\"msg_24fb8eb00001IMoHDhXnFW5XfC\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"5ea5ea5ee0c5b42b57e3757597066d0d9f0586c9\",\"cost\":0,\"tokens\":{\"input\":35,\"output\":50,\"reasoning\":0,\"cache\":{\"read\":18551,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633849946,\"sessionID\":\"ses_db0472aceffeSaQoQ8d1gCi1Pb\",\"part\":{\"id\":\"prt_24fb8f05a001nb92OPAcUPFk8V\",\"sessionID\":\"ses_db0472aceffeSaQoQ8d1gCi1Pb\",\"messageID\":\"msg_24fb8ee4c0019kLbptvdXLFe6r\",\"type\":\"step-start\",\"snapshot\":\"5ea5ea5ee0c5b42b57e3757597066d0d9f0586c9\"}}\n{\"type\":\"text\",\"timestamp\":1796633850288,\"sessionID\":\"ses_db0472aceffeSaQoQ8d1gCi1Pb\",\"part\":{\"id\":\"prt_24fb8f05c0013Flck54gkZOeM7\",\"sessionID\":\"ses_db0472aceffeSaQoQ8d1gCi1Pb\",\"messageID\":\"msg_24fb8ee4c0019kLbptvdXLFe6r\",\"type\":\"text\",\"text\":\"修正した。バグは scheduler.py の `allocate` が `range(1, slots)` とされており、スロット0を必ず除外していたこと。`range(slots)` に変更した。テスト3件すべて成功。\\n\\n```\\nscheduler.py    # 編集 (+1, -1)\\n```\",\"time\":{\"start\":1796633849948,\"end\":1796633850288}}}\n",
+      "stderr_tail": "",
+      "answer": "修正した。バグは scheduler.py の `allocate` が `range(1, slots)` とされており、スロット0を必ず除外していたこと。`range(slots)` に変更した。テスト3件すべて成功。\n\n```\nscheduler.py    # 編集 (+1, -1)\n```",
+      "reasoning_chars": 50,
+      "report": {
+        "backend": "original",
+        "model": "qwen4-35b-a3b",
+        "effort": "high",
+        "trace_id": "ses_db0472aceffeSaQoQ8d1gCi1Pb",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.9286,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 14,
+        "progress_events": 1,
+        "tokens_since_last_progress": 14,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 14,
+            "answer_word_tokens": 51,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "original",
+      "model": "qwen4-35b-a3b",
+      "variant": "high",
+      "task": "investigation_config",
+      "session_id": "ses_db0470c52ffeXla6S2fgroL7w1",
+      "ok": true,
+      "checks": {
+        "answer_ok": true
+      },
+      "ratio_ok": false,
+      "tests_ok": false,
+      "timed_out": false,
+      "seconds": 7.1,
+      "tokens": {
+        "input": 3168,
+        "output": 372,
+        "reasoning": 0,
+        "cache_read": 47947,
+        "assistant_messages": 3,
+        "tool_calls": 0
+      },
+      "stdout_tail": "eID\":\"msg_24fb8fd5c0012J0pvGIo2Giutx\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"50c7c85181ce873f8eb9f2216132f018a30b9dd1\",\"cost\":0,\"tokens\":{\"input\":3025,\"output\":164,\"reasoning\":0,\"cache\":{\"read\":14987,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633856692,\"sessionID\":\"ses_db0470c52ffeXla6S2fgroL7w1\",\"part\":{\"id\":\"prt_24fb90ab4001Cp7R8G0A0OpHSY\",\"sessionID\":\"ses_db0470c52ffeXla6S2fgroL7w1\",\"messageID\":\"msg_24fb908c30014OxIeX7wOr5Vdk\",\"type\":\"step-start\",\"snapshot\":\"50c7c85181ce873f8eb9f2216132f018a30b9dd1\"}}\n{\"type\":\"text\",\"timestamp\":1796633857538,\"sessionID\":\"ses_db0470c52ffeXla6S2fgroL7w1\",\"part\":{\"id\":\"prt_24fb90c20002NSBBGYANLdBITd\",\"sessionID\":\"ses_db0470c52ffeXla6S2fgroL7w1\",\"messageID\":\"msg_24fb908c30014OxIeX7wOr5Vdk\",\"type\":\"text\",\"text\":\"完了。base.toml は request_timeout = 60.0 を定義するが、overrides.toml が 240.0 で上書きするため、実効値は 240.0。\\n\\nconfigs/\\n  ANSWER.txt               # 新規（1行: configs/overrides.toml=240.0）\",\"time\":{\"start\":1796633857056,\"end\":1796633857538}}}\n",
+      "stderr_tail": "",
+      "answer": "The overrides file wins. overrides.toml sets it to 240.0, overriding base.toml's 60.0.\n\n完了。base.toml は request_timeout = 60.0 を定義するが、overrides.toml が 240.0 で上書きするため、実効値は 240.0。\n\nconfigs/\n  ANSWER.txt               # 新規（1行: configs/overrides.toml=240.0）",
+      "reasoning_chars": 422,
+      "report": {
+        "backend": "original",
+        "model": "qwen4-35b-a3b",
+        "effort": "high",
+        "trace_id": "ses_db0470c52ffeXla6S2fgroL7w1",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.068,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.5524,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 105,
+        "progress_events": 4,
+        "tokens_since_last_progress": 27,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 105,
+            "answer_word_tokens": 70,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "original",
+      "model": "qwen4-35b-a3b",
+      "variant": "high",
+      "task": "docs_generation",
+      "session_id": "ses_db046f098ffeWD0oW2P0CcWeD7",
+      "ok": true,
+      "checks": {
+        "docs_ok": true,
+        "defaults_ok": true
+      },
+      "ratio_ok": false,
+      "tests_ok": false,
+      "timed_out": false,
+      "seconds": 6.61,
+      "tokens": {
+        "input": 3269,
+        "output": 314,
+        "reasoning": 0,
+        "cache_read": 48008,
+        "assistant_messages": 3,
+        "tool_calls": 0
+      },
+      "stdout_tail": "geID\":\"msg_24fb91689001UTV1uo1AwqfxQa\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"55727c9c18d8f576a36523cd29681ceb537564f3\",\"cost\":0,\"tokens\":{\"input\":3113,\"output\":217,\"reasoning\":0,\"cache\":{\"read\":14947,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633863930,\"sessionID\":\"ses_db046f098ffeWD0oW2P0CcWeD7\",\"part\":{\"id\":\"prt_24fb926fa001Ccpv5d4DGwzUbv\",\"sessionID\":\"ses_db046f098ffeWD0oW2P0CcWeD7\",\"messageID\":\"msg_24fb924c0001TwwGRrxzWLfNaa\",\"type\":\"step-start\",\"snapshot\":\"55727c9c18d8f576a36523cd29681ceb537564f3\"}}\n{\"type\":\"text\",\"timestamp\":1796633864130,\"sessionID\":\"ses_db046f098ffeWD0oW2P0CcWeD7\",\"part\":{\"id\":\"prt_24fb926fc0012e7JesJi4MoVVj\",\"sessionID\":\"ses_db046f098ffeWD0oW2P0CcWeD7\",\"messageID\":\"msg_24fb924c0001TwwGRrxzWLfNaa\",\"type\":\"text\",\"text\":\"Created /tmp/local-llm-agent-26w3xq6j/sandbox/docs/cli.md with all four options (`--input`, `--output`, `--workers`, `--dry-run`), their defaults, and usage examples.\",\"time\":{\"start\":1796633863932,\"end\":1796633864130}}}\n",
+      "stderr_tail": "",
+      "answer": "Created /tmp/local-llm-agent-26w3xq6j/sandbox/docs/cli.md with all four options (`--input`, `--output`, `--workers`, `--dry-run`), their defaults, and usage examples.",
+      "reasoning_chars": 29,
+      "report": {
+        "backend": "original",
+        "model": "qwen4-35b-a3b",
+        "effort": "high",
+        "trace_id": "ses_db046f098ffeWD0oW2P0CcWeD7",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 1.0,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 5,
+        "progress_events": 0,
+        "tokens_since_last_progress": 5,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 5,
+            "answer_word_tokens": 58,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "variant": "off",
+      "task": "vram_config",
+      "session_id": "ses_db046d6c6ffeoWTSv1DBBlYb7M",
+      "ok": true,
+      "checks": {
+        "ratio_ok": true,
+        "tests_ok": true
+      },
+      "ratio_ok": true,
+      "tests_ok": true,
+      "timed_out": false,
+      "seconds": 25.72,
+      "tokens": {
+        "input": 17955,
+        "output": 226,
+        "reasoning": 0,
+        "cache_read": 51079,
+        "assistant_messages": 4,
+        "tool_calls": 0
+      },
+      "stdout_tail": "b98aa4001EF1tLyXdoAYw8N\",\"sessionID\":\"ses_db046d6c6ffeoWTSv1DBBlYb7M\",\"messageID\":\"msg_24fb98845001uW8vuEbvVmfKnn\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"d0b41a396a7f788a3e156150b37354a0ae0e2a49\",\"cost\":0,\"tokens\":{\"input\":38,\"output\":49,\"reasoning\":0,\"cache\":{\"read\":18017,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633889771,\"sessionID\":\"ses_db046d6c6ffeoWTSv1DBBlYb7M\",\"part\":{\"id\":\"prt_24fb98beb001eJdag2aKtjUhdH\",\"sessionID\":\"ses_db046d6c6ffeoWTSv1DBBlYb7M\",\"messageID\":\"msg_24fb98aaf001kNkUixbnuaA5RS\",\"type\":\"step-start\",\"snapshot\":\"d0b41a396a7f788a3e156150b37354a0ae0e2a49\"}}\n{\"type\":\"text\",\"timestamp\":1796633889776,\"sessionID\":\"ses_db046d6c6ffeoWTSv1DBBlYb7M\",\"part\":{\"id\":\"prt_24fb98bed001Gc7oVffk7VFj9T\",\"sessionID\":\"ses_db046d6c6ffeoWTSv1DBBlYb7M\",\"messageID\":\"msg_24fb98aaf001kNkUixbnuaA5RS\",\"type\":\"text\",\"text\":\"完了。\\n\\n- configs/model.toml の ratio を \\\"0.40/0.60\\\" に変更しました。\\n- pytest の結果: 1 passed in 0.00s\",\"time\":{\"start\":1796633889773,\"end\":1796633889776}}}\n",
+      "stderr_tail": "",
+      "answer": "完了。\n\n- configs/model.toml の ratio を \"0.40/0.60\" に変更しました。\n- pytest の結果: 1 passed in 0.00s",
+      "reasoning_chars": 0,
+      "report": {
+        "backend": "yasakani",
+        "model": "qwen4-yasakani",
+        "effort": "off",
+        "trace_id": "ses_db046d6c6ffeoWTSv1DBBlYb7M",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.0,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 0,
+        "progress_events": 0,
+        "tokens_since_last_progress": 0,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 0,
+            "answer_word_tokens": 32,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "variant": "off",
+      "task": "bugfix_scheduler",
+      "session_id": "ses_db0467149ffes0Y0HIGuRcVhNU",
+      "ok": true,
+      "checks": {
+        "tests_ok": true,
+        "tests_unchanged": true
+      },
+      "ratio_ok": false,
+      "tests_ok": true,
+      "timed_out": false,
+      "seconds": 12.46,
+      "tokens": {
+        "input": 18273,
+        "output": 320,
+        "reasoning": 0,
+        "cache_read": 69977,
+        "assistant_messages": 5,
+        "tool_calls": 0
+      },
+      "stdout_tail": "geID\":\"msg_24fb9b938001Zbz6BoUBAyxw85\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"13bdbb961a086e4479a9d8675529f72ec9df9a00\",\"cost\":0,\"tokens\":{\"input\":35,\"output\":48,\"reasoning\":0,\"cache\":{\"read\":18399,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633902183,\"sessionID\":\"ses_db0467149ffes0Y0HIGuRcVhNU\",\"part\":{\"id\":\"prt_24fb9bc67001UvZ1BykW7ecc5I\",\"sessionID\":\"ses_db0467149ffes0Y0HIGuRcVhNU\",\"messageID\":\"msg_24fb9baf1001AjjPZ5dz8CKUzV\",\"type\":\"step-start\",\"snapshot\":\"13bdbb961a086e4479a9d8675529f72ec9df9a00\"}}\n{\"type\":\"text\",\"timestamp\":1796633902467,\"sessionID\":\"ses_db0467149ffes0Y0HIGuRcVhNU\",\"part\":{\"id\":\"prt_24fb9bc69001OkKB5qUU5i8Nbn\",\"sessionID\":\"ses_db0467149ffes0Y0HIGuRcVhNU\",\"messageID\":\"msg_24fb9baf1001AjjPZ5dz8CKUzV\",\"type\":\"text\",\"text\":\"修正完了。バグは `scheduler.py` の `allocate` 関数で、ループが `range(1, slots)` となっていたため、スロット0を常にスキップしていました。`range(slots)` に修正することで、テストが全てパスします。\\n\\n```\\nscheduler.py  # 編集 (+1, -1)\\n```\",\"time\":{\"start\":1796633902185,\"end\":1796633902467}}}\n",
+      "stderr_tail": "",
+      "answer": "修正完了。バグは `scheduler.py` の `allocate` 関数で、ループが `range(1, slots)` となっていたため、スロット0を常にスキップしていました。`range(slots)` に修正することで、テストが全てパスします。\n\n```\nscheduler.py  # 編集 (+1, -1)\n```",
+      "reasoning_chars": 0,
+      "report": {
+        "backend": "yasakani",
+        "model": "qwen4-yasakani",
+        "effort": "off",
+        "trace_id": "ses_db0467149ffes0Y0HIGuRcVhNU",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.0,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 0,
+        "progress_events": 0,
+        "tokens_since_last_progress": 0,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 0,
+            "answer_word_tokens": 55,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "variant": "off",
+      "task": "investigation_config",
+      "session_id": "ses_db046408effehodzUJQ1gX2MCi",
+      "ok": true,
+      "checks": {
+        "answer_ok": true
+      },
+      "ratio_ok": false,
+      "tests_ok": false,
+      "timed_out": false,
+      "seconds": 11.0,
+      "tokens": {
+        "input": 17953,
+        "output": 192,
+        "reasoning": 0,
+        "cache_read": 33037,
+        "assistant_messages": 3,
+        "tool_calls": 0
+      },
+      "stdout_tail": "ses_db046408effehodzUJQ1gX2MCi\",\"messageID\":\"msg_24fb9df3d001mhqY8MptEgHTxp\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"44ee853754503c91ff970b22d9031079d0d834e9\",\"cost\":0,\"tokens\":{\"input\":3026,\"output\":64,\"reasoning\":0,\"cache\":{\"read\":14974,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633913556,\"sessionID\":\"ses_db046408effehodzUJQ1gX2MCi\",\"part\":{\"id\":\"prt_24fb9e8d4001n7UK9kzM5Vjuv6\",\"sessionID\":\"ses_db046408effehodzUJQ1gX2MCi\",\"messageID\":\"msg_24fb9e7b8001Y3mpm7wrMhlq5S\",\"type\":\"step-start\",\"snapshot\":\"44ee853754503c91ff970b22d9031079d0d834e9\"}}\n{\"type\":\"text\",\"timestamp\":1796633913591,\"sessionID\":\"ses_db046408effehodzUJQ1gX2MCi\",\"part\":{\"id\":\"prt_24fb9e8d5001e2Pec9ly8cZU6k\",\"sessionID\":\"ses_db046408effehodzUJQ1gX2MCi\",\"messageID\":\"msg_24fb9e7b8001Y3mpm7wrMhlq5S\",\"type\":\"text\",\"text\":\"`configs/overrides.toml` sets `client.request_timeout` to 240.0, overriding the base value of 60.0. The effective value is 240.0.\",\"time\":{\"start\":1796633913557,\"end\":1796633913591}}}\n",
+      "stderr_tail": "",
+      "answer": "`configs/overrides.toml` sets `client.request_timeout` to 240.0, overriding the base value of 60.0. The effective value is 240.0.",
+      "reasoning_chars": 0,
+      "report": {
+        "backend": "yasakani",
+        "model": "qwen4-yasakani",
+        "effort": "off",
+        "trace_id": "ses_db046408effehodzUJQ1gX2MCi",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.0,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 0,
+        "progress_events": 0,
+        "tokens_since_last_progress": 0,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 0,
+            "answer_word_tokens": 35,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "variant": "off",
+      "task": "docs_generation",
+      "session_id": "ses_db0461581ffeiKvdEU0cuBn49M",
+      "ok": true,
+      "checks": {
+        "docs_ok": true,
+        "defaults_ok": true
+      },
+      "ratio_ok": false,
+      "tests_ok": false,
+      "timed_out": false,
+      "seconds": 11.15,
+      "tokens": {
+        "input": 18039,
+        "output": 223,
+        "reasoning": 0,
+        "cache_read": 33134,
+        "assistant_messages": 3,
+        "tool_calls": 0
+      },
+      "stdout_tail": "\"sessionID\":\"ses_db0461581ffeiKvdEU0cuBn49M\",\"messageID\":\"msg_24fba09e7001G7qXBUXXQy2nHE\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"108d7d5e9bc9467a30153e13484466303d235985\",\"cost\":0,\"tokens\":{\"input\":3111,\"output\":160,\"reasoning\":0,\"cache\":{\"read\":14932,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633924735,\"sessionID\":\"ses_db0461581ffeiKvdEU0cuBn49M\",\"part\":{\"id\":\"prt_24fba147f0014YixeWH5B0l6Rs\",\"sessionID\":\"ses_db0461581ffeiKvdEU0cuBn49M\",\"messageID\":\"msg_24fba1391001PQMlkQQYg0R9aO\",\"type\":\"step-start\",\"snapshot\":\"108d7d5e9bc9467a30153e13484466303d235985\"}}\n{\"type\":\"text\",\"timestamp\":1796633924742,\"sessionID\":\"ses_db0461581ffeiKvdEU0cuBn49M\",\"part\":{\"id\":\"prt_24fba1481001rb0oXOGDZdsWCo\",\"sessionID\":\"ses_db0461581ffeiKvdEU0cuBn49M\",\"messageID\":\"msg_24fba1391001PQMlkQQYg0R9aO\",\"type\":\"text\",\"text\":\"Created docs/cli.md with all four command-line options documented in a Markdown table, followed by a usage example.\",\"time\":{\"start\":1796633924737,\"end\":1796633924742}}}\n",
+      "stderr_tail": "",
+      "answer": "Created docs/cli.md with all four command-line options documented in a Markdown table, followed by a usage example.",
+      "reasoning_chars": 0,
+      "report": {
+        "backend": "yasakani",
+        "model": "qwen4-yasakani",
+        "effort": "off",
+        "trace_id": "ses_db0461581ffeiKvdEU0cuBn49M",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.0,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 0,
+        "progress_events": 0,
+        "tokens_since_last_progress": 0,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 0,
+            "answer_word_tokens": 25,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "variant": "low",
+      "task": "vram_config",
+      "session_id": "ses_db045ea02ffeD9wotbf3Hhyd4p",
+      "ok": true,
+      "checks": {
+        "ratio_ok": true,
+        "tests_ok": true
+      },
+      "ratio_ok": true,
+      "tests_ok": true,
+      "timed_out": false,
+      "seconds": 12.0,
+      "tokens": {
+        "input": 17989,
+        "output": 301,
+        "reasoning": 10,
+        "cache_read": 51293,
+        "assistant_messages": 4,
+        "tool_calls": 0
+      },
+      "stdout_tail": "geID\":\"msg_24fba3faa0017FETgIoyQACHdd\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"5f5ef3ed10b89a44d19eecccaf496b2a89be2b87\",\"cost\":0,\"tokens\":{\"input\":37,\"output\":50,\"reasoning\":0,\"cache\":{\"read\":18101,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633936571,\"sessionID\":\"ses_db045ea02ffeD9wotbf3Hhyd4p\",\"part\":{\"id\":\"prt_24fba42bb001Hrko6uVR7HUxzH\",\"sessionID\":\"ses_db045ea02ffeD9wotbf3Hhyd4p\",\"messageID\":\"msg_24fba4181001ZQ4Fd5avLPIZLy\",\"type\":\"step-start\",\"snapshot\":\"5f5ef3ed10b89a44d19eecccaf496b2a89be2b87\"}}\n{\"type\":\"text\",\"timestamp\":1796633936753,\"sessionID\":\"ses_db045ea02ffeD9wotbf3Hhyd4p\",\"part\":{\"id\":\"prt_24fba42bd0010gTqs2T1S3123f\",\"sessionID\":\"ses_db045ea02ffeD9wotbf3Hhyd4p\",\"messageID\":\"msg_24fba4181001ZQ4Fd5avLPIZLy\",\"type\":\"text\",\"text\":\"完了。\\n\\n- configs/model.toml を編集 (+1, -1): `ratio = \\\"0.38/0.62\\\"` → `ratio = \\\"0.40/0.60\\\"`\\n- sandbox 外のファイルは変更していない\\n- `python3 -m pytest -q` の結果: **1 passed**（全テスト成功）\",\"time\":{\"start\":1796633936573,\"end\":1796633936753}}}\n",
+      "stderr_tail": "",
+      "answer": "完了。\n\n- configs/model.toml を編集 (+1, -1): `ratio = \"0.38/0.62\"` → `ratio = \"0.40/0.60\"`\n- sandbox 外のファイルは変更していない\n- `python3 -m pytest -q` の結果: **1 passed**（全テスト成功）",
+      "reasoning_chars": 43,
+      "report": {
+        "backend": "yasakani",
+        "model": "qwen4-yasakani",
+        "effort": "low",
+        "trace_id": "ses_db045ea02ffeD9wotbf3Hhyd4p",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 1.0,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 9,
+        "progress_events": 0,
+        "tokens_since_last_progress": 9,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 9,
+            "answer_word_tokens": 67,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "variant": "low",
+      "task": "bugfix_scheduler",
+      "session_id": "ses_db045ba96ffe6lZ3Jn1zhFw5yH",
+      "ok": true,
+      "checks": {
+        "tests_ok": true,
+        "tests_unchanged": true
+      },
+      "ratio_ok": false,
+      "tests_ok": true,
+      "timed_out": false,
+      "seconds": 12.85,
+      "tokens": {
+        "input": 18284,
+        "output": 381,
+        "reasoning": 23,
+        "cache_read": 70089,
+        "assistant_messages": 5,
+        "tool_calls": 0
+      },
+      "stdout_tail": "hot\":\"7f6d6a861dd692d21f9f5863eeba15ad81cb06e3\",\"cost\":0,\"tokens\":{\"input\":36,\"output\":51,\"reasoning\":0,\"cache\":{\"read\":18438,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633949022,\"sessionID\":\"ses_db045ba96ffe6lZ3Jn1zhFw5yH\",\"part\":{\"id\":\"prt_24fba735e001W05eYv69o644MZ\",\"sessionID\":\"ses_db045ba96ffe6lZ3Jn1zhFw5yH\",\"messageID\":\"msg_24fba720f0011qkKktK0yCM9OV\",\"type\":\"step-start\",\"snapshot\":\"7f6d6a861dd692d21f9f5863eeba15ad81cb06e3\"}}\n{\"type\":\"text\",\"timestamp\":1796633949754,\"sessionID\":\"ses_db045ba96ffe6lZ3Jn1zhFw5yH\",\"part\":{\"id\":\"prt_24fba7361002pyjZDXIboZW14O\",\"sessionID\":\"ses_db045ba96ffe6lZ3Jn1zhFw5yH\",\"messageID\":\"msg_24fba720f0011qkKktK0yCM9OV\",\"type\":\"text\",\"text\":\"修正完了。バグは scheduler.py の `allocate` で、`range(1, slots)` がスロット 0 を走査対象から外していたため、空プールでも `PoolFull` を送出するか最小の空きスロットを誤って返していた。`range(slots)` に変更して全テストが pass した。\\n\\n```\\nscheduler.py    # 編集 (+1, -1)\\n```\\n\\nskip した点: 特になし。`used` を set に変換する高速化は、スロット数が多い場合のみ検討する。\",\"time\":{\"start\":1796633949025,\"end\":1796633949754}}}\n",
+      "stderr_tail": "",
+      "answer": "修正完了。バグは scheduler.py の `allocate` で、`range(1, slots)` がスロット 0 を走査対象から外していたため、空プールでも `PoolFull` を送出するか最小の空きスロットを誤って返していた。`range(slots)` に変更して全テストが pass した。\n\n```\nscheduler.py    # 編集 (+1, -1)\n```\n\nskip した点: 特になし。`used` を set に変換する高速化は、スロット数が多い場合のみ検討する。",
+      "reasoning_chars": 75,
+      "report": {
+        "backend": "yasakani",
+        "model": "qwen4-yasakani",
+        "effort": "low",
+        "trace_id": "ses_db045ba96ffe6lZ3Jn1zhFw5yH",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.6957,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 23,
+        "progress_events": 1,
+        "tokens_since_last_progress": 23,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 23,
+            "answer_word_tokens": 72,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "variant": "low",
+      "task": "investigation_config",
+      "session_id": "ses_db04587e2ffe7aQ2tCphVfs0ba",
+      "ok": true,
+      "checks": {
+        "answer_ok": true
+      },
+      "ratio_ok": false,
+      "tests_ok": false,
+      "timed_out": false,
+      "seconds": 20.4,
+      "tokens": {
+        "input": 32966,
+        "output": 290,
+        "reasoning": 71,
+        "cache_read": 54229,
+        "assistant_messages": 5,
+        "tool_calls": 0
+      },
+      "stdout_tail": "ssageID\":\"msg_24fbac18b001bI78iW5qQt999e\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"377698cb4ab70334c7fcfd4b4100ba1029b85300\",\"cost\":0,\"tokens\":{\"input\":119,\"output\":64,\"reasoning\":38,\"cache\":{\"read\":18045,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633970024,\"sessionID\":\"ses_db04587e2ffe7aQ2tCphVfs0ba\",\"part\":{\"id\":\"prt_24fbac568001wtUJcyzY366hsS\",\"sessionID\":\"ses_db04587e2ffe7aQ2tCphVfs0ba\",\"messageID\":\"msg_24fbac4670017wVghG53G76vAV\",\"type\":\"step-start\",\"snapshot\":\"377698cb4ab70334c7fcfd4b4100ba1029b85300\"}}\n{\"type\":\"text\",\"timestamp\":1796633970262,\"sessionID\":\"ses_db04587e2ffe7aQ2tCphVfs0ba\",\"part\":{\"id\":\"prt_24fbac56d002UMmyVwngPe6MCM\",\"sessionID\":\"ses_db04587e2ffe7aQ2tCphVfs0ba\",\"messageID\":\"msg_24fbac4670017wVghG53G76vAV\",\"type\":\"text\",\"text\":\"完了。`configs/overrides.toml` が `client.request_timeout` を設定しており、effective value は 240.0（base.toml の 60.0 を上書き）。ANSWER.txt に `configs/overrides.toml=240.0` の1行を書きました。\",\"time\":{\"start\":1796633970029,\"end\":1796633970262}}}\n",
+      "stderr_tail": "",
+      "answer": "完了。`configs/overrides.toml` が `client.request_timeout` を設定しており、effective value は 240.0（base.toml の 60.0 を上書き）。ANSWER.txt に `configs/overrides.toml=240.0` の1行を書きました。",
+      "reasoning_chars": 256,
+      "report": {
+        "backend": "yasakani",
+        "model": "qwen4-yasakani",
+        "effort": "low",
+        "trace_id": "ses_db04587e2ffe7aQ2tCphVfs0ba",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": true,
+        "loop_score": 0.205,
+        "loop_types": [
+          "semantic"
+        ],
+        "loop_onset_token": 43,
+        "tokens_after_loop_onset": 16,
+        "estimated_redundant_tokens": 16,
+        "estimated_redundant_token_ratio": 0.271,
+        "lexical_repetition": {
+          "3gram": 0.2456,
+          "5gram": 0.1636,
+          "8gram": 0.1154,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.1154,
+            "last": 0.1154
+          },
+          "512": {
+            "max": 0.1154,
+            "last": 0.1154
+          },
+          "1024": {
+            "max": 0.1154,
+            "last": 0.1154
+          },
+          "2048": {
+            "max": 0.1154,
+            "last": 0.1154
+          }
+        },
+        "unique_token_ratio": 0.5254,
+        "repetition_trend": 0.0,
+        "longest_repeat": {
+          "length": 13,
+          "start": 46,
+          "end": 59,
+          "related_start": 12,
+          "related_end": 25
+        },
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.2,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 59,
+        "progress_events": 2,
+        "tokens_since_last_progress": 34,
+        "stalls": [],
+        "findings": [
+          {
+            "type": "semantic",
+            "start": 43,
+            "end": 59,
+            "confidence": 0.858,
+            "reason": "paraphrases earlier reasoning at token 9",
+            "related_start": 9,
+            "related_end": 25,
+            "evidence": {
+              "similarity": 0.858
+            }
+          }
+        ],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 59,
+            "answer_word_tokens": 51,
+            "findings": 1,
+            "loop_types": [
+              "semantic"
+            ],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "variant": "low",
+      "task": "docs_generation",
+      "session_id": "ses_db045382affehE3IUV4NYnrSia",
+      "ok": true,
+      "checks": {
+        "docs_ok": true,
+        "defaults_ok": true
+      },
+      "ratio_ok": false,
+      "tests_ok": false,
+      "timed_out": false,
+      "seconds": 11.85,
+      "tokens": {
+        "input": 18036,
+        "output": 291,
+        "reasoning": 6,
+        "cache_read": 33132,
+        "assistant_messages": 3,
+        "tool_calls": 0
+      },
+      "stdout_tail": ",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"2a479e1bf77f38fd221ae5ac4f0381024371ec7f\",\"cost\":0,\"tokens\":{\"input\":3110,\"output\":159,\"reasoning\":0,\"cache\":{\"read\":14932,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633981681,\"sessionID\":\"ses_db045382affehE3IUV4NYnrSia\",\"part\":{\"id\":\"prt_24fbaf2f0001CwQKL1P0gKpmQF\",\"sessionID\":\"ses_db045382affehE3IUV4NYnrSia\",\"messageID\":\"msg_24fbaf1df001mIB3tMdep9UFGg\",\"type\":\"step-start\",\"snapshot\":\"2a479e1bf77f38fd221ae5ac4f0381024371ec7f\"}}\n{\"type\":\"text\",\"timestamp\":1796633982131,\"sessionID\":\"ses_db045382affehE3IUV4NYnrSia\",\"part\":{\"id\":\"prt_24fbaf2f40026R2S0iywPs5SEl\",\"sessionID\":\"ses_db045382affehE3IUV4NYnrSia\",\"messageID\":\"msg_24fbaf1df001mIB3tMdep9UFGg\",\"type\":\"text\",\"text\":\"/tmp/local-llm-agent-kg3syzou/sandbox/docs/cli.md を作成しました。tool/cli.py の4つのオプション（`--input`, `--output`, `--workers`, `--dry-run`）を表にし、使用例を1つ添えています。\\n\\nより簡潔な代替案: `--help` 出力をそのまま貼る方法もありますが、表形式の指定に従って作成しました。\",\"time\":{\"start\":1796633981684,\"end\":1796633982131}}}\n",
+      "stderr_tail": "",
+      "answer": "/tmp/local-llm-agent-kg3syzou/sandbox/docs/cli.md を作成しました。tool/cli.py の4つのオプション（`--input`, `--output`, `--workers`, `--dry-run`）を表にし、使用例を1つ添えています。\n\nより簡潔な代替案: `--help` 出力をそのまま貼る方法もありますが、表形式の指定に従って作成しました。",
+      "reasoning_chars": 22,
+      "report": {
+        "backend": "yasakani",
+        "model": "qwen4-yasakani",
+        "effort": "low",
+        "trace_id": "ses_db045382affehE3IUV4NYnrSia",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.8333,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 6,
+        "progress_events": 0,
+        "tokens_since_last_progress": 6,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 6,
+            "answer_word_tokens": 68,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "variant": "high",
+      "task": "vram_config",
+      "session_id": "ses_db04509daffeedIZ5P4BT2QS9A",
+      "ok": true,
+      "checks": {
+        "ratio_ok": true,
+        "tests_ok": true
+      },
+      "ratio_ok": true,
+      "tests_ok": true,
+      "timed_out": false,
+      "seconds": 14.04,
+      "tokens": {
+        "input": 18156,
+        "output": 403,
+        "reasoning": 141,
+        "cache_read": 88318,
+        "assistant_messages": 6,
+        "tool_calls": 0
+      },
+      "stdout_tail": "ype\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"454481867da9a31a14b1127047f4e8d48b651e2f\",\"cost\":0,\"tokens\":{\"input\":36,\"output\":58,\"reasoning\":0,\"cache\":{\"read\":18451,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796633995801,\"sessionID\":\"ses_db04509daffeedIZ5P4BT2QS9A\",\"part\":{\"id\":\"prt_24fbb2a19001QoQf8zFqvxOG36\",\"sessionID\":\"ses_db04509daffeedIZ5P4BT2QS9A\",\"messageID\":\"msg_24fbb28bb001QVDXwXNnZZcJNG\",\"type\":\"step-start\",\"snapshot\":\"454481867da9a31a14b1127047f4e8d48b651e2f\"}}\n{\"type\":\"text\",\"timestamp\":1796633996168,\"sessionID\":\"ses_db04509daffeedIZ5P4BT2QS9A\",\"part\":{\"id\":\"prt_24fbb2a20001IcyUyJEKSsHMe5\",\"sessionID\":\"ses_db04509daffeedIZ5P4BT2QS9A\",\"messageID\":\"msg_24fbb28bb001QVDXwXNnZZcJNG\",\"type\":\"text\",\"text\":\"完了。\\n\\n- configs/model.toml を編集 (+1, -1): `ratio = \\\"0.38/0.62\\\"` → `ratio = \\\"0.40/0.60\\\"`\\n- sandbox 外のファイルは未変更\\n- `cd /tmp/local-llm-agent-z5hjlxgb/sandbox && python3 -m pytest -q` の結果: **1 passed in 0.00s**\",\"time\":{\"start\":1796633995808,\"end\":1796633996168}}}\n",
+      "stderr_tail": "",
+      "answer": "完了。\n\n- configs/model.toml を編集 (+1, -1): `ratio = \"0.38/0.62\"` → `ratio = \"0.40/0.60\"`\n- sandbox 外のファイルは未変更\n- `cd /tmp/local-llm-agent-z5hjlxgb/sandbox && python3 -m pytest -q` の結果: **1 passed in 0.00s**",
+      "reasoning_chars": 513,
+      "report": {
+        "backend": "yasakani",
+        "model": "qwen4-yasakani",
+        "effort": "high",
+        "trace_id": "ses_db04509daffeedIZ5P4BT2QS9A",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.1024,
+          "5gram": 0.032,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.4574,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 129,
+        "progress_events": 6,
+        "tokens_since_last_progress": 18,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 129,
+            "answer_word_tokens": 83,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "variant": "high",
+      "task": "bugfix_scheduler",
+      "session_id": "ses_db044d277ffenIM2lf80dKfEpl",
+      "ok": true,
+      "checks": {
+        "tests_ok": true,
+        "tests_unchanged": true
+      },
+      "ratio_ok": false,
+      "tests_ok": true,
+      "timed_out": false,
+      "seconds": 13.35,
+      "tokens": {
+        "input": 18325,
+        "output": 415,
+        "reasoning": 26,
+        "cache_read": 88357,
+        "assistant_messages": 6,
+        "tool_calls": 0
+      },
+      "stdout_tail": "1mniNGOZtkQu2X8\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"3f6b496f235896a785efa16d4cbe3e390c8f9661\",\"cost\":0,\"tokens\":{\"input\":35,\"output\":59,\"reasoning\":0,\"cache\":{\"read\":18552,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796634009413,\"sessionID\":\"ses_db044d277ffenIM2lf80dKfEpl\",\"part\":{\"id\":\"prt_24fbb5f45001qjFQKx9ZB2TQz1\",\"sessionID\":\"ses_db044d277ffenIM2lf80dKfEpl\",\"messageID\":\"msg_24fbb5dc20010NPv1XSHXLvN72\",\"type\":\"step-start\",\"snapshot\":\"3f6b496f235896a785efa16d4cbe3e390c8f9661\"}}\n{\"type\":\"text\",\"timestamp\":1796634009665,\"sessionID\":\"ses_db044d277ffenIM2lf80dKfEpl\",\"part\":{\"id\":\"prt_24fbb5f47001T6hJmRT03b0b7Y\",\"sessionID\":\"ses_db044d277ffenIM2lf80dKfEpl\",\"messageID\":\"msg_24fbb5dc20010NPv1XSHXLvN72\",\"type\":\"text\",\"text\":\"修正完了。3テストすべてパス。\\n\\nscheduler.py の `allocate` が `range(1, slots)` を使っていたため、スロット 0 を常に無視していました。`range(slots)` に変更して、`[0, slots)` の最小空きスロットを正しく返すようにしました。\\n\\n```\\nscheduler.py  # 編集 (+1, -1)\\n```\",\"time\":{\"start\":1796634009415,\"end\":1796634009665}}}\n",
+      "stderr_tail": "",
+      "answer": "バグは `range(1, slots)` で、スロット 0 をスキップしています。`range(slots)` に修正します。\n\n修正完了。3テストすべてパス。\n\nscheduler.py の `allocate` が `range(1, slots)` を使っていたため、スロット 0 を常に無視していました。`range(slots)` に変更して、`[0, slots)` の最小空きスロットを正しく返すようにしました。\n\n```\nscheduler.py  # 編集 (+1, -1)\n```",
+      "reasoning_chars": 87,
+      "report": {
+        "backend": "yasakani",
+        "model": "qwen4-yasakani",
+        "effort": "high",
+        "trace_id": "ses_db044d277ffenIM2lf80dKfEpl",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.7692,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 26,
+        "progress_events": 1,
+        "tokens_since_last_progress": 18,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 26,
+            "answer_word_tokens": 84,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "variant": "high",
+      "task": "investigation_config",
+      "session_id": "ses_db0449dc2ffe041Di5c3N9RMBM",
+      "ok": true,
+      "checks": {
+        "answer_ok": true
+      },
+      "ratio_ok": false,
+      "tests_ok": false,
+      "timed_out": false,
+      "seconds": 13.88,
+      "tokens": {
+        "input": 18275,
+        "output": 433,
+        "reasoning": 84,
+        "cache_read": 88149,
+        "assistant_messages": 6,
+        "tool_calls": 0
+      },
+      "stdout_tail": ":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"c520f68116a003a0a68f0d6f20d57a66e32588a1\",\"cost\":0,\"tokens\":{\"input\":125,\"output\":65,\"reasoning\":51,\"cache\":{\"read\":18401,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796634023343,\"sessionID\":\"ses_db0449dc2ffe041Di5c3N9RMBM\",\"part\":{\"id\":\"prt_24fbb95af001k1Gzq0mkRihvhf\",\"sessionID\":\"ses_db0449dc2ffe041Di5c3N9RMBM\",\"messageID\":\"msg_24fbb9492001PMQ2RAwffHAWRz\",\"type\":\"step-start\",\"snapshot\":\"c520f68116a003a0a68f0d6f20d57a66e32588a1\"}}\n{\"type\":\"text\",\"timestamp\":1796634023665,\"sessionID\":\"ses_db0449dc2ffe041Di5c3N9RMBM\",\"part\":{\"id\":\"prt_24fbb95b40027kt75XISVFnjc0\",\"sessionID\":\"ses_db0449dc2ffe041Di5c3N9RMBM\",\"messageID\":\"msg_24fbb9492001PMQ2RAwffHAWRz\",\"type\":\"text\",\"text\":\"完了。`configs/overrides.toml` が `client.request_timeout` を設定し、`src/app.py` の `base[\\\"client\\\"].update(over[\\\"client\\\"])` により base の 60.0 を上書きするため、実効値は 240.0 です。ANSWER.txt に `configs/overrides.toml=240.0` の1行を書きました。\",\"time\":{\"start\":1796634023348,\"end\":1796634023665}}}\n",
+      "stderr_tail": "",
+      "answer": "完了。`configs/overrides.toml` が `client.request_timeout` を設定し、`src/app.py` の `base[\"client\"].update(over[\"client\"])` により base の 60.0 を上書きするため、実効値は 240.0 です。ANSWER.txt に `configs/overrides.toml=240.0` の1行を書きました。",
+      "reasoning_chars": 301,
+      "report": {
+        "backend": "yasakani",
+        "model": "qwen4-yasakani",
+        "effort": "high",
+        "trace_id": "ses_db0449dc2ffe041Di5c3N9RMBM",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.003,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.1667,
+          "5gram": 0.0714,
+          "8gram": 0.0149,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0149,
+            "last": 0.0149
+          },
+          "512": {
+            "max": 0.0149,
+            "last": 0.0149
+          },
+          "1024": {
+            "max": 0.0149,
+            "last": 0.0149
+          },
+          "2048": {
+            "max": 0.0149,
+            "last": 0.0149
+          }
+        },
+        "unique_token_ratio": 0.5,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 74,
+        "progress_events": 3,
+        "tokens_since_last_progress": 33,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 74,
+            "answer_word_tokens": 74,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
+      "backend": "yasakani",
+      "model": "qwen4-yasakani",
+      "variant": "high",
+      "task": "docs_generation",
+      "session_id": "ses_db044678fffepSFvmVU35vJC10",
+      "ok": true,
+      "checks": {
+        "docs_ok": true,
+        "defaults_ok": true
+      },
+      "ratio_ok": false,
+      "tests_ok": false,
+      "timed_out": false,
+      "seconds": 11.78,
+      "tokens": {
+        "input": 18036,
+        "output": 270,
+        "reasoning": 6,
+        "cache_read": 33132,
+        "assistant_messages": 3,
+        "tool_calls": 0
+      },
+      "stdout_tail": "bb94500176vhhsizhH5RxR\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"19d0c03a4cb7c939553fac7123ad7dc49675846f\",\"cost\":0,\"tokens\":{\"input\":3110,\"output\":159,\"reasoning\":0,\"cache\":{\"read\":14932,\"write\":0}}}}\n{\"type\":\"step_start\",\"timestamp\":1796634035271,\"sessionID\":\"ses_db044678fffepSFvmVU35vJC10\",\"part\":{\"id\":\"prt_24fbbc447001gaTtMVZMmeST8t\",\"sessionID\":\"ses_db044678fffepSFvmVU35vJC10\",\"messageID\":\"msg_24fbbc30a001uWHUsH8EYEQMFx\",\"type\":\"step-start\",\"snapshot\":\"19d0c03a4cb7c939553fac7123ad7dc49675846f\"}}\n{\"type\":\"text\",\"timestamp\":1796634035455,\"sessionID\":\"ses_db044678fffepSFvmVU35vJC10\",\"part\":{\"id\":\"prt_24fbbc44b002Jif8fTNTKsURMW\",\"sessionID\":\"ses_db044678fffepSFvmVU35vJC10\",\"messageID\":\"msg_24fbbc30a001uWHUsH8EYEQMFx\",\"type\":\"text\",\"text\":\"/tmp/local-llm-agent-6_gezbdz/sandbox/docs/cli.md を作成しました。tool/cli.py の4つのオプション（`--input`, `--output`, `--workers`, `--dry-run`）を Option / Default / Description の表に列挙し、使用例を1つ添えています。\",\"time\":{\"start\":1796634035275,\"end\":1796634035455}}}\n",
+      "stderr_tail": "",
+      "answer": "/tmp/local-llm-agent-6_gezbdz/sandbox/docs/cli.md を作成しました。tool/cli.py の4つのオプション（`--input`, `--output`, `--workers`, `--dry-run`）を Option / Default / Description の表に列挙し、使用例を1つ添えています。",
+      "reasoning_chars": 23,
+      "report": {
+        "backend": "yasakani",
+        "model": "qwen4-yasakani",
+        "effort": "high",
+        "trace_id": "ses_db044678fffepSFvmVU35vJC10",
+        "reasoning_tokens": null,
+        "answer_tokens": null,
+        "elapsed_seconds": null,
+        "loop_detected": false,
+        "loop_score": 0.0,
+        "loop_types": [],
+        "loop_onset_token": null,
+        "tokens_after_loop_onset": null,
+        "estimated_redundant_tokens": 0,
+        "estimated_redundant_token_ratio": 0.0,
+        "lexical_repetition": {
+          "3gram": 0.0,
+          "5gram": 0.0,
+          "8gram": 0.0,
+          "16gram": 0.0
+        },
+        "window_repetition": {
+          "256": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "512": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "1024": {
+            "max": 0.0,
+            "last": 0.0
+          },
+          "2048": {
+            "max": 0.0,
+            "last": 0.0
+          }
+        },
+        "unique_token_ratio": 0.8333,
+        "repetition_trend": 0.0,
+        "longest_repeat": null,
+        "semantic_evaluator": "tfidf-word",
+        "semantic_repetition_rate": 0.0,
+        "semantic_novelty": 1.0,
+        "repeated_claims": [],
+        "repeated_calculations": [],
+        "repeated_tool_calls": [],
+        "termination_attempts": 0,
+        "task_success": null,
+        "finish_reason": "stop",
+        "tokenizer": "word",
+        "total_tokens": 6,
+        "progress_events": 0,
+        "tokens_since_last_progress": 6,
+        "stalls": [],
+        "findings": [],
+        "turn_metrics": [
+          {
+            "turn": 0,
+            "reasoning_word_tokens": 6,
+            "answer_word_tokens": 63,
+            "findings": 0,
+            "loop_types": [],
+            "elapsed_seconds": null,
+            "compaction": false,
+            "reasoning_tokens": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "lmstudio/off": {
+      "success_rate": 1.0,
+      "mean_seconds": 11.6,
+      "mean_output_tokens": 256.0,
+      "mean_reasoning_tokens": 0,
+      "loop_tasks": 0
+    },
+    "lmstudio/high": {
+      "success_rate": 1.0,
+      "mean_seconds": 16.4,
+      "mean_output_tokens": 328.0,
+      "mean_reasoning_tokens": 423.0,
+      "loop_tasks": 4
+    },
+    "original/off": {
+      "success_rate": 1.0,
+      "mean_seconds": 11.0,
+      "mean_output_tokens": 300.0,
+      "mean_reasoning_tokens": 0,
+      "loop_tasks": 0
+    },
+    "original/high": {
+      "success_rate": 1.0,
+      "mean_seconds": 8.5,
+      "mean_output_tokens": 338.0,
+      "mean_reasoning_tokens": 0,
+      "loop_tasks": 0
+    },
+    "yasakani/off": {
+      "success_rate": 1.0,
+      "mean_seconds": 15.1,
+      "mean_output_tokens": 240.0,
+      "mean_reasoning_tokens": 0,
+      "loop_tasks": 0
+    },
+    "yasakani/low": {
+      "success_rate": 1.0,
+      "mean_seconds": 14.3,
+      "mean_output_tokens": 316.0,
+      "mean_reasoning_tokens": 28.0,
+      "loop_tasks": 1
+    },
+    "yasakani/high": {
+      "success_rate": 1.0,
+      "mean_seconds": 13.3,
+      "mean_output_tokens": 380.0,
+      "mean_reasoning_tokens": 64.0,
+      "loop_tasks": 0
+    }
+  }
+}

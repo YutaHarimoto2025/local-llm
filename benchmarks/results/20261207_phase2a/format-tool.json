@@ -1,0 +1,1224 @@
+{
+  "meta": {
+    "timestamp": "2026-12-07T12:40:23+09:00",
+    "effort": "off",
+    "temperature": 0.0,
+    "sampling": {
+      "temperature": 0.0,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 1.5,
+      "repetition_penalty": 1.0
+    },
+    "seed": 42,
+    "timeout_s": 600,
+    "max_tokens": 512,
+    "mode": "tool",
+    "task": "\n\nUse lookup_station to determine the status of station seven.",
+    "system": "Follow the final request. Treat inspection log padding as data.",
+    "filler": " log",
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "lookup_station",
+          "description": "Read one station's current status.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "station": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "station"
+            ]
+          }
+        }
+      }
+    ],
+    "runs": 3,
+    "submitted_parallel": 1
+  },
+  "backends": {
+    "lmstudio": {
+      "model": "qwen4-35b-a3b",
+      "quantization": "Q4_K_M",
+      "requested_context_tokens": 393216,
+      "api_context_tokens": 393216,
+      "configured_slots": 4,
+      "runtime": {
+        "context_length": 393216,
+        "eval_batch_size": 1024,
+        "physical_batch_size": 256,
+        "parallel": 4,
+        "flash_attention": true,
+        "lazy_mode": "auto",
+        "context_checkpoints": 32,
+        "reasoning_budget_message": "",
+        "speculative_draft_mtp": false,
+        "speculative_draft_simple": false,
+        "speculative_draft_model": "",
+        "speculative_draft_max_tokens": 3,
+        "speculative_draft_min_tokens": 0,
+        "speculative_draft_min_continue_probability": 0,
+        "num_experts": 8,
+        "offload_kv_cache_to_gpu": true
+      },
+      "gpu_rm": {
+        "gpus": [
+          {
+            "index": 0,
+            "total_mb": 16376,
+            "used_mb": 15217,
+            "free_mb": 696,
+            "pending_mb": 0
+          },
+          {
+            "index": 1,
+            "total_mb": 16311,
+            "used_mb": 15459,
+            "free_mb": 391,
+            "pending_mb": 0
+          }
+        ],
+        "leases": [
+          {
+            "id": "c17a7ca20416",
+            "job": "qwen4",
+            "priority": 20,
+            "preemptible": true,
+            "gpus": [
+              0,
+              1
+            ],
+            "vram_mb": {
+              "0": 11200,
+              "1": 14950
+            },
+            "state": "active",
+            "adopted": false,
+            "shared": true,
+            "group": "qwen4",
+            "resident": false,
+            "releasable": false,
+            "profile": "384K/4",
+            "age_s": 72.6,
+            "draining": false
+          }
+        ],
+        "waiters": [],
+        "blocked": [],
+        "config_path": "/home/ofam-hari/workspace/local-llm/configs/gpu-rm.toml"
+      },
+      "admission_s": 74.39071180301835,
+      "gpu_before": {
+        "0": {
+          "used": 3490,
+          "free": 12423,
+          "util": 2,
+          "temperature": 36,
+          "sm_clock_mhz": 210
+        },
+        "1": {
+          "used": 15185,
+          "free": 665,
+          "util": 0,
+          "temperature": 33,
+          "sm_clock_mhz": 2835
+        }
+      },
+      "gpu_ready": {
+        "0": {
+          "used": 15217,
+          "free": 696,
+          "util": 2,
+          "temperature": 37,
+          "sm_clock_mhz": 2505
+        },
+        "1": {
+          "used": 15459,
+          "free": 391,
+          "util": 56,
+          "temperature": 37,
+          "sm_clock_mhz": 2745
+        }
+      },
+      "warmup": {
+        "wall_s": 0.6276598239783198,
+        "api_s": 0.6274025149759836,
+        "ttft_s": 0.627263647998916,
+        "first_answer_s": null,
+        "prompt_tokens": 224,
+        "completion_tokens": 8,
+        "reasoning_tokens": 0,
+        "answer_tokens": 8,
+        "cached_tokens": null,
+        "timings": {},
+        "finish_reason": "length",
+        "saw_tool_call": true,
+        "cache_reply": null
+      },
+      "calibration": {
+        "wall_s": 0.25729257601778954,
+        "api_s": 0.2571862960176077,
+        "ttft_s": 0.25705769000342116,
+        "first_answer_s": null,
+        "prompt_tokens": 352,
+        "completion_tokens": 8,
+        "reasoning_tokens": 0,
+        "answer_tokens": 8,
+        "cached_tokens": null,
+        "timings": {},
+        "finish_reason": "length",
+        "saw_tool_call": true,
+        "cache_reply": null
+      },
+      "trials": [
+        {
+          "target_tokens": 1024,
+          "run": 0,
+          "nonces": [
+            "273c5573bc4c43d2b2e468d938a86ff9"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 0.7493340029905085,
+              "requests": [
+                {
+                  "wall_s": 0.7492508910072502,
+                  "api_s": 0.7491334399965126,
+                  "ttft_s": 0.5413149359810632,
+                  "first_answer_s": null,
+                  "prompt_tokens": 1189,
+                  "completion_tokens": 27,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 27,
+                  "cached_tokens": null,
+                  "timings": {},
+                  "finish_reason": "tool_calls",
+                  "saw_tool_call": true,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 175160.94863774,
+                  "gpu": {
+                    "0": {
+                      "used": 15217,
+                      "free": 696,
+                      "util": 2,
+                      "temperature": 37,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 56,
+                      "temperature": 33,
+                      "sm_clock_mhz": 2745
+                    }
+                  },
+                  "host_used_gib": 39.32,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 175161.483782414,
+                  "gpu": {
+                    "0": {
+                      "used": 15223,
+                      "free": 690,
+                      "util": 2,
+                      "temperature": 38,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 56,
+                      "temperature": 40,
+                      "sm_clock_mhz": 2820
+                    }
+                  },
+                  "host_used_gib": 39.22,
+                  "host_cpu_percent": 27.561837455830386
+                }
+              ],
+              "aggregate_tok_s": 36.0319962690149
+            }
+          }
+        },
+        {
+          "target_tokens": 1024,
+          "run": 1,
+          "nonces": [
+            "78e23ea63d8f41e49874cef7fdc5032c"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 0.7328200530027971,
+              "requests": [
+                {
+                  "wall_s": 0.7327404250099789,
+                  "api_s": 0.7326408660155721,
+                  "ttft_s": 0.5272324969992042,
+                  "first_answer_s": null,
+                  "prompt_tokens": 1186,
+                  "completion_tokens": 27,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 27,
+                  "cached_tokens": null,
+                  "timings": {},
+                  "finish_reason": "tool_calls",
+                  "saw_tool_call": true,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 175161.698668812,
+                  "gpu": {
+                    "0": {
+                      "used": 15223,
+                      "free": 690,
+                      "util": 14,
+                      "temperature": 38,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 62,
+                      "temperature": 39,
+                      "sm_clock_mhz": 2820
+                    }
+                  },
+                  "host_used_gib": 39.08,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 175162.239764586,
+                  "gpu": {
+                    "0": {
+                      "used": 15223,
+                      "free": 690,
+                      "util": 50,
+                      "temperature": 38,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 66,
+                      "temperature": 41,
+                      "sm_clock_mhz": 2820
+                    }
+                  },
+                  "host_used_gib": 39.32,
+                  "host_cpu_percent": 27.108784176847
+                }
+              ],
+              "aggregate_tok_s": 36.843969934181025
+            }
+          }
+        },
+        {
+          "target_tokens": 1024,
+          "run": 2,
+          "nonces": [
+            "5e86bb30ca0842eda31c9eea504e3c1e"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 0.7237043950008228,
+              "requests": [
+                {
+                  "wall_s": 0.7236532469978556,
+                  "api_s": 0.7235487859870773,
+                  "ttft_s": 0.5202312030014582,
+                  "first_answer_s": null,
+                  "prompt_tokens": 1185,
+                  "completion_tokens": 27,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 27,
+                  "cached_tokens": null,
+                  "timings": {},
+                  "finish_reason": "tool_calls",
+                  "saw_tool_call": true,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 175162.432226355,
+                  "gpu": {
+                    "0": {
+                      "used": 15223,
+                      "free": 690,
+                      "util": 50,
+                      "temperature": 38,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 66,
+                      "temperature": 38,
+                      "sm_clock_mhz": 2820
+                    }
+                  },
+                  "host_used_gib": 39.39,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 175162.972695905,
+                  "gpu": {
+                    "0": {
+                      "used": 15223,
+                      "free": 690,
+                      "util": 50,
+                      "temperature": 38,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15459,
+                      "free": 391,
+                      "util": 66,
+                      "temperature": 40,
+                      "sm_clock_mhz": 2820
+                    }
+                  },
+                  "host_used_gib": 39.56,
+                  "host_cpu_percent": 20.384391380314504
+                }
+              ],
+              "aggregate_tok_s": 37.30805034004153
+            }
+          }
+        }
+      ]
+    },
+    "original": {
+      "model": "qwen4-35b-a3b",
+      "quantization": "Q4_K_M",
+      "requested_context_tokens": 393216,
+      "api_context_tokens": 393216,
+      "configured_slots": 4,
+      "runtime": {
+        "build_info": "b1-845648f",
+        "generation_defaults": {
+          "params": {
+            "seed": 4294967295,
+            "temperature": 1.0,
+            "dynatemp_range": 0.0,
+            "dynatemp_exponent": 1.0,
+            "top_k": 20,
+            "top_p": 0.949999988079071,
+            "min_p": 0.05000000074505806,
+            "top_n_sigma": -1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612,
+            "typical_p": 1.0,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0,
+            "frequency_penalty": 0.0,
+            "dry_multiplier": 0.0,
+            "dry_base": 1.75,
+            "dry_allowed_length": 2,
+            "dry_penalty_last_n": 64,
+            "mirostat": 0,
+            "mirostat_tau": 5.0,
+            "mirostat_eta": 0.10000000149011612,
+            "adaptive_target": -1.0,
+            "adaptive_decay": 0.8999999761581421,
+            "max_tokens": -1,
+            "n_predict": -1,
+            "n_keep": 0,
+            "n_discard": 0,
+            "ignore_eos": false,
+            "stream": false,
+            "n_probs": 0,
+            "min_keep": 0,
+            "chat_format": "Content-only",
+            "reasoning_format": "none",
+            "reasoning_in_content": false,
+            "generation_prompt": "",
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "speculative.types": "none",
+            "timings_per_token": false,
+            "post_sampling_probs": false,
+            "backend_sampling": false,
+            "lora": []
+          },
+          "n_ctx": 393216
+        },
+        "chat_template": "{#- Qwen4 Jinja chat template for compatibility only. Deliberate omissions:\n    - tool-result ordering is limited to text-only runs with explicit tool_call_id.\n      Media runs keep input order: HF collects media before rendering this template.\n      Missing/null tool_call_id never falls back to id: newer HF versions strip null\n      fields before rendering, so these cases cannot be distinguished here.\n      For full Python ordering semantics, reorder messages before media collection.\n    - tool_calls[].function.arguments is only read as a dict; other types cause exceptions.\n    - no anti-injection: the encoder tokenizes data with allow_special=false, so message\n      text can never become a control token. A flat string cannot express that, and\n      re-tokenizing it does not reproduce the encoder's token ids -- use the Qwen4\n      tokenizer's apply_chat_template(tokenize=True) for exact ids.\n    - the generation blocks (return_assistant_tokens_mask) cover a whole assistant\n      body; the encoder additionally masks out media placeholders inside it.\n-#}\n{%- macro render_content(content) -%}\n    {%- if content is string -%}\n        {{- content -}}\n    {%- elif content is iterable and content is not mapping -%}\n        {%- for item in content -%}\n            {%- if item is string -%}\n                {{- item -}}\n            {%- elif item.get('type') == 'text' -%}\n                {{- item.get('text', '') | default('', true) -}}\n            {%- elif item.get('type') in ('image', 'image_url') -%}\n                {{- '<|vision_start|><|image_pad|><|vision_end|>' -}}\n            {%- elif item.get('type') in ('video', 'video_url') -%}\n                {{- '<|vision_start|><|video_pad|><|vision_end|>' -}}\n            {%- elif item.get('type') in ('audio', 'audio_url') -%}\n                {{- '<|audio_start|><|audio_pad|><|audio_end|>' -}}\n            {%- else -%}\n                {{- raise_exception('Unexpected content part type ' ~ item.get('type') ~ '. Supported types are text, image, image_url, video, video_url, audio and audio_url.') -}}\n            {%- endif -%}\n        {%- endfor -%}\n    {%- elif content is not none -%}\n        {{- content | tojson -}}\n    {%- endif -%}\n{%- endmacro -%}\n{%- macro render_reasoning(reasoning) -%}\n    {%- if reasoning is string -%}\n        {{- reasoning -}}\n    {%- elif reasoning is iterable and reasoning is not mapping -%}\n        {%- for item in reasoning -%}\n            {%- if item is string -%}\n                {{- item -}}\n            {%- elif item.get('type') in (none, 'text') -%}\n                {{- item.get('text', '') | default('', true) -}}\n            {%- else -%}\n                {{- item | tojson -}}\n            {%- endif -%}\n        {%- endfor -%}\n    {%- elif reasoning is not none -%}\n        {{- reasoning | tojson -}}\n    {%- endif -%}\n{%- endmacro -%}\n{%- macro render_tools(tools) -%}\n    {{- '# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\\n' -}}\n    {%- for tool in tools -%}\n        {%- if tool is not mapping -%}\n            {{- raise_exception('Unexpected tool spec ' ~ tool ~ '. Expected a function schema dict.') -}}\n        {%- elif tool.get('type') == 'function' and 'function' in tool -%}\n            {{- tool | tojson -}}\n        {%- elif 'function' in tool -%}\n            {{- ({'type': 'function', 'function': tool['function']}) | tojson -}}\n        {%- else -%}\n            {{- ({'type': 'function', 'function': tool}) | tojson -}}\n        {%- endif -%}\n        {{- '\\n' -}}\n    {%- endfor -%}\n    {{- '</tools>\\n\\nIf you choose to call a function, use exactly this format:\\n' -}}\n    {{- '<tool_call>\\n<function={function-name}>\\n<parameter={parameter-name}>\\n{parameter-value}\\n</parameter>\\n</function>\\n</tool_call>' -}}\n{%- endmacro -%}\n{%- macro render_tool_calls(tool_calls) -%}\n    {%- for tool_call in tool_calls -%}\n        {%- if tool_call.function is mapping -%}\n            {%- set name = tool_call.function.get('name', '') -%}\n            {%- set arguments = tool_call.function.get('arguments') -%}\n        {%- else -%}\n            {%- set name = tool_call.get('name', '') -%}\n            {%- set arguments = tool_call.get('arguments') -%}\n        {%- endif -%}\n        {{- '<tool_call>\\n<function=' ~ name ~ '>\\n' -}}\n        {%- if arguments is mapping -%}\n            {%- for arg_name, arg_value in arguments | items -%}\n                {{- '<parameter=' ~ (arg_name if arg_name is string else arg_name | tojson) ~ '>\\n' -}}\n                {{- arg_value if arg_value is string else arg_value | tojson -}}\n                {{- '\\n</parameter>\\n' -}}\n            {%- endfor -%}\n        {%- elif arguments is not none and (arguments is not string or (arguments | trim) != '')  -%}\n            {{- raise_exception('Unexpected argument types. Expected dict.') -}}\n        {%- endif -%}\n        {{- '</function>\\n</tool_call>' -}}\n    {%- endfor -%}\n{%- endmacro -%}\n{%- set enable_thinking = enable_thinking | default(none) -%}\n{%- if enable_thinking is not none and enable_thinking is not boolean -%}\n    {{- raise_exception('Unexpected enable_thinking ' ~ enable_thinking ~ '. Expected true, false or none.') -}}\n{%- endif -%}\n{%- set reasoning_effort = reasoning_effort | default(none) -%}\n{%- if reasoning_effort is not none and reasoning_effort not in ('xhigh', 'high', 'low', 'off') -%}\n    {{- raise_exception('Unexpected reasoning effort ' ~ reasoning_effort ~ '. Supported efforts are xhigh, high, low and off.') -}}\n{%- endif -%}\n{%- if enable_thinking is none -%}\n    {%- set effort = reasoning_effort if reasoning_effort is not none else 'high' -%}\n{%- elif enable_thinking -%}\n    {%- if reasoning_effort == 'off' -%}\n        {{- raise_exception('Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.') -}}\n    {%- endif -%}\n    {%- set effort = reasoning_effort if reasoning_effort is not none else 'high' -%}\n{%- else -%}\n    {%- if reasoning_effort is not none and reasoning_effort != 'off' -%}\n        {{- raise_exception('Conflicting thinking settings: enable_thinking=false with reasoning_effort=' ~ reasoning_effort ~ '.') -}}\n    {%- endif -%}\n    {%- set effort = 'off' -%}\n{%- endif -%}\n{%- set preserve_thinking = preserve_thinking | default(true) -%}\n{%- if preserve_thinking is not none and preserve_thinking is not boolean -%}\n    {{- raise_exception('Unexpected preserve_thinking ' ~ preserve_thinking ~ '. Expected true, false or none.') -}}\n{%- endif -%}\n{%- set preserve_thinking = true if preserve_thinking is none else preserve_thinking -%}\n{{- '<|im_start|>system\\n' + 'Reasoning effort is set to ' + effort + '.' -}}\n{%- if tools -%}\n    {{- '\\n\\n' -}}\n    {{- render_tools(tools) -}}\n{%- endif -%}\n{{- '<|im_end|>\\n' -}}\n{#- Sort text-only tool-result runs only when every explicit tool_call_id resolves. -#}\n{%- set order = namespace(messages=[], call_ids=[], pending=[], unresolved=false) -%}\n{%- for message in messages + [none] -%}\n    {%- if message is none or message.get('role') != 'tool' -%}\n        {%- if not order.unresolved -%}\n            {%- set order.pending = order.pending | sort(attribute='position') -%}\n        {%- endif -%}\n        {%- for item in order.pending -%}\n            {%- set order.messages = order.messages + [item.message] -%}\n        {%- endfor -%}\n        {%- set order.pending = [] -%}\n        {%- set order.unresolved = false -%}\n        {%- if message is not none -%}\n            {%- if message.get('role') == 'assistant' -%}\n                {%- set order.call_ids = [] -%}\n                {%- for call in message.get('tool_calls') or [] -%}\n                    {%- if call is mapping and call.get('id') is not none -%}\n                        {%- set order.call_ids = order.call_ids + [call.id | string] -%}\n                    {%- endif -%}\n                {%- endfor -%}\n            {%- endif -%}\n            {%- set order.messages = order.messages + [message] -%}\n        {%- endif -%}\n    {%- else -%}\n        {#- Do not reorder media independently of the processor's already-collected inputs. -#}\n        {%- set content = message.get('content') -%}\n        {%- if content is iterable and content is not string and content is not mapping -%}\n            {%- for part in content -%}\n                {%- if part is not string and (part is not mapping or part.get('type') != 'text') -%}\n                    {%- set order.unresolved = true -%}\n                {%- endif -%}\n            {%- endfor -%}\n        {%- elif content is not none and content is not string -%}\n            {%- set order.unresolved = true -%}\n        {%- endif -%}\n        {%- set cid = message.get('tool_call_id') -%}\n        {%- set match = namespace(position=none) -%}\n        {%- for call_id in order.call_ids -%}\n            {%- if cid is not none and call_id == (cid | string) and match.position is none -%}\n                {%- set match.position = loop.index0 -%}\n            {%- endif -%}\n        {%- endfor -%}\n        {%- if match.position is none -%}\n            {%- set order.unresolved = true -%}\n        {%- endif -%}\n        {%- set order.pending = order.pending + [{'position': match.position, 'message': message}] -%}\n    {%- endif -%}\n{%- endfor -%}\n{%- set messages = order.messages -%}\n{#- with preserve_thinking=false, reasoning survives only on and after the last user turn -#}\n{%- set ns = namespace(last_user=-1) -%}\n{%- if not preserve_thinking -%}\n    {%- for message in messages -%}\n        {%- if message.get('role') == 'user' -%}\n            {%- set ns.last_user = loop.index0 -%}\n        {%- endif -%}\n    {%- endfor -%}\n{%- endif -%}\n{%- for message in messages -%}\n    {%- set role = 'system' if message.get('role') == 'developer' else message.get('role') -%}\n    {%- if role in ('system', 'user') -%}\n        {{- '<|im_start|>' + role + '\\n' + render_content(message.get('content')) + '<|im_end|>\\n' -}}\n    {%- elif role == 'assistant' -%}\n        {%- if not preserve_thinking and loop.index0 < ns.last_user -%}\n            {%- set reasoning = '' -%}\n        {%- elif 'reasoning_content' in message -%}\n            {%- set reasoning = render_reasoning(message['reasoning_content']) | trim -%}\n        {%- elif 'reasoning' in message -%}\n            {%- set reasoning = render_reasoning(message['reasoning']) | trim -%}\n        {%- else -%}\n            {%- set reasoning = '' -%}\n        {%- endif -%}\n        {%- set content = render_content(message.get('content')) | trim -%}\n        {{- '<|im_start|>assistant\\n<think>' -}}\n        {#- Keep prefilled tags outside the assistant loss mask. -#}\n        {%- if effort == 'off' and not reasoning -%}\n            {{- '</think>' -}}\n            {%- set think_completion = '' -%}\n        {%- else -%}\n            {%- set think_completion = reasoning + '</think>' -%}\n        {%- endif -%}\n        {%- generation -%}\n        {{- think_completion + content -}}\n        {%- if message.get('tool_calls') -%}\n            {{- render_tool_calls(message['tool_calls']) -}}\n        {%- endif -%}\n        {{- '<|im_end|>' -}}\n        {%- endgeneration -%}\n        {{- '\\n' -}}\n    {%- elif role == 'tool' -%}\n        {{- '<|im_start|>tool\\n' + render_content(message.get('content')) + '\\n<|im_end|>\\n' -}}\n    {%- else -%}\n        {{- raise_exception('Unexpected message role ' ~ message.get('role') ~ '. Supported roles are system, developer, user, assistant and tool.') -}}\n    {%- endif -%}\n{%- endfor -%}\n{%- if add_generation_prompt -%}\n    {{- '<|im_start|>assistant\\n' -}}\n    {{- '<think>' -}}\n    {%- if effort == 'off' -%}\n        {{- '</think>' -}}\n    {%- endif -%}\n{%- endif -%}"
+      },
+      "gpu_rm": {
+        "gpus": [
+          {
+            "index": 0,
+            "total_mb": 16376,
+            "used_mb": 14106,
+            "free_mb": 1807,
+            "pending_mb": 0
+          },
+          {
+            "index": 1,
+            "total_mb": 16311,
+            "used_mb": 15515,
+            "free_mb": 335,
+            "pending_mb": 0
+          }
+        ],
+        "leases": [
+          {
+            "id": "bf26867879f8",
+            "job": "qwen4-original",
+            "priority": 20,
+            "preemptible": true,
+            "gpus": [
+              0,
+              1
+            ],
+            "vram_mb": {
+              "0": 10350,
+              "1": 15100
+            },
+            "state": "active",
+            "adopted": false,
+            "shared": true,
+            "group": "qwen4",
+            "resident": false,
+            "releasable": false,
+            "profile": "384K/4",
+            "age_s": 10.4,
+            "draining": false
+          }
+        ],
+        "waiters": [],
+        "blocked": [],
+        "config_path": "/home/ofam-hari/workspace/local-llm/configs/gpu-rm.toml"
+      },
+      "admission_s": 11.732830413006013,
+      "gpu_before": {
+        "0": {
+          "used": 15223,
+          "free": 690,
+          "util": 23,
+          "temperature": 38,
+          "sm_clock_mhz": 2505
+        },
+        "1": {
+          "used": 15459,
+          "free": 391,
+          "util": 65,
+          "temperature": 41,
+          "sm_clock_mhz": 2820
+        }
+      },
+      "gpu_ready": {
+        "0": {
+          "used": 14106,
+          "free": 1807,
+          "util": 14,
+          "temperature": 37,
+          "sm_clock_mhz": 2505
+        },
+        "1": {
+          "used": 15515,
+          "free": 335,
+          "util": 54,
+          "temperature": 36,
+          "sm_clock_mhz": 2827
+        }
+      },
+      "warmup": {
+        "wall_s": 0.5487038220162503,
+        "api_s": 0.5486239349993411,
+        "ttft_s": 0.5484971760015469,
+        "first_answer_s": null,
+        "prompt_tokens": 224,
+        "completion_tokens": 8,
+        "reasoning_tokens": 0,
+        "answer_tokens": 8,
+        "cached_tokens": 0,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 224,
+          "prompt_ms": 470.568,
+          "prompt_per_token_ms": 2.10075,
+          "prompt_per_second": 476.02046888016184,
+          "predicted_n": 8,
+          "predicted_ms": 74.708,
+          "predicted_per_token_ms": 10.672571428571429,
+          "predicted_per_second": 93.6981313915511
+        },
+        "finish_reason": "length",
+        "saw_tool_call": true,
+        "cache_reply": null
+      },
+      "calibration": {
+        "wall_s": 0.24285858499933966,
+        "api_s": 0.24277375699603,
+        "ttft_s": 0.24269409698899835,
+        "first_answer_s": null,
+        "prompt_tokens": 352,
+        "completion_tokens": 8,
+        "reasoning_tokens": 0,
+        "answer_tokens": 8,
+        "cached_tokens": 174,
+        "timings": {
+          "cache_n": 174,
+          "prompt_n": 178,
+          "prompt_ms": 165.648,
+          "prompt_per_token_ms": 0.9306067415730337,
+          "prompt_per_second": 1074.5677581377379,
+          "predicted_n": 8,
+          "predicted_ms": 75.062,
+          "predicted_per_token_ms": 10.723142857142857,
+          "predicted_per_second": 93.25624150702086
+        },
+        "finish_reason": "length",
+        "saw_tool_call": true,
+        "cache_reply": null
+      },
+      "trials": [
+        {
+          "target_tokens": 1024,
+          "run": 0,
+          "nonces": [
+            "273c5573bc4c43d2b2e468d938a86ff9"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 0.7200320640113205,
+              "requests": [
+                {
+                  "wall_s": 0.7199902300199028,
+                  "api_s": 0.7198963650153019,
+                  "ttft_s": 0.5284562630113214,
+                  "first_answer_s": null,
+                  "prompt_tokens": 1189,
+                  "completion_tokens": 27,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 27,
+                  "cached_tokens": 174,
+                  "timings": {
+                    "cache_n": 174,
+                    "prompt_n": 1015,
+                    "prompt_ms": 417.577,
+                    "prompt_per_token_ms": 0.4114059113300493,
+                    "prompt_per_second": 2430.689429733917,
+                    "predicted_n": 27,
+                    "predicted_ms": 262.878,
+                    "predicted_per_token_ms": 10.110692307692307,
+                    "predicted_per_second": 98.90519556600401
+                  },
+                  "finish_reason": "tool_calls",
+                  "saw_tool_call": true,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 175175.781760075,
+                  "gpu": {
+                    "0": {
+                      "used": 14106,
+                      "free": 1807,
+                      "util": 14,
+                      "temperature": 37,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 54,
+                      "temperature": 36,
+                      "sm_clock_mhz": 2827
+                    }
+                  },
+                  "host_used_gib": 39.53,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 175176.317137022,
+                  "gpu": {
+                    "0": {
+                      "used": 14112,
+                      "free": 1801,
+                      "util": 14,
+                      "temperature": 38,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 54,
+                      "temperature": 39,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 39.83,
+                  "host_cpu_percent": 20.740305522914216
+                }
+              ],
+              "aggregate_tok_s": 37.4983300737778
+            }
+          }
+        },
+        {
+          "target_tokens": 1024,
+          "run": 1,
+          "nonces": [
+            "78e23ea63d8f41e49874cef7fdc5032c"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 0.7290951900067739,
+              "requests": [
+                {
+                  "wall_s": 0.7290205039898865,
+                  "api_s": 0.7289194219920319,
+                  "ttft_s": 0.542606296017766,
+                  "first_answer_s": null,
+                  "prompt_tokens": 1186,
+                  "completion_tokens": 27,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 27,
+                  "cached_tokens": 174,
+                  "timings": {
+                    "cache_n": 174,
+                    "prompt_n": 1012,
+                    "prompt_ms": 422.358,
+                    "prompt_per_token_ms": 0.4173498023715415,
+                    "prompt_per_second": 2396.071579086936,
+                    "predicted_n": 27,
+                    "predicted_ms": 258.233,
+                    "predicted_per_token_ms": 9.932038461538461,
+                    "predicted_per_second": 100.68426575999194
+                  },
+                  "finish_reason": "tool_calls",
+                  "saw_tool_call": true,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 175176.50242197,
+                  "gpu": {
+                    "0": {
+                      "used": 14112,
+                      "free": 1801,
+                      "util": 27,
+                      "temperature": 38,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 54,
+                      "temperature": 40,
+                      "sm_clock_mhz": 2827
+                    }
+                  },
+                  "host_used_gib": 39.92,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 175177.035412873,
+                  "gpu": {
+                    "0": {
+                      "used": 14112,
+                      "free": 1801,
+                      "util": 28,
+                      "temperature": 38,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 54,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 39.83,
+                  "host_cpu_percent": 20.353982300884955
+                }
+              ],
+              "aggregate_tok_s": 37.03220151507123
+            }
+          }
+        },
+        {
+          "target_tokens": 1024,
+          "run": 2,
+          "nonces": [
+            "5e86bb30ca0842eda31c9eea504e3c1e"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 0.7279492550005671,
+              "requests": [
+                {
+                  "wall_s": 0.7278910659952089,
+                  "api_s": 0.7277853369887453,
+                  "ttft_s": 0.5420858970028348,
+                  "first_answer_s": null,
+                  "prompt_tokens": 1185,
+                  "completion_tokens": 27,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 27,
+                  "cached_tokens": 174,
+                  "timings": {
+                    "cache_n": 174,
+                    "prompt_n": 1011,
+                    "prompt_ms": 422.8,
+                    "prompt_per_token_ms": 0.41819980217606334,
+                    "prompt_per_second": 2391.2015137180697,
+                    "predicted_n": 27,
+                    "predicted_ms": 256.19,
+                    "predicted_per_token_ms": 9.853461538461538,
+                    "predicted_per_second": 101.48717748546001
+                  },
+                  "finish_reason": "tool_calls",
+                  "saw_tool_call": true,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 175177.232356309,
+                  "gpu": {
+                    "0": {
+                      "used": 14112,
+                      "free": 1801,
+                      "util": 28,
+                      "temperature": 39,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 58,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2827
+                    }
+                  },
+                  "host_used_gib": 39.94,
+                  "host_cpu_percent": null
+                },
+                {
+                  "t": 175177.785016085,
+                  "gpu": {
+                    "0": {
+                      "used": 14112,
+                      "free": 1801,
+                      "util": 46,
+                      "temperature": 38,
+                      "sm_clock_mhz": 2505
+                    },
+                    "1": {
+                      "used": 15515,
+                      "free": 335,
+                      "util": 55,
+                      "temperature": 42,
+                      "sm_clock_mhz": 2812
+                    }
+                  },
+                  "host_used_gib": 39.92,
+                  "host_cpu_percent": 19.73833902161547
+                }
+              ],
+              "aggregate_tok_s": 37.09049746878162
+            }
+          }
+        }
+      ]
+    },
+    "yasakani": {
+      "model": "qwen4-yasakani",
+      "quantization": "Speed-Light v2",
+      "requested_context_tokens": 524288,
+      "api_context_tokens": 524288,
+      "configured_slots": 1,
+      "runtime": {
+        "status": "ok",
+        "version": "0.6.6",
+        "model": "qwen4-yasakani",
+        "requests_total": 0,
+        "cached_tokens_total": 0,
+        "draft_accept_rate": 0.0,
+        "max_context_tokens": 524288,
+        "thinking_budget": 0
+      },
+      "gpu_rm": {
+        "gpus": [
+          {
+            "index": 0,
+            "total_mb": 16376,
+            "used_mb": 3479,
+            "free_mb": 12434,
+            "pending_mb": 0
+          },
+          {
+            "index": 1,
+            "total_mb": 16311,
+            "used_mb": 15187,
+            "free_mb": 663,
+            "pending_mb": 0
+          }
+        ],
+        "leases": [
+          {
+            "id": "0d2f0e490c96",
+            "job": "qwen4-yasakani",
+            "priority": 20,
+            "preemptible": true,
+            "gpus": [
+              1
+            ],
+            "vram_mb": {
+              "1": 15150
+            },
+            "state": "active",
+            "adopted": false,
+            "shared": true,
+            "group": "qwen4",
+            "resident": false,
+            "releasable": false,
+            "profile": "512K/1",
+            "age_s": 70.7,
+            "draining": false
+          }
+        ],
+        "waiters": [],
+        "blocked": [],
+        "config_path": "/home/ofam-hari/workspace/local-llm/configs/gpu-rm.toml"
+      },
+      "admission_s": 72.61908018699614,
+      "gpu_before": {
+        "0": {
+          "used": 14112,
+          "free": 1801,
+          "util": 46,
+          "temperature": 38,
+          "sm_clock_mhz": 2505
+        },
+        "1": {
+          "used": 15515,
+          "free": 335,
+          "util": 55,
+          "temperature": 41,
+          "sm_clock_mhz": 2812
+        }
+      },
+      "gpu_ready": {
+        "0": {
+          "used": 3479,
+          "free": 12434,
+          "util": 9,
+          "temperature": 35,
+          "sm_clock_mhz": 210
+        },
+        "1": {
+          "used": 15187,
+          "free": 663,
+          "util": 0,
+          "temperature": 46,
+          "sm_clock_mhz": 2662
+        }
+      },
+      "warmup": {
+        "wall_s": 0.14003373400191776,
+        "api_s": 0.13971396800479852,
+        "ttft_s": 0.08548942700144835,
+        "first_answer_s": 0.08549001000938006,
+        "prompt_tokens": 224,
+        "completion_tokens": 8,
+        "reasoning_tokens": 0,
+        "answer_tokens": 8,
+        "cached_tokens": 0,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 224,
+          "prompt_ms": 63.82849102374166,
+          "prompt_per_token_ms": 0.28494862064170384,
+          "prompt_per_second": 3509.4045998468127,
+          "predicted_n": 8,
+          "predicted_ms": 53.22716600494459,
+          "predicted_per_token_ms": 6.653395750618074,
+          "predicted_per_second": 150.29919119227262,
+          "draft_n": 12,
+          "draft_n_accepted": 4,
+          "draft_mode": "dflash2",
+          "draft_passes": 3,
+          "tokens_per_pass": 2.667
+        },
+        "finish_reason": "length",
+        "saw_tool_call": false,
+        "cache_reply": null
+      },
+      "calibration": {
+        "wall_s": 0.12611318202107213,
+        "api_s": 0.12605275999521837,
+        "ttft_s": 0.12576690799323842,
+        "first_answer_s": 0.12576736000482924,
+        "prompt_tokens": 352,
+        "completion_tokens": 8,
+        "reasoning_tokens": 0,
+        "answer_tokens": 8,
+        "cached_tokens": 0,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 352,
+          "prompt_ms": 92.06543897744268,
+          "prompt_per_token_ms": 0.2615495425495531,
+          "prompt_per_second": 3823.3674211475263,
+          "predicted_n": 8,
+          "predicted_ms": 32.01883699512109,
+          "predicted_per_token_ms": 4.0023546243901365,
+          "predicted_per_second": 249.85292255365206,
+          "draft_n": 9,
+          "draft_n_accepted": 5,
+          "draft_mode": "dflash2",
+          "draft_passes": 2,
+          "tokens_per_pass": 4.0
+        },
+        "finish_reason": "length",
+        "saw_tool_call": false,
+        "cache_reply": null
+      },
+      "trials": [
+        {
+          "target_tokens": 1024,
+          "run": 0,
+          "nonces": [
+            "273c5573bc4c43d2b2e468d938a86ff9"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 0.45133283600443974,
+              "requests": [
+                {
+                  "wall_s": 0.4511922879901249,
+                  "api_s": 0.4510837919951882,
+                  "ttft_s": 0.45057765298406594,
+                  "first_answer_s": null,
+                  "prompt_tokens": 1189,
+                  "completion_tokens": 27,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 27,
+                  "cached_tokens": 0,
+                  "timings": {
+                    "cache_n": 0,
+                    "prompt_n": 1189,
+                    "prompt_ms": 311.1225820030086,
+                    "prompt_per_token_ms": 0.26166743650379193,
+                    "prompt_per_second": 3821.6448074749596,
+                    "predicted_n": 27,
+                    "predicted_ms": 136.77981300861575,
+                    "predicted_per_token_ms": 5.065919000319102,
+                    "predicted_per_second": 197.3975501655297,
+                    "draft_n": 56,
+                    "draft_n_accepted": 18,
+                    "draft_mode": "dflash2",
+                    "draft_passes": 8,
+                    "tokens_per_pass": 3.375
+                  },
+                  "finish_reason": "tool_calls",
+                  "saw_tool_call": true,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 175250.951213633,
+                  "gpu": {
+                    "0": {
+                      "used": 3479,
+                      "free": 12434,
+                      "util": 9,
+                      "temperature": 35,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15187,
+                      "free": 663,
+                      "util": 0,
+                      "temperature": 36,
+                      "sm_clock_mhz": 2662
+                    }
+                  },
+                  "host_used_gib": 46.06,
+                  "host_cpu_percent": null
+                }
+              ],
+              "aggregate_tok_s": 59.82281333444661
+            }
+          }
+        },
+        {
+          "target_tokens": 1024,
+          "run": 1,
+          "nonces": [
+            "78e23ea63d8f41e49874cef7fdc5032c"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 0.4458918519958388,
+              "requests": [
+                {
+                  "wall_s": 0.44577052400563844,
+                  "api_s": 0.44568974801222794,
+                  "ttft_s": 0.4453278279979713,
+                  "first_answer_s": null,
+                  "prompt_tokens": 1186,
+                  "completion_tokens": 27,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 27,
+                  "cached_tokens": 0,
+                  "timings": {
+                    "cache_n": 0,
+                    "prompt_n": 1186,
+                    "prompt_ms": 310.6163060001563,
+                    "prompt_per_token_ms": 0.2619024502530829,
+                    "prompt_per_second": 3818.21551892193,
+                    "predicted_n": 27,
+                    "predicted_ms": 131.4618739997968,
+                    "predicted_per_token_ms": 4.8689582962887705,
+                    "predicted_per_second": 205.38274085490164,
+                    "draft_n": 56,
+                    "draft_n_accepted": 18,
+                    "draft_mode": "dflash2",
+                    "draft_passes": 8,
+                    "tokens_per_pass": 3.375
+                  },
+                  "finish_reason": "tool_calls",
+                  "saw_tool_call": true,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 175251.403672991,
+                  "gpu": {
+                    "0": {
+                      "used": 3479,
+                      "free": 12434,
+                      "util": 9,
+                      "temperature": 35,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15189,
+                      "free": 661,
+                      "util": 100,
+                      "temperature": 45,
+                      "sm_clock_mhz": 2782
+                    }
+                  },
+                  "host_used_gib": 46.11,
+                  "host_cpu_percent": null
+                }
+              ],
+              "aggregate_tok_s": 60.55279969603924
+            }
+          }
+        },
+        {
+          "target_tokens": 1024,
+          "run": 2,
+          "nonces": [
+            "5e86bb30ca0842eda31c9eea504e3c1e"
+          ],
+          "filler_repeats": 960,
+          "conditions": {
+            "initial": {
+              "wall_s": 0.44341069099027663,
+              "requests": [
+                {
+                  "wall_s": 0.44335213297745213,
+                  "api_s": 0.44327326101483777,
+                  "ttft_s": 0.4429639040026814,
+                  "first_answer_s": null,
+                  "prompt_tokens": 1185,
+                  "completion_tokens": 27,
+                  "reasoning_tokens": 0,
+                  "answer_tokens": 27,
+                  "cached_tokens": 0,
+                  "timings": {
+                    "cache_n": 0,
+                    "prompt_n": 1185,
+                    "prompt_ms": 310.02903199987486,
+                    "prompt_per_token_ms": 0.2616278751053796,
+                    "prompt_per_second": 3822.2226878432416,
+                    "predicted_n": 27,
+                    "predicted_ms": 131.3665669877082,
+                    "predicted_per_token_ms": 4.865428406952156,
+                    "predicted_per_second": 205.53174692101342,
+                    "draft_n": 56,
+                    "draft_n_accepted": 18,
+                    "draft_mode": "dflash2",
+                    "draft_passes": 8,
+                    "tokens_per_pass": 3.375
+                  },
+                  "finish_reason": "tool_calls",
+                  "saw_tool_call": true,
+                  "cache_reply": null
+                }
+              ],
+              "samples": [
+                {
+                  "t": 175251.850335117,
+                  "gpu": {
+                    "0": {
+                      "used": 3479,
+                      "free": 12434,
+                      "util": 7,
+                      "temperature": 35,
+                      "sm_clock_mhz": 210
+                    },
+                    "1": {
+                      "used": 15189,
+                      "free": 661,
+                      "util": 100,
+                      "temperature": 46,
+                      "sm_clock_mhz": 2790
+                    }
+                  },
+                  "host_used_gib": 46.05,
+                  "host_cpu_percent": null
+                }
+              ],
+              "aggregate_tok_s": 60.89163060029166
+            }
+          }
+        }
+      ]
+    }
+  }
+}

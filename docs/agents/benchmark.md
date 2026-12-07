@@ -36,6 +36,12 @@ Prefix Cache の初回にも、システムプロンプトなど一部が再利�
 同じ測定キャンペーンの品質50問は `--quality`、Agent タスク結果は `--agent` で
 共通性能の報告に追加できます。
 
+2026-12-07 の [@docs/report/20261207-three-backend-baseline.html](../report/20261207-three-backend-baseline.html)
+は、入力長1K〜256K、同時送信1〜4件、出力形式別、長入力の Prefix Cache、上限付近の生成、
+品質50問と既存 Agent タスクの結果をまとめています。生データは  benchmarks/results/20261207_phase2a/  です。
+LM Studio の JSON 測定は `json_object` が拒否されたため未取得です。
+再測定では3バックエンドとも `json_schema` を指定します。
+
 ### 改良候補の採用判定
 
 短入力の予備測定では初回 TTFT の相対標準偏差は0.3〜4.5%でした。
