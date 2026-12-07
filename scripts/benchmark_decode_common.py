@@ -43,6 +43,16 @@ TOOLS = [{"type": "function", "function": {
     "parameters": {"type": "object", "properties": {"station": {"type": "integer"}},
                    "required": ["station"]},
 }}]
+JSON_FORMAT = {"type": "json_schema", "json_schema": {
+    "name": "station_status",
+    "strict": True,
+    "schema": {
+        "type": "object",
+        "properties": {"station": {"type": "integer"}, "status": {"type": "string"}},
+        "required": ["station", "status"],
+        "additionalProperties": False,
+    },
+}}
 QUANTIZATION = {"lmstudio": "Q4_K_M", "original": "Q4_K_M", "yasakani": "Speed-Light v2"}
 SEED = 42
 CONTEXT_MARGIN = 512
@@ -104,7 +114,7 @@ def _request(client: LocalLLMClient, prompt: str, mode: str, timeout: float,
     body = client._build_body(
         prompt, effort=effort, system=SYSTEM, history=history, images=None,
         max_tokens=max_tokens or MAX_TOKENS.get(mode, 512), temperature=0.0, stream=True,
-        response_format={"type": "json_object"} if mode == "json" else None,
+        response_format=JSON_FORMAT if mode == "json" else None,
     )
     body["seed"] = SEED
     if mode == "tool":
@@ -237,6 +247,7 @@ def main() -> int:
             "seed": SEED, "timeout_s": args.timeout, "max_tokens": max_tokens,
             "mode": mode, "task": task, "system": SYSTEM, "filler": FILLER,
             "tools": TOOLS if mode == "tool" else None,
+            "response_format": JSON_FORMAT if mode == "json" else None,
             "runs": args.runs, "submitted_parallel": args.parallel,
         },
         "backends": {},

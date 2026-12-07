@@ -72,7 +72,7 @@ def _sections(path: Path) -> list[dict]:
     for backend, profile in raw["backends"].items():
         label = _LABELS.get(backend, backend)
         slots = profile.get("configured_slots")
-        status = profile.get("error") or "—"
+        status = profile.get("calibration", {}).get("error") or profile.get("error") or "—"
         profiles.append([label, profile.get("quantization"), profile.get("requested_context_tokens"),
                          profile.get("api_context_tokens") or "未取得", slots or "未取得",
                          round(profile["admission_s"], 3), status])
@@ -177,6 +177,7 @@ def main() -> None:
     parser.add_argument("--agent", type=Path, help="Agent task results from the same campaign")
     parser.add_argument("--date", required=True)
     parser.add_argument("--slug", required=True)
+    parser.add_argument("--title", default="LM Studio・YASAKANI・feat.hari の共通性能測定")
     args = parser.parse_args()
     sections = [section for path in args.results for section in _sections(path)]
     if args.quality:
@@ -185,10 +186,17 @@ def main() -> None:
         sections.extend(quality["sections"])
     if args.agent:
         agent = json.loads(args.agent.read_text())
+        original_high = [row["tokens"].get("reasoning") for row in agent["results"]
+                         if row["backend"] == "original" and row["variant"] == "high"]
+        effort_note = (
+            "feat.hari/high は今回の Agent 経路で思考トークンが記録されず、"
+            "high が実効設定として適用されたかは確認できていません。"
+            if original_high and all(value == 0 for value in original_high) else ""
+        )
         sections.append({
             "heading": "Agent タスク",
             "table": {
-                "headers": ["構成", "タスク", "結果", "処理秒", "LLM 応答数", "ツール呼び出し数",
+                "headers": ["構成", "タスク", "結果", "処理秒", "LLM 応答数", "記録されたツール呼び出し数",
                             "キャッシュ済み入力トークン", "思考トークン"],
                 "rows": [
                     [f"{row['backend']}/{row['variant']}", row["task"], "成功" if row["ok"] else "失敗",
@@ -200,12 +208,15 @@ def main() -> None:
                     for row in agent["results"]
                 ],
             },
+            "note": "ツール呼び出し数は保存されたトレース上の件数です。実行回数との一致は未検証です。"
+                    + effort_note,
         })
     spec = {
         "slug": args.slug, "date": args.date,
-        "title": "LM Studio・YASAKANI・feat.hari の共通性能測定",
+        "title": args.title,
         "lead": "同じ入力を送った各バックエンドの実測値です。"
-                "YASAKANI は量子化が異なるため、エンジンによる差と量子化による差は分離できません。",
+                "YASAKANI は量子化が異なるため、エンジンによる差と量子化による差は分離できません。"
+                "上限付近の測定は入力を送って生成が完了したことを示します。入力内の情報を取り出せるかは別の評価です。",
         "sections": sections,
     }
     with args.spec.open("x") as output:
