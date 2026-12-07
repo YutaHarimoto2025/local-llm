@@ -118,6 +118,13 @@ docs/report/20261207-feat-hari-spec-ngram.html。
 
 ## 制約と未実施
 
+- 固定ビルドに `draft-mtp` があり、手元の Q4_K_M の GGUF にも nextn の予測ヘッドが1層あります。
+  384K・4並列でヘッドを読み込んでドラフトを採択できるかは未確認です。
+- 手元の YASAKANI 用 DFlash2 ドラフトは .yskn 形式です。固定ビルドの
+  [DFlash2 手順](https://github.com/ggml-org/llama.cpp/blob/845648f8a0a74c018feeb2209df046b16cb7522a/docs/speculative.md#dflash2-draft-dflash2)
+  が要求する互換 GGUF ドラフトはローカルにありません。費用対効果は未測定です。
+- 上流の ngram-mod は採択率25%未満が5回続くと共有のハッシュ表をリセットします。
+  リクエストごとの処理時間を基準にドラフトを休止する挙動は、固定ビルドでは確認していません。
 - MTP は有効にしていません。384K での KV 確保と Gated DeltaNet の
   再帰状態ロールバックを評価してから判断します。
 - 投機的デコードは ngram 系の初期評価のみです。DFlash2 と MTP は未評価です。
