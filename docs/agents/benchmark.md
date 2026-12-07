@@ -17,6 +17,23 @@ GPU ごとのピーク VRAM と、同一時刻の合計ピークを別項目で�
 bind し、 --unshare-all  でネットワーク・PID・IPC 等を分離し、一時 directory だけを書き込み可能に
 します。実行は  /usr/bin/python3 -I  です。結果には  sandbox=bwrap  を記録します。
 
+## 3バックエンドの性能比較
+
+    PYTHONPATH=src python3 scripts/benchmark_decode_common.py --mode prose --out benchmarks/results/prose.json
+    PYTHONPATH=src python3 scripts/benchmark_decode_common.py --mode cache --out benchmarks/results/cache.json
+    PYTHONPATH=src python3 scripts/benchmark_decode_common.py --mode prose --parallel 4 --lengths 4k --out benchmarks/results/parallel-4.json
+    python3 scripts/backend_baseline_report.py /tmp/opencode/baseline-spec.json --date 2026-12-07 --slug three-backend-baseline benchmarks/results/prose.json benchmarks/results/cache.json
+    python3 scripts/generate_benchmark_report.py /tmp/opencode/baseline-spec.json
+
+3バックエンドに同じ入力を送り、API が返す実トークン数を記録します。
+各条件は既定で3試行です。入力長の `max` は API が返す上限から出力枠と余裕を引いた値で、
+通常の共通入力とは区別します。YASAKANI の Qwen4 への複数同時送信は直列キュー処理です。
+
+TTFT は思考・回答・ツール呼び出しのいずれかが最初に届くまでの時間です。
+最初の回答本文が届くまでの時間も別に保存します。Prefill と Decode の速度には
+エンジンが返した計時値を使い、未取得の場合は取得不可と表示します。
+Prefix Cache の初回にも、システムプロンプトなど一部が再利用される場合があります。
+
 ## 品質ベンチマーク（50問）
 
     local-llm benchmark --suite quality --backend lmstudio --effort high
@@ -57,7 +74,8 @@ docs/report/20261207-quality-baseline-v1.1.html。v1.0 との差は text-buffer 
 
 複数の結果 JSON から HTML 報告の spec を作る場合:
 
-    python3 scripts/quality_report.py /tmp/opencode/quality-spec.json benchmarks/results/bench-*.json
+    python3 scripts/quality_report.py /tmp/opencode/quality-spec.json \
+      benchmarks/results/quality-run/bench-*.json --date 2026-12-07 --slug quality-comparison
     python3 scripts/generate_benchmark_report.py /tmp/opencode/quality-spec.json
 
 標準の品質HTMLには、50問のケース別正誤ヒートマップ、ケース別の推論時間と

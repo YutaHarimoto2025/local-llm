@@ -243,10 +243,12 @@ class LocalLLMClient:
         )
         started = time.monotonic()
         first = None
+        first_answer = None
         text: list[str] = []
         reasoning: list[str] = []
         usage = Usage()
         finish_reason = None
+        metadata: dict[str, Any] = {}
         try:
             with urllib.request.urlopen(request, timeout=timeout or self.settings.request_timeout) as response:
                 for raw_line in response:
@@ -261,6 +263,9 @@ class LocalLLMClient:
                     data = json.loads(chunk)
                     if data.get("usage"):
                         usage = Usage.from_api(data["usage"])
+                        metadata["usage"] = data["usage"]
+                    if isinstance(data.get("timings"), dict):
+                        metadata["timings"] = data["timings"]
                     choices = data.get("choices") or []
                     if not choices:
                         continue
@@ -268,11 +273,17 @@ class LocalLLMClient:
                     if choice.get("finish_reason"):
                         finish_reason = choice["finish_reason"]
                     delta = choice.get("delta") or {}
+                    if delta.get("tool_calls"):
+                        metadata["saw_tool_call"] = True
+                        if first is None:
+                            first = time.monotonic() - started
                     for kind, key, sink in (("reasoning", "reasoning_content", reasoning), ("text", "content", text)):
                         piece = delta.get(key) or ""
                         if piece:
                             if first is None:
                                 first = time.monotonic() - started
+                            if kind == "text" and first_answer is None:
+                                first_answer = time.monotonic() - started
                             sink.append(piece)
                             yield StreamEvent(kind=kind, text=piece)
         except urllib.error.HTTPError as exc:
@@ -293,6 +304,8 @@ class LocalLLMClient:
             total_s=total,
             tokens_per_second=(usage.completion_tokens / total) if usage.completion_tokens else None,
             finish_reason=finish_reason,
+            raw=metadata,
+            first_answer_s=first_answer,
         )
         yield StreamEvent(kind="done", result=result)
 

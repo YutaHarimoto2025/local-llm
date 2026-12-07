@@ -34,6 +34,7 @@ class AskResult:
     tokens_per_second: float | None
     finish_reason: str | None = None
     raw: dict[str, Any] = field(default_factory=dict, repr=False)
+    first_answer_s: float | None = None
 
     @property
     def output_tokens(self) -> int | None:

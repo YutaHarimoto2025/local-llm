@@ -66,7 +66,7 @@ reasoning_tokens、output_tokens が入ります。
 複数の結果 JSON から、構成別・難易度別・分野別の表を持つ spec を生成します。
 
     python3 scripts/quality_report.py /tmp/opencode/quality-spec.json \
-      benchmarks/results/bench-*.json --date 2026-12-07 --slug quality-comparison
+      benchmarks/results/quality-run/bench-*.json --date 2026-12-07 --slug quality-comparison
     python3 scripts/generate_benchmark_report.py /tmp/opencode/quality-spec.json
     python3 scripts/generate_benchmark_report.py --index
 

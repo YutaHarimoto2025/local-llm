@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import io
+import json
+
 import pytest
 
 from local_llm.client import LocalLLMClient
@@ -35,6 +38,7 @@ def test_sampling_matches_qwen_recommendation() -> None:
     off = settings.sampling("off")
     assert (high["temperature"], high["top_p"], high["top_k"]) == (1.0, 0.95, 20)
     assert (off["temperature"], off["top_p"], off["top_k"], off["presence_penalty"]) == (0.7, 0.80, 20, 1.5)
+    assert settings.sampling("low") == high
 
 
 def test_effort_maps_to_reasoning_effort() -> None:
@@ -47,6 +51,26 @@ def test_effort_maps_to_reasoning_effort() -> None:
 def test_unsupported_effort_rejected() -> None:
     with pytest.raises(UnsupportedFeature):
         body("xhigh")
+    with pytest.raises(UnsupportedFeature):
+        body("low")
+
+
+def test_stream_preserves_engine_timings_and_first_answer(monkeypatch) -> None:
+    chunks = [
+        {"choices": [{"delta": {"reasoning_content": "think"}}]},
+        {"choices": [{"delta": {"content": "answer"}, "finish_reason": "stop"}]},
+        {"usage": {"prompt_tokens": 10, "prompt_tokens_details": {"cached_tokens": 8}},
+         "timings": {"prompt_n": 2, "prompt_ms": 5}},
+    ]
+    response = io.BytesIO("".join(f"data: {json.dumps(chunk)}\n\n" for chunk in chunks).encode())
+    monkeypatch.setattr("urllib.request.urlopen", lambda *args, **kwargs: response)
+    events = list(client().stream("question"))
+    result = events[-1].result
+    assert result is not None
+    assert result.ttft_s is not None and result.first_answer_s is not None
+    assert result.ttft_s <= result.first_answer_s
+    assert result.raw["timings"]["prompt_n"] == 2
+    assert result.raw["usage"]["prompt_tokens_details"]["cached_tokens"] == 8
 
 
 def test_system_suffix_is_sent_without_replacing_existing_system() -> None:
