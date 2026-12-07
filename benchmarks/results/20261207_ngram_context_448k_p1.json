@@ -1,0 +1,10 @@
+{
+ "context": 458752,
+ "parallel": 1,
+ "ok": true,
+ "load_s": 5.05,
+ "vram": [
+  "0, 14550 MiB, 1363 MiB",
+  "1, 15747 MiB, 103 MiB"
+ ]
+}

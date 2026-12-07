@@ -28,6 +28,7 @@ SPEC = ["--spec-type", "ngram-mod", "--spec-ngram-mod-n-min", "48",
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--effort", default="high")
+    parser.add_argument("--spec", default="ngram-mod", choices=["none", "ngram-mod"])
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--context", type=int, default=393216)
     parser.add_argument("--parallel", type=int, default=4)
@@ -43,8 +44,10 @@ def main() -> int:
         "-ngl", "all", "-b", "1024", "-ub", "256", "-a", "qwen4-35b-a3b",
         "--host", "127.0.0.1", "--port", "8791", "--jinja",
         "--reasoning-format", "deepseek", "--no-webui", "--no-mmproj-offload",
-        "--log-file", str(log_path), *SPEC,
+        "--log-file", str(log_path),
     ]
+    if args.spec == "ngram-mod":
+        command += SPEC
     settings = load_settings()
     with GpuManagerClient(settings.rm_socket).lease(job="qwen4-original", timeout=600, load=False):
         log = log_path.open("ab")

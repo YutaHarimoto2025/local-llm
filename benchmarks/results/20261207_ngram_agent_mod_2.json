@@ -1,0 +1,223 @@
+{
+ "spec": "ngram-mod",
+ "spec_args": [
+  "--spec-ngram-mod-n-min",
+  "48",
+  "--spec-ngram-mod-n-max",
+  "64",
+  "--spec-ngram-mod-n-match",
+  "24"
+ ],
+ "context": 393216,
+ "parallel": 4,
+ "command": [
+  "/home/ofam-hari/opt/llama.cpp-feat-hari/build-feat-hari/bin/llama-server",
+  "-m",
+  "/home/ofam-hari/.lmstudio/models/lmstudio-community/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q4_K_M.gguf",
+  "-mm",
+  "/home/ofam-hari/.lmstudio/models/lmstudio-community/Qwen4-35B-A3B-GGUF/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "-c",
+  "393216",
+  "-np",
+  "4",
+  "-fa",
+  "on",
+  "-kvu",
+  "-ctk",
+  "q4_0",
+  "-ctv",
+  "q4_0",
+  "-sm",
+  "layer",
+  "-ts",
+  "0.38,0.62",
+  "-ngl",
+  "all",
+  "-b",
+  "1024",
+  "-ub",
+  "256",
+  "-a",
+  "qwen4-35b-a3b",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8791",
+  "--jinja",
+  "--reasoning-format",
+  "deepseek",
+  "--no-webui",
+  "--no-mmproj-offload",
+  "--metrics",
+  "--log-file",
+  "/home/ofam-hari/.cache/feat-hari/spec-bench/agent-ngram-mod-393216-4.log",
+  "--spec-type",
+  "ngram-mod",
+  "--spec-ngram-mod-n-min",
+  "48",
+  "--spec-ngram-mod-n-max",
+  "64",
+  "--spec-ngram-mod-n-match",
+  "24"
+ ],
+ "ttft": {
+  "ttft_s": 0.11,
+  "wall_s": 0.786,
+  "usage": {
+   "completion_tokens": 76,
+   "prompt_tokens": 31,
+   "total_tokens": 107,
+   "prompt_tokens_details": {
+    "cached_tokens": 13
+   }
+  },
+  "timings": {
+   "cache_n": 13,
+   "prompt_n": 18,
+   "prompt_ms": 108.446,
+   "prompt_per_token_ms": 6.024777777777778,
+   "prompt_per_second": 165.98122567913987,
+   "predicted_n": 76,
+   "predicted_ms": 676.765,
+   "predicted_per_token_ms": 9.023533333333333,
+   "predicted_per_second": 110.82133384557416
+  },
+  "text": "Prefix caching is a technique used in large language model inference where the key-value (KV) attention computations for a shared prompt prefix are stored and reused across multiple requests, rather than being recomputed each time. This significantly reduces latency and computational cost when many requests share the same system prompt or common preamble, since the model only needs to process the new tokens beyond the cached prefix."
+ },
+ "prefix": {
+  "first_wall_s": 2.741791,
+  "second_wall_s": 0.059238,
+  "first_prompt_n": 9931,
+  "second_prompt_n": 4,
+  "cache_n": 9927
+ },
+ "parallel_rows": [
+  {
+   "parallel": 1,
+   "wall_s": 1.29,
+   "tokens": 128,
+   "aggregate_tps": 99.3
+  },
+  {
+   "parallel": 2,
+   "wall_s": 1.17,
+   "tokens": 256,
+   "aggregate_tps": 218.2
+  },
+  {
+   "parallel": 4,
+   "wall_s": 2.1,
+   "tokens": 512,
+   "aggregate_tps": 243.4
+  }
+ ],
+ "tasks": [
+  {
+   "ok": false,
+   "wall_s": 0.52,
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/local-llm-bench-tvozd7uk/test_solution.py\", line 6, in <module>\n    assert maximum([-5, -2]) == -2\n           ^^",
+   "completion_tokens": 34,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 68,
+    "prompt_ms": 121.657,
+    "prompt_per_token_ms": 1.7890735294117646,
+    "prompt_per_second": 558.9485191974157,
+    "predicted_n": 34,
+    "predicted_ms": 287.724,
+    "predicted_per_token_ms": 8.71890909090909,
+    "predicted_per_second": 114.6932476957084
+   },
+   "name": "code_edit"
+  },
+  {
+   "ok": true,
+   "wall_s": 0.425,
+   "detail": "tests passed",
+   "completion_tokens": 33,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 83,
+    "prompt_ms": 120.491,
+    "prompt_per_token_ms": 1.451698795180723,
+    "prompt_per_second": 688.8481297358309,
+    "predicted_n": 33,
+    "predicted_ms": 279.176,
+    "predicted_per_token_ms": 8.72425,
+    "predicted_per_second": 114.62303349858155
+   },
+   "name": "refactor"
+  },
+  {
+   "ok": true,
+   "wall_s": 0.955,
+   "detail": "tests passed",
+   "completion_tokens": 94,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 79,
+    "prompt_ms": 124.336,
+    "prompt_per_token_ms": 1.573873417721519,
+    "prompt_per_second": 635.3751125981212,
+    "predicted_n": 94,
+    "predicted_ms": 805.302,
+    "predicted_per_token_ms": 8.659161290322581,
+    "predicted_per_second": 115.48462564354739
+   },
+   "name": "code_similar"
+  },
+  {
+   "ok": true,
+   "wall_s": 0.343,
+   "detail": "{\"host\": \"gpu0\", \"port\": 8080, \"enabled\": true, \"tags\": [\"fast\", \"local\"]}",
+   "completion_tokens": 24,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 49,
+    "prompt_ms": 116.987,
+    "prompt_per_token_ms": 2.387489795918367,
+    "prompt_per_second": 418.8499576876063,
+    "predicted_n": 24,
+    "predicted_ms": 200.883,
+    "predicted_per_token_ms": 8.73404347826087,
+    "predicted_per_second": 114.49450675268689
+   },
+   "name": "json"
+  },
+  {
+   "ok": true,
+   "wall_s": 0.337,
+   "detail": "<config id=\"gpu0\"><port>8080</port><enabled>true</enabled></config>",
+   "completion_tokens": 24,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 49,
+    "prompt_ms": 109.993,
+    "prompt_per_token_ms": 2.2447551020408163,
+    "prompt_per_second": 445.4828943660051,
+    "predicted_n": 24,
+    "predicted_ms": 202.231,
+    "predicted_per_token_ms": 8.792652173913043,
+    "predicted_per_second": 113.73132704679303
+   },
+   "name": "xml"
+  },
+  {
+   "ok": true,
+   "wall_s": 0.515,
+   "detail": "operational",
+   "turns": 2,
+   "completion_tokens": 30,
+   "name": "tool_call"
+  }
+ ],
+ "cancel": {
+  "cancel_s": 0.77,
+  "health": true,
+  "probe_ok": true
+ },
+ "peak_vram_mib": {
+  "0": 14157,
+  "1": 15521
+ }
+}

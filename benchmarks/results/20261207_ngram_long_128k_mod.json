@@ -1,0 +1,18 @@
+{
+ "spec": "ngram-mod",
+ "target_tokens": 131072,
+ "prompt_tokens": 69958,
+ "answer": "7391",
+ "ok": true,
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 69958,
+  "prompt_ms": 20650.395,
+  "prompt_per_token_ms": 0.29518275250864806,
+  "prompt_per_second": 3387.7318085198854,
+  "predicted_n": 5,
+  "predicted_ms": 76.239,
+  "predicted_per_token_ms": 19.05975,
+  "predicted_per_second": 52.46658534345938
+ }
+}

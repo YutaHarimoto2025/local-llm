@@ -1,0 +1,208 @@
+{
+ "spec": "none",
+ "spec_args": [],
+ "context": 393216,
+ "parallel": 4,
+ "command": [
+  "/home/ofam-hari/opt/llama.cpp-feat-hari/build-feat-hari/bin/llama-server",
+  "-m",
+  "/home/ofam-hari/.lmstudio/models/lmstudio-community/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q4_K_M.gguf",
+  "-mm",
+  "/home/ofam-hari/.lmstudio/models/lmstudio-community/Qwen4-35B-A3B-GGUF/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "-c",
+  "393216",
+  "-np",
+  "4",
+  "-fa",
+  "on",
+  "-kvu",
+  "-ctk",
+  "q4_0",
+  "-ctv",
+  "q4_0",
+  "-sm",
+  "layer",
+  "-ts",
+  "0.38,0.62",
+  "-ngl",
+  "all",
+  "-b",
+  "1024",
+  "-ub",
+  "256",
+  "-a",
+  "qwen4-35b-a3b",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8791",
+  "--jinja",
+  "--reasoning-format",
+  "deepseek",
+  "--no-webui",
+  "--no-mmproj-offload",
+  "--metrics",
+  "--log-file",
+  "/home/ofam-hari/.cache/feat-hari/spec-bench/agent-none-393216-4.log"
+ ],
+ "ttft": {
+  "ttft_s": 0.113,
+  "wall_s": 0.786,
+  "usage": {
+   "completion_tokens": 76,
+   "prompt_tokens": 31,
+   "total_tokens": 107,
+   "prompt_tokens_details": {
+    "cached_tokens": 13
+   }
+  },
+  "timings": {
+   "cache_n": 13,
+   "prompt_n": 18,
+   "prompt_ms": 111.7,
+   "prompt_per_token_ms": 6.205555555555556,
+   "prompt_per_second": 161.1459265890779,
+   "predicted_n": 76,
+   "predicted_ms": 672.722,
+   "predicted_per_token_ms": 8.969626666666667,
+   "predicted_per_second": 111.48736030633754
+  },
+  "text": "Prefix caching is a technique used in large language model inference where the key-value (KV) attention computations for a shared prompt prefix are stored and reused across multiple requests, rather than being recomputed each time. This significantly reduces latency and computational cost when many requests share the same system prompt or common preamble, since the model only needs to process the new tokens beyond the cached prefix."
+ },
+ "prefix": {
+  "first_wall_s": 2.783464,
+  "second_wall_s": 0.057465,
+  "first_prompt_n": 9931,
+  "second_prompt_n": 4,
+  "cache_n": 9927
+ },
+ "parallel_rows": [
+  {
+   "parallel": 1,
+   "wall_s": 1.32,
+   "tokens": 128,
+   "aggregate_tps": 97.2
+  },
+  {
+   "parallel": 2,
+   "wall_s": 1.62,
+   "tokens": 256,
+   "aggregate_tps": 157.7
+  },
+  {
+   "parallel": 4,
+   "wall_s": 2.26,
+   "tokens": 512,
+   "aggregate_tps": 226.5
+  }
+ ],
+ "tasks": [
+  {
+   "ok": false,
+   "wall_s": 0.654,
+   "detail": "Traceback (most recent call last):\n  File \"/tmp/local-llm-bench-x9o5tyod/test_solution.py\", line 6, in <module>\n    assert maximum([-5, -2]) == -2\n           ^^",
+   "completion_tokens": 34,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 68,
+    "prompt_ms": 220.78,
+    "prompt_per_token_ms": 3.2467647058823528,
+    "prompt_per_second": 307.9989129450131,
+    "predicted_n": 34,
+    "predicted_ms": 299.152,
+    "predicted_per_token_ms": 9.06521212121212,
+    "predicted_per_second": 110.31181472963578
+   },
+   "name": "code_edit"
+  },
+  {
+   "ok": true,
+   "wall_s": 0.455,
+   "detail": "tests passed",
+   "completion_tokens": 33,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 83,
+    "prompt_ms": 139.58,
+    "prompt_per_token_ms": 1.681686746987952,
+    "prompt_per_second": 594.6410660553087,
+    "predicted_n": 33,
+    "predicted_ms": 282.367,
+    "predicted_per_token_ms": 8.82396875,
+    "predicted_per_second": 113.32769055874093
+   },
+   "name": "refactor"
+  },
+  {
+   "ok": true,
+   "wall_s": 0.98,
+   "detail": "tests passed",
+   "completion_tokens": 94,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 79,
+    "prompt_ms": 129.229,
+    "prompt_per_token_ms": 1.6358101265822786,
+    "prompt_per_second": 611.3178930425833,
+    "predicted_n": 94,
+    "predicted_ms": 822.96,
+    "predicted_per_token_ms": 8.849032258064517,
+    "predicted_per_second": 113.00670749489647
+   },
+   "name": "code_similar"
+  },
+  {
+   "ok": true,
+   "wall_s": 0.352,
+   "detail": "{\"host\": \"gpu0\", \"port\": 8080, \"enabled\": true, \"tags\": [\"fast\", \"local\"]}",
+   "completion_tokens": 24,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 49,
+    "prompt_ms": 115.187,
+    "prompt_per_token_ms": 2.350755102040816,
+    "prompt_per_second": 425.3952268919236,
+    "predicted_n": 24,
+    "predicted_ms": 211.042,
+    "predicted_per_token_ms": 9.175739130434783,
+    "predicted_per_second": 108.98304602875257
+   },
+   "name": "json"
+  },
+  {
+   "ok": true,
+   "wall_s": 0.339,
+   "detail": "<config id=\"gpu0\"><port>8080</port><enabled>true</enabled></config>",
+   "completion_tokens": 24,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 49,
+    "prompt_ms": 109.803,
+    "prompt_per_token_ms": 2.240877551020408,
+    "prompt_per_second": 446.2537453439341,
+    "predicted_n": 24,
+    "predicted_ms": 205.448,
+    "predicted_per_token_ms": 8.932521739130435,
+    "predicted_per_second": 111.95046921848837
+   },
+   "name": "xml"
+  },
+  {
+   "ok": true,
+   "wall_s": 0.539,
+   "detail": "operational",
+   "turns": 2,
+   "completion_tokens": 30,
+   "name": "tool_call"
+  }
+ ],
+ "cancel": {
+  "cancel_s": 0.79,
+  "health": true,
+  "probe_ok": true
+ },
+ "peak_vram_mib": {
+  "0": 14125,
+  "1": 15521
+ }
+}

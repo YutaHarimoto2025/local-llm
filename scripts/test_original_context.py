@@ -7,6 +7,7 @@ import json
 import subprocess
 import sys
 import time
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +16,8 @@ import benchmark_original_spec as base  # noqa: E402
 
 from local_llm.config import load_settings  # noqa: E402
 from local_llm.gpu import GpuManagerClient  # noqa: E402
+
+URL = base.URL
 
 
 def run(context: int, parallel: int, out: Path) -> dict:
@@ -37,15 +40,32 @@ def run(context: int, parallel: int, out: Path) -> dict:
         proc = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
                                 stdin=subprocess.DEVNULL, start_new_session=True)
         try:
-            base._wait_ready(600)
+            deadline = time.monotonic() + 180
+            while time.monotonic() < deadline:
+                if proc.poll() is not None:
+                    raise RuntimeError("llama-server exited during load")
+                try:
+                    with urllib.request.urlopen(URL + "/health", timeout=2) as response:
+                        if json.loads(response.read() or b"{}").get("status") == "ok":
+                            break
+                except OSError:
+                    pass
+                time.sleep(1)
+            else:
+                raise RuntimeError("llama-server did not become ready")
             payload = {
                 "context": context, "parallel": parallel, "ok": True,
                 "load_s": round(time.monotonic() - started, 2),
                 "vram": base._vram(),
             }
         except Exception as exc:  # noqa: BLE001
+            detail = ""
+            try:
+                detail = log_path.read_text(errors="replace").strip().splitlines()[-1]
+            except (OSError, IndexError):
+                pass
             payload = {"context": context, "parallel": parallel, "ok": False,
-                       "error": str(exc), "vram": base._vram()}
+                       "error": str(exc), "detail": detail, "vram": base._vram()}
         finally:
             proc.terminate()
             try:

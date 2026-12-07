@@ -85,7 +85,8 @@ def build_spec(args) -> dict:
 
     context_rows = []
     for name, path in (("384K/4", args.context384), ("448K/4", args.context448),
-                       ("512K/4", args.context512)):
+                       ("448K/1", args.context448_p1), ("512K/4", args.context512),
+                       ("512K/1", args.context512_p1)):
         data = _load(path)
         if data is None:
             context_rows.append([name, "未測定", "—", "—"])
@@ -96,6 +97,26 @@ def build_spec(args) -> dict:
         "heading": "コンテキスト拡張", "level": 2,
         "table": {"headers": ["構成", "ロード", "時間 s", "VRAM"], "rows": context_rows},
         "note": "448K/512K は 4並列でのロード可否。失敗時はサーバーログに OOM を記録。"})
+
+    long_rows = []
+    for name, none_path, mod_path in (
+        ("64K", args.long64_none, args.long64_mod),
+        ("128K", args.long128_none, args.long128_mod),
+    ):
+        n = _load(none_path)
+        m = _load(mod_path)
+        if n and m:
+            long_rows.append([
+                name, n["prompt_tokens"],
+                "○" if n["ok"] else "×", "○" if m["ok"] else "×",
+                round(n["timings"].get("prompt_per_second", 0), 1),
+                round(m["timings"].get("prompt_per_second", 0), 1),
+            ])
+    sections.append({
+        "heading": "長コンテキストのneedle回帰", "level": 2,
+        "table": {"headers": ["目標", "実prompt tok", "none 正解", "mod 正解",
+                              "none prefill tok/s", "mod prefill tok/s"], "rows": long_rows},
+        "note": "中央に埋めた4桁コードを回答できるか。Prefillと状態復元の回帰を兼ねる。"})
 
     quality = _load(args.quality)
     baseline = _load(args.baseline_quality)
@@ -141,9 +162,15 @@ def main() -> int:
     parser.add_argument("--mod", type=Path)
     parser.add_argument("--quality", type=Path)
     parser.add_argument("--baseline-quality", type=Path)
+    parser.add_argument("--long64_none", type=Path)
+    parser.add_argument("--long64_mod", type=Path)
+    parser.add_argument("--long128_none", type=Path)
+    parser.add_argument("--long128_mod", type=Path)
     parser.add_argument("--context384", type=Path)
     parser.add_argument("--context448", type=Path)
+    parser.add_argument("--context448_p1", type=Path)
     parser.add_argument("--context512", type=Path)
+    parser.add_argument("--context512_p1", type=Path)
     parser.add_argument("--date", required=True)
     parser.add_argument("--slug", required=True)
     parser.add_argument("--out", type=Path, required=True)

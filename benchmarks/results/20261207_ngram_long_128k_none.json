@@ -1,0 +1,18 @@
+{
+ "spec": "none",
+ "target_tokens": 131072,
+ "prompt_tokens": 69958,
+ "answer": "7391",
+ "ok": true,
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 69958,
+  "prompt_ms": 20572.232,
+  "prompt_per_token_ms": 0.29406546785213983,
+  "prompt_per_second": 3400.603298660058,
+  "predicted_n": 5,
+  "predicted_ms": 65.789,
+  "predicted_per_token_ms": 16.44725,
+  "predicted_per_second": 60.80043776315189
+ }
+}

@@ -129,7 +129,7 @@ def _peak_vram(samples: list[dict]) -> dict:
     peak: dict[int, int] = {}
     for sample in samples:
         for line in sample["gpus"]:
-            index, used, _ = (int(part) for part in line.split(","))
+            index, used, _ = (int(part.split()[0]) for part in line.split(","))
             peak[index] = max(peak.get(index, 0), used)
     return {str(k): v for k, v in sorted(peak.items())}
 

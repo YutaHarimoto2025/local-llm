@@ -1,0 +1,11 @@
+{
+ "context": 458752,
+ "parallel": 4,
+ "ok": false,
+ "error": "llama-server exited during load",
+ "detail": "0.03.682.955 E srv  server_run_i: exiting due to model loading error",
+ "vram": [
+  "0, 3671 MiB, 12242 MiB",
+  "1, 13 MiB, 15837 MiB"
+ ]
+}
