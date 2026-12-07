@@ -383,9 +383,11 @@ class OriginalAdapter:
         log_dir: str | None = None,
     ) -> None:
         home = Path.home()
+        current = home / ".cache/feat-hari/llama-server-current"
+        fallback = home / "opt/llama.cpp-feat-hari/build-feat-hari/bin/llama-server"
+        default_server = current if current.exists() else fallback
         self.server = Path(server or os.environ.get(
-            "ORIGINAL_SERVER",
-            str(home / "opt/llama.cpp-feat-hari/build-feat-hari/bin/llama-server"),
+            "ORIGINAL_SERVER", str(default_server),
         )).expanduser()
         model_dir = home / ".lmstudio/models/lmstudio-community/Qwen4-35B-A3B-GGUF"
         self.model = Path(model or os.environ.get(

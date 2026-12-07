@@ -29,10 +29,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--effort", default="high")
     parser.add_argument("--spec", default="ngram-mod", choices=["none", "ngram-mod"])
+    parser.add_argument("--server", default="")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--context", type=int, default=393216)
     parser.add_argument("--parallel", type=int, default=4)
     args = parser.parse_args()
+    if args.server:
+        base.SERVER = Path(args.server).expanduser()
 
     base._kill_servers()
     base.LOG_DIR.mkdir(parents=True, exist_ok=True)

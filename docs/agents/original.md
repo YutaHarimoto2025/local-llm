@@ -18,8 +18,9 @@ Phase-aware Sampling を有効にしていません。
 | 直接 API | http://127.0.0.1:8791/v1 |
 | 受付プロキシ | http://127.0.0.1:8767/v1 |
 | GPU RM ジョブ | qwen4-original |
-| 上流コミット | 845648f8a0a74c018feeb2209df046b16cb7522a |
-| バイナリ | ~/opt/llama.cpp-feat-hari/build-feat-hari/bin/llama-server |
+| 上流コミット | 5c28615b8266246ce5859320fad5ca622682e4aa |
+| バイナリ | ~/.cache/feat-hari/llama-server-current（5c28615へsymlink） |
+| 旧バイナリ | ~/opt/llama.cpp-feat-hari/build-feat-hari/bin/llama-server（845648f） |
 | ビルド | scripts/build_llama_cpp_feat_hari.sh |
 
 ## 実行構成
@@ -60,8 +61,8 @@ GPU RM のジョブ予約は最小プロファイル（10,350 / 15,100）にし�
 同じ GPU に別の LLM が同時常駐することはありません。
 
 384K/4 の実測ピークは GPU0 14,322 MiB、GPU1 15,513 MiB（デスクトップ込み）。
-GPU0 の余裕は約1.6 GiB、GPU1 は約0.3 GiB です。デスクトップ使用量が増えると
-320K/4 以下へ落ちます。700 MiB を外部から確保した状態では 256K/4 が選ばれ、
+GPU0 の余裕は約1.6 GiB、GPU1 は約0.3 GiB です。GPU RM の安全余裕は
+GPU0 128 MiB、GPU1 64 MiB とし、デスクトップ使用量が増えると 320K/4 以下へ落ちます。700 MiB を外部から確保した状態では 256K/4 が選ばれ、
 1,600 MiB では 288K/4 が選ばれることを確認しました。
 
 ## 確認済み機能
@@ -104,6 +105,33 @@ LM Studio は off 0.90 / high 0.86、YASAKANI は off 0.82 / high 0.84 でした
 ログは ~/.cache/feat-hari/llama-server-<profile>.log に保存します。
 設定の正本は configs/local-llm.toml の [backends.original] と
 configs/gpu-rm.toml の [jobs.qwen4-original] です。
+
+## 上流更新（2026-12-08）
+
+845648f から 5c28615 へ更新しました。旧ビルドは
+~/opt/llama.cpp-feat-hari/build-feat-hari に残しています。新規ビルドは
+~/opt/llama.cpp-next/build-feat-hari で、次のコマンドで再現できます。
+
+    LLAMA_SRC=$HOME/opt/llama.cpp-next \
+    LLAMA_COMMIT=5c28615b8266246ce5859320fad5ca622682e4aa \
+    scripts/build_llama_cpp_feat_hari.sh
+
+比較結果（384K/4、none、high）:
+
+| 項目 | 845648f | 5c28615 |
+|---|---:|---:|
+| 固定50問 正答率（2回） | 0.94 / 0.92 | 0.92 / 0.96 |
+| 平均秒（2回） | 12.61 / 11.02 | 10.80 / 11.01 |
+| 1並列Decode | 98.4 tok/s | 101.0 |
+| 2並列Decode | 156.7 tok/s | 161.9 |
+| 4並列Decode | 224.3 tok/s | 229.8 |
+| TTFT | 0.115 s | 0.119 s |
+| 画像入力 | 成功 | 成功 |
+| Tool Calling / キャンセル | 成功 | 成功 |
+| 384K/4ロード | 成功 | 成功 |
+
+品質は実行間のばらつきの範囲で、速度は約3%改善しました。新コミットを採用し、
+ロールバックは ~/.cache/feat-hari/llama-server-current を旧バイナリへ向け直します。
 
 ## 投機的デコード初期評価
 

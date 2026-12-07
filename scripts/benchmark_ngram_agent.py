@@ -329,10 +329,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", default="none")
     parser.add_argument("--extra", default="")
+    parser.add_argument("--server", default="")
     parser.add_argument("--context", type=int, default=393216)
     parser.add_argument("--parallel", type=int, default=4)
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
+    if args.server:
+        base.SERVER = Path(args.server).expanduser()
     payload = run(args.spec, base.shlex.split(args.extra), Path(args.out),
                   args.context, args.parallel)
     print(json.dumps({
