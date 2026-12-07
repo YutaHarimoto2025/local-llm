@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-date" content="2026-12-08">
+<title>feat.hari ngram-mod 検証</title>
+<style>
+:root{--bg:#232323;--text:#ededed;--table:#303030;--head:#3d3d3d;--link:#9eceff;--good:#85d6bf;--warn:#e0b685;--bad:#ef9696;--muted:#a6abb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .8rem;border-left:4px solid var(--link);padding-left:.6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.7rem 0}
+a{color:var(--link)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:var(--table);font-size:.92rem}
+.table-wrap{overflow-x:auto;margin:.8rem 0}
+.table-wrap table{margin:0;min-width:100%}
+th,td{border:1px solid #4a4a4a;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code,pre{background:#1b1b1b;color:#e6e6e6;border-radius:4px}
+code{padding:.1rem .3rem}
+pre{padding:.8rem 1rem;overflow:auto}
+.note{color:var(--muted);font-size:.88rem}
+.good{color:var(--good)}
+.warn{color:var(--warn)}
+.bad{color:var(--bad)}
+.lead{border-left:4px solid var(--good);background:#293a36;padding:.8rem 1rem;margin:1.2rem 0}
+.crumbs{font-size:.85rem;margin-bottom:1.4rem}
+</style>
+</head>
+<body><main>
+<nav class="crumbs"><a href="index.html">レポート一覧</a></nav>
+<h1>feat.hari ngram-mod 検証</h1>
+<p class="note">2026-12-08</p>
+<div class="lead">ngram-mod の有無を、TTFT、Prefix Cache、並列、Agentタスク、VRAM、コンテキスト拡張、固定50問の品質で比較します。</div>
+<h2>測定条件</h2>
+<p>feat.hari（未改修llama.cpp）で ngram-mod の有無を同一条件で比較。temperature 0、reasoning off。GPU Resource Manager のリースを経由。</p>
+<h2>TTFT と Prefix Cache</h2>
+<div class="table-wrap"><table><thead><tr><th>指標</th><th>none</th><th>ngram-mod</th><th>比</th></tr></thead><tbody><tr><td>TTFT (s)</td><td>0.122</td><td>0.12</td><td>0.98x</td></tr><tr><td>Prefix 1回目 prompt_n</td><td>9931</td><td>9931</td><td>—</td></tr><tr><td>Prefix 2回目 prompt_n</td><td>4</td><td>4</td><td>—</td></tr><tr><td>Prefix cache_n</td><td>9927</td><td>9927</td><td>—</td></tr><tr><td>Prefix 2回目 wall (s)</td><td>0.062882</td><td>0.062885</td><td>1.00x</td></tr></tbody></table></div>
+<p class="note">wall は prefill 時間。TTFT は最初の content/reasoning トークンまで。</p>
+<h2>異なるプロンプトの並列</h2>
+<div class="table-wrap"><table><thead><tr><th>並列</th><th>none tok/s</th><th>ngram-mod tok/s</th><th>比</th></tr></thead><tbody><tr><td>2</td><td>142.2</td><td>145.8</td><td>1.03x</td></tr><tr><td>4</td><td>212.1</td><td>197.7</td><td>0.93x</td></tr></tbody></table></div>
+<p class="note">同一プロンプトの並列とは別に、異なる4種類のプロンプトを同時投入。</p>
+<h2>並列性能</h2>
+<div class="table-wrap"><table><thead><tr><th>並列</th><th>none tok/s</th><th>ngram-mod tok/s</th><th>比</th><th>mod wall s</th></tr></thead><tbody><tr><td>1</td><td>98.3</td><td>98.9</td><td>1.01x</td><td>1.29</td></tr><tr><td>2</td><td>160.7</td><td>219.6</td><td>1.37x</td><td>1.17</td></tr><tr><td>4</td><td>227.8</td><td>245.9</td><td>1.08x</td><td>2.08</td></tr></tbody></table></div>
+<p class="note">同一プロンプトを同時に投げ、集計トークン数 / wall time で比較。</p>
+<h2>Agentタスクの完了時間</h2>
+<div class="table-wrap"><table><thead><tr><th>task</th><th>none 正誤</th><th>mod 正誤</th><th>none s</th><th>mod s</th><th>時間比</th><th>none out tok</th><th>mod out tok</th></tr></thead><tbody><tr><td>code_edit</td><td>×</td><td>×</td><td>1.068</td><td>0.531</td><td>0.50x</td><td>91</td><td>34</td></tr><tr><td>refactor</td><td>○</td><td>○</td><td>0.448</td><td>0.442</td><td>0.99x</td><td>33</td><td>33</td></tr><tr><td>code_similar</td><td>○</td><td>○</td><td>1.207</td><td>0.952</td><td>0.79x</td><td>118</td><td>94</td></tr><tr><td>json</td><td>○</td><td>○</td><td>0.355</td><td>0.341</td><td>0.96x</td><td>24</td><td>24</td></tr><tr><td>xml</td><td>○</td><td>○</td><td>0.355</td><td>0.342</td><td>0.96x</td><td>24</td><td>24</td></tr><tr><td>tool_call</td><td>○</td><td>○</td><td>0.554</td><td>0.564</td><td>1.02x</td><td>30</td><td>30</td></tr></tbody></table></div>
+<p class="note">コードは実行テスト、JSON/XMLは構文と値、Tool Callingは2ターンで検証。</p>
+<h2>キャンセルとVRAM</h2>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>none</th><th>ngram-mod</th></tr></thead><tbody><tr><td>キャンセル後 health</td><td>True</td><td>True</td></tr><tr><td>キャンセル後 probe</td><td>True</td><td>True</td></tr><tr><td>GPU0 peak MiB</td><td>15590</td><td>15590</td></tr><tr><td>GPU1 peak MiB</td><td>15521</td><td>15521</td></tr></tbody></table></div>
+<h2>コンテキスト拡張</h2>
+<div class="table-wrap"><table><thead><tr><th>構成</th><th>ロード</th><th>時間 s</th><th>VRAM</th></tr></thead><tbody><tr><td>384K/4</td><td>成功</td><td>7.05</td><td>[&#x27;0, 14070 MiB, 1843 MiB&#x27;, &#x27;1, 15413 MiB, 437 MiB&#x27;]</td></tr><tr><td>448K/4</td><td>失敗</td><td>—</td><td>[&#x27;0, 3671 MiB, 12242 MiB&#x27;, &#x27;1, 13 MiB, 15837 MiB&#x27;]</td></tr><tr><td>448K/1</td><td>成功</td><td>5.05</td><td>[&#x27;0, 14550 MiB, 1363 MiB&#x27;, &#x27;1, 15747 MiB, 103 MiB&#x27;]</td></tr><tr><td>512K/4</td><td>失敗</td><td>—</td><td>[&#x27;0, 3659 MiB, 12254 MiB&#x27;, &#x27;1, 13 MiB, 15837 MiB&#x27;]</td></tr><tr><td>512K/1</td><td>失敗</td><td>—</td><td>[&#x27;0, 3675 MiB, 12238 MiB&#x27;, &#x27;1, 13 MiB, 15837 MiB&#x27;]</td></tr></tbody></table></div>
+<p class="note">448K/512K は 4並列でのロード可否。失敗時はサーバーログに OOM を記録。</p>
+<h2>長コンテキストのneedle回帰</h2>
+<div class="table-wrap"><table><thead><tr><th>目標</th><th>実prompt tok</th><th>none 正解</th><th>mod 正解</th><th>none prefill tok/s</th><th>mod prefill tok/s</th></tr></thead><tbody><tr><td>64K</td><td>35000</td><td>○</td><td>○</td><td>3434.4</td><td>3427.8</td></tr><tr><td>128K</td><td>69958</td><td>○</td><td>○</td><td>3400.6</td><td>3387.7</td></tr></tbody></table></div>
+<p class="note">中央に埋めた4桁コードを回答できるか。Prefillと状態復元の回帰を兼ねる。</p>
+<h2>固定50問の品質回帰</h2>
+<div class="table-wrap"><table><thead><tr><th>構成</th><th>正答率</th><th>平均秒</th><th>思考tok</th><th>loop率</th><th>timeout率</th></tr></thead><tbody><tr><td>ngram-mod</td><td>0.94</td><td>12.57</td><td>1009.8</td><td>0.0</td><td>0.0</td></tr><tr><td>none (v1.1)</td><td>0.94</td><td>12.61</td><td>1021.9</td><td>0.0</td><td>0.0</td></tr></tbody></table></div>
+<p class="note">ngram-mod の品質が v1.1 の none から悪化していないかを確認。</p>
+<h2>判断</h2>
+<p>採択率ではなく、Agentタスクの完了時間、TTFT、並列性能、品質回帰、追加VRAMで判断します。追加VRAMは GPU0: 0 MiB, GPU1: 0 MiB。速度低下が実質的になく、品質が同等なら常時有効化の候補とします。</p>
+</main></body></html>

@@ -229,16 +229,25 @@ def _prefix() -> dict:
     }
 
 
-def _parallel(size: int) -> dict:
+DISTINCT_PROMPTS = (
+    "Explain why prefix caching reduces time to first token, in about 150 words.",
+    "Write a Python function that merges overlapping intervals, with tests.",
+    "Summarize the trade-off between context length and parallel slots.",
+    "List five failure modes of speculative decoding in local inference.",
+)
+
+
+def _parallel(size: int, distinct: bool = False) -> dict:
     prompt = "Write a 150-word explanation of why prefix caching reduces time to first token."
+    prompts = [DISTINCT_PROMPTS[i % len(DISTINCT_PROMPTS)] for i in range(size)] if distinct else [prompt] * size
     started = time.monotonic()
     with ThreadPoolExecutor(max_workers=size) as pool:
-        futures = [pool.submit(_stream, prompt, 128) for _ in range(size)]
+        futures = [pool.submit(_stream, item, 128) for item in prompts]
         rows = [future.result() for future in futures]
     wall = time.monotonic() - started
     tokens = sum((row["usage"].get("completion_tokens") or 0) for row in rows)
-    return {"parallel": size, "wall_s": round(wall, 2), "tokens": tokens,
-            "aggregate_tps": round(tokens / wall, 1)}
+    return {"parallel": size, "distinct": distinct, "wall_s": round(wall, 2),
+            "tokens": tokens, "aggregate_tps": round(tokens / wall, 1)}
 
 
 def _cancel() -> dict:
@@ -305,6 +314,7 @@ def run(spec: str, extra: list[str], out: Path, context: int, parallel: int) -> 
                 "ttft": _stream("Explain prefix caching in two sentences.", 128),
                 "prefix": _prefix(),
                 "parallel_rows": [_parallel(size) for size in (1, 2, 4)],
+                "parallel_distinct": [_parallel(size, distinct=True) for size in (2, 4)],
                 "tasks": _run_tasks(),
                 "cancel": _cancel(),
             }
@@ -343,6 +353,7 @@ def main() -> int:
         "ttft": payload["ttft"]["ttft_s"],
         "prefix": payload["prefix"],
         "parallel": payload["parallel_rows"],
+        "parallel_distinct": payload.get("parallel_distinct"),
         "tasks": [{k: row[k] for k in ("name", "ok", "wall_s")} for row in payload["tasks"]],
         "cancel": payload["cancel"],
         "peak_vram": payload["peak_vram_mib"],

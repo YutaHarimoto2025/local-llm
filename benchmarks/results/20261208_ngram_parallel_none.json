@@ -1,0 +1,227 @@
+{
+ "spec": "none",
+ "spec_args": [],
+ "context": 393216,
+ "parallel": 4,
+ "command": [
+  "/home/ofam-hari/opt/llama.cpp-feat-hari/build-feat-hari/bin/llama-server",
+  "-m",
+  "/home/ofam-hari/.lmstudio/models/lmstudio-community/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q4_K_M.gguf",
+  "-mm",
+  "/home/ofam-hari/.lmstudio/models/lmstudio-community/Qwen4-35B-A3B-GGUF/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "-c",
+  "393216",
+  "-np",
+  "4",
+  "-fa",
+  "on",
+  "-kvu",
+  "-ctk",
+  "q4_0",
+  "-ctv",
+  "q4_0",
+  "-sm",
+  "layer",
+  "-ts",
+  "0.38,0.62",
+  "-ngl",
+  "all",
+  "-b",
+  "1024",
+  "-ub",
+  "256",
+  "-a",
+  "qwen4-35b-a3b",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8791",
+  "--jinja",
+  "--reasoning-format",
+  "deepseek",
+  "--no-webui",
+  "--no-mmproj-offload",
+  "--metrics",
+  "--log-file",
+  "/home/ofam-hari/.cache/feat-hari/spec-bench/agent-none-393216-4.log"
+ ],
+ "ttft": {
+  "ttft_s": 0.122,
+  "wall_s": 0.801,
+  "usage": {
+   "completion_tokens": 76,
+   "prompt_tokens": 31,
+   "total_tokens": 107,
+   "prompt_tokens_details": {
+    "cached_tokens": 13
+   }
+  },
+  "timings": {
+   "cache_n": 13,
+   "prompt_n": 18,
+   "prompt_ms": 121.08,
+   "prompt_per_token_ms": 6.726666666666667,
+   "prompt_per_second": 148.66204162537167,
+   "predicted_n": 76,
+   "predicted_ms": 678.285,
+   "predicted_per_token_ms": 9.0438,
+   "predicted_per_second": 110.57298923019086
+  },
+  "text": "Prefix caching is a technique used in large language model inference where the key-value (KV) attention computations for a shared prompt prefix are stored and reused across multiple requests, rather than being recomputed each time. This significantly reduces latency and computational cost when many requests share the same system prompt or common preamble, since the model only needs to process the new tokens beyond the cached prefix."
+ },
+ "prefix": {
+  "first_wall_s": 2.749682,
+  "second_wall_s": 0.062882,
+  "first_prompt_n": 9931,
+  "second_prompt_n": 4,
+  "cache_n": 9927
+ },
+ "parallel_rows": [
+  {
+   "parallel": 1,
+   "distinct": false,
+   "wall_s": 1.3,
+   "tokens": 128,
+   "aggregate_tps": 98.3
+  },
+  {
+   "parallel": 2,
+   "distinct": false,
+   "wall_s": 1.59,
+   "tokens": 256,
+   "aggregate_tps": 160.7
+  },
+  {
+   "parallel": 4,
+   "distinct": false,
+   "wall_s": 2.25,
+   "tokens": 512,
+   "aggregate_tps": 227.8
+  }
+ ],
+ "parallel_distinct": [
+  {
+   "parallel": 2,
+   "distinct": true,
+   "wall_s": 1.8,
+   "tokens": 256,
+   "aggregate_tps": 142.2
+  },
+  {
+   "parallel": 4,
+   "distinct": true,
+   "wall_s": 2.41,
+   "tokens": 512,
+   "aggregate_tps": 212.1
+  }
+ ],
+ "tasks": [
+  {
+   "ok": false,
+   "wall_s": 1.068,
+   "detail": "lution.py\", line 1\n    The function already works correctly as written. When `values` is empty, the loop never executes and `result` stays at 0. When negative v",
+   "completion_tokens": 91,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 68,
+    "prompt_ms": 140.998,
+    "prompt_per_token_ms": 2.0734999999999997,
+    "prompt_per_second": 482.2763443453099,
+    "predicted_n": 91,
+    "predicted_ms": 794.715,
+    "predicted_per_token_ms": 8.830166666666667,
+    "predicted_per_second": 113.24814556161643
+   },
+   "name": "code_edit"
+  },
+  {
+   "ok": true,
+   "wall_s": 0.448,
+   "detail": "tests passed",
+   "completion_tokens": 33,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 83,
+    "prompt_ms": 126.482,
+    "prompt_per_token_ms": 1.523879518072289,
+    "prompt_per_second": 656.2198573710093,
+    "predicted_n": 33,
+    "predicted_ms": 293.345,
+    "predicted_per_token_ms": 9.16703125,
+    "predicted_per_second": 109.08657042049462
+   },
+   "name": "refactor"
+  },
+  {
+   "ok": true,
+   "wall_s": 1.207,
+   "detail": "tests passed",
+   "completion_tokens": 118,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 79,
+    "prompt_ms": 126.747,
+    "prompt_per_token_ms": 1.6043924050632912,
+    "prompt_per_second": 623.2889141360348,
+    "predicted_n": 118,
+    "predicted_ms": 1052.926,
+    "predicted_per_token_ms": 8.999367521367521,
+    "predicted_per_second": 111.11892003806537
+   },
+   "name": "code_similar"
+  },
+  {
+   "ok": true,
+   "wall_s": 0.355,
+   "detail": "{\"host\": \"gpu0\", \"port\": 8080, \"enabled\": true, \"tags\": [\"fast\", \"local\"]}",
+   "completion_tokens": 24,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 49,
+    "prompt_ms": 117.796,
+    "prompt_per_token_ms": 2.404,
+    "prompt_per_second": 415.97337770382694,
+    "predicted_n": 24,
+    "predicted_ms": 207.782,
+    "predicted_per_token_ms": 9.034,
+    "predicted_per_second": 110.69293779056895
+   },
+   "name": "json"
+  },
+  {
+   "ok": true,
+   "wall_s": 0.355,
+   "detail": "<config id=\"gpu0\"><port>8080</port><enabled>true</enabled></config>",
+   "completion_tokens": 24,
+   "timings": {
+    "cache_n": 13,
+    "prompt_n": 49,
+    "prompt_ms": 116.96,
+    "prompt_per_token_ms": 2.386938775510204,
+    "prompt_per_second": 418.94664842681266,
+    "predicted_n": 24,
+    "predicted_ms": 210.812,
+    "predicted_per_token_ms": 9.165739130434783,
+    "predicted_per_second": 109.10194865567424
+   },
+   "name": "xml"
+  },
+  {
+   "ok": true,
+   "wall_s": 0.554,
+   "detail": "operational",
+   "turns": 2,
+   "completion_tokens": 30,
+   "name": "tool_call"
+  }
+ ],
+ "cancel": {
+  "cancel_s": 0.82,
+  "health": true,
+  "probe_ok": true
+ },
+ "peak_vram_mib": {
+  "0": 15590,
+  "1": 15521
+ }
+}

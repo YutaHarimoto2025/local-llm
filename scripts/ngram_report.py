@@ -52,6 +52,20 @@ def build_spec(args) -> dict:
                 _ratio(mod_row["aggregate_tps"], base_row["aggregate_tps"]),
                 mod_row["wall_s"],
             ])
+        if none.get("parallel_distinct") and mod.get("parallel_distinct"):
+            distinct_rows = []
+            for base_row, mod_row in zip(none["parallel_distinct"], mod["parallel_distinct"]):
+                distinct_rows.append([
+                    base_row["parallel"], base_row["aggregate_tps"],
+                    mod_row["aggregate_tps"],
+                    _ratio(mod_row["aggregate_tps"], base_row["aggregate_tps"]),
+                ])
+            sections.append({
+                "heading": "異なるプロンプトの並列", "level": 2,
+                "table": {"headers": ["並列", "none tok/s", "ngram-mod tok/s", "比"],
+                          "rows": distinct_rows},
+                "note": "同一プロンプトの並列とは別に、異なる4種類のプロンプトを同時投入。"})
+
         sections.append({
             "heading": "並列性能", "level": 2,
             "table": {"headers": ["並列", "none tok/s", "ngram-mod tok/s", "比", "mod wall s"],
