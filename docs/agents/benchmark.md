@@ -60,6 +60,9 @@ docs/report/20261207-quality-baseline-v1.1.html。v1.0 との差は text-buffer 
     python3 scripts/quality_report.py /tmp/opencode/quality-spec.json benchmarks/results/bench-*.json
     python3 scripts/generate_benchmark_report.py /tmp/opencode/quality-spec.json
 
+標準の品質HTMLには、50問のケース別正誤ヒートマップ、ケース別の推論時間と
+思考トークン、構成間の共通誤答数・Jaccard係数、off/highの相補性を含めます。
+
 ## 推論ループ
 
 検出器の説明と指標の定義は [@docs/agents/reasoning_efficiency.md](reasoning_efficiency.md) を参照します。

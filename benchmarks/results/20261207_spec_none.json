@@ -1,0 +1,117 @@
+{
+ "spec": "none",
+ "spec_args": [],
+ "command": [
+  "/home/ofam-hari/opt/llama.cpp-feat-hari/build-feat-hari/bin/llama-server",
+  "-m",
+  "/home/ofam-hari/.lmstudio/models/lmstudio-community/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q4_K_M.gguf",
+  "-mm",
+  "/home/ofam-hari/.lmstudio/models/lmstudio-community/Qwen4-35B-A3B-GGUF/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "-c",
+  "393216",
+  "-np",
+  "4",
+  "-fa",
+  "on",
+  "-kvu",
+  "-ctk",
+  "q4_0",
+  "-ctv",
+  "q4_0",
+  "-sm",
+  "layer",
+  "-ts",
+  "0.38,0.62",
+  "-ngl",
+  "all",
+  "-b",
+  "1024",
+  "-ub",
+  "256",
+  "-a",
+  "qwen4-35b-a3b",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8791",
+  "--jinja",
+  "--reasoning-format",
+  "deepseek",
+  "--no-webui",
+  "--no-mmproj-offload",
+  "--metrics",
+  "--log-file",
+  "/home/ofam-hari/.cache/feat-hari/spec-bench/none.log"
+ ],
+ "vram_after_load": [
+  "0, 14039 MiB, 1874 MiB",
+  "1, 15519 MiB, 331 MiB"
+ ],
+ "speculative_props": null,
+ "workloads": [
+  {
+   "name": "counting",
+   "wall_s": 4.626,
+   "prompt_tokens": 43,
+   "completion_tokens": 512,
+   "prefill_tps": 188.0,
+   "decode_tps": 114.4,
+   "spec": {
+    "draft": 0.0,
+    "accepted": 0.0,
+    "steps": 0.0,
+    "acceptance": null,
+    "mean_accepted": null
+   },
+   "text_head": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1"
+  },
+  {
+   "name": "prose",
+   "wall_s": 2.943,
+   "prompt_tokens": 41,
+   "completion_tokens": 321,
+   "prefill_tps": 228.1,
+   "decode_tps": 114.7,
+   "spec": {
+    "draft": 0.0,
+    "accepted": 0.0,
+    "steps": 0.0,
+    "acceptance": null,
+    "mean_accepted": null
+   },
+   "text_head": "## Why Prefix Caching Reduces Time to First Token\n\nWhen a la"
+  },
+  {
+   "name": "code",
+   "wall_s": 1.324,
+   "prompt_tokens": 41,
+   "completion_tokens": 139,
+   "prefill_tps": 292.0,
+   "decode_tps": 115.0,
+   "spec": {
+    "draft": 0.0,
+    "accepted": 0.0,
+    "steps": 0.0,
+    "acceptance": null,
+    "mean_accepted": null
+   },
+   "text_head": "```python\ndef fib_mod(n, mod):\n    def _fib(n):\n        if n"
+  },
+  {
+   "name": "repeat",
+   "wall_s": 4.568,
+   "prompt_tokens": 48,
+   "completion_tokens": 512,
+   "prefill_tps": 350.1,
+   "decode_tps": 115.1,
+   "spec": {
+    "draft": 0.0,
+    "accepted": 0.0,
+    "steps": 0.0,
+    "acceptance": null,
+    "mean_accepted": null
+   },
+   "text_head": "The quick brown fox jumps over the lazy dog.\nThe quick brown"
+  }
+ ]
+}

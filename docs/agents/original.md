@@ -105,11 +105,22 @@ LM Studio は off 0.90 / high 0.86、YASAKANI は off 0.82 / high 0.84 でした
 設定の正本は configs/local-llm.toml の [backends.original] と
 configs/gpu-rm.toml の [jobs.qwen4-original] です。
 
+## 投機的デコード初期評価
+
+2026-12-07 に未改修の上流実装で ngram 系を比較しました。定格反復（同一文を100回）では
+ngram-mod が 115 → 551 tok/s、ngram-map-k が 115 → 392 tok/s でした。
+一方、散文とコードではどの方式も約115 tok/sで、ベースラインと変わりません。
+ngram-simple は反復でも効果がありませんでした。
+
+定型出力だけを根拠に既定有効化せず、Tool Calling やコード編集を含む
+実Agentタスクの総処理時間を測ってから判断します。結果は
+docs/report/20261207-feat-hari-spec-ngram.html。
+
 ## 制約と未実施
 
 - MTP は有効にしていません。384K での KV 確保と Gated DeltaNet の
   再帰状態ロールバックを評価してから判断します。
-- 投機的デコード（ngram 系、DFlash2、MTP）は未評価です。
+- 投機的デコードは ngram 系の初期評価のみです。DFlash2 と MTP は未評価です。
 - Phase-aware Sampling は未実装です。
 - 384K/3 と 384K/2 は実測していません。保守的な need 値を置いています。
 - 384K/4 は GPU0 の余裕が小さいため、デスクトップの使用量によっては

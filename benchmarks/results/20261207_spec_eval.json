@@ -1,0 +1,21 @@
+{
+ "timestamp": "2026-12-07T11:45:00",
+ "backend": "original",
+ "context": 393216,
+ "parallel": 4,
+ "sampling": {"temperature": 0, "reasoning_effort": "none"},
+ "max_tokens": 512,
+ "variants": {
+  "none": {"counting": 114.4, "prose": 114.7, "code": 115.0, "repeat": 115.1, "acceptance": null, "mean_accepted": null},
+  "ngram-simple": {"counting": 115.6, "prose": 114.6, "code": 112.1, "repeat": 114.8, "acceptance": null, "mean_accepted": null},
+  "ngram-map-k": {"counting": 115.1, "prose": 115.1, "code": 115.6, "repeat": 392.0, "acceptance": 1.0, "mean_accepted": 44.4},
+  "ngram-mod": {"counting": 115.0, "prose": 114.7, "code": 115.5, "repeat": 551.5, "acceptance": 1.0, "mean_accepted": 59.375}
+ },
+ "sources": [
+  "benchmarks/results/20261207_spec_none.json",
+  "benchmarks/results/20261207_spec_ngram_simple.json",
+  "benchmarks/results/20261207_spec_ngram_map_k.json",
+  "benchmarks/results/20261207_spec_ngram_mod.json"
+ ],
+ "decision": "暫定: 定型反復ではngram-modが有効だが、散文・コードでは効果がない。実Agentタスクで総処理時間を測るまで既定有効化しない。"
+}

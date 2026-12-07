@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-date" content="2026-12-07">
+<title>feat.hari 投機的デコード初期評価: ngram系</title>
+<style>
+:root{--bg:#232323;--text:#ededed;--table:#303030;--head:#3d3d3d;--link:#9eceff;--good:#85d6bf;--warn:#e0b685;--bad:#ef9696;--muted:#a6abb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .8rem;border-left:4px solid var(--link);padding-left:.6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.7rem 0}
+a{color:var(--link)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:var(--table);font-size:.92rem}
+.table-wrap{overflow-x:auto;margin:.8rem 0}
+.table-wrap table{margin:0;min-width:100%}
+th,td{border:1px solid #4a4a4a;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code,pre{background:#1b1b1b;color:#e6e6e6;border-radius:4px}
+code{padding:.1rem .3rem}
+pre{padding:.8rem 1rem;overflow:auto}
+.note{color:var(--muted);font-size:.88rem}
+.good{color:var(--good)}
+.warn{color:var(--warn)}
+.bad{color:var(--bad)}
+.lead{border-left:4px solid var(--good);background:#293a36;padding:.8rem 1rem;margin:1.2rem 0}
+.crumbs{font-size:.85rem;margin-bottom:1.4rem}
+</style>
+</head>
+<body><main>
+<nav class="crumbs"><a href="index.html">レポート一覧</a></nav>
+<h1>feat.hari 投機的デコード初期評価: ngram系</h1>
+<p class="note">2026-12-07</p>
+<div class="lead">ngram-modは定型反復でDecodeを115→551 tok/sへ高速化しましたが、散文とコードでは変化がありませんでした。実Agentタスクでの総処理時間を確認するまで既定有効化しません。</div>
+<h2>測定条件</h2>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>値</th></tr></thead><tbody><tr><td>バックエンド</td><td>feat.hari（未改修llama.cpp）</td></tr><tr><td>Context / 並列</td><td>393,216 / 4</td></tr><tr><td>Sampling</td><td>temperature 0、reasoning off</td></tr><tr><td>出力上限</td><td>512 tokens</td></tr><tr><td>GPU</td><td>RTX 4080 + RTX 5060 Ti、layer split 0.38/0.62</td></tr></tbody></table></div>
+<h2>Decode速度</h2>
+<div class="table-wrap"><table><thead><tr><th>variant</th><th>counting</th><th>prose</th><th>code</th><th>repeat</th><th>acceptance</th><th>mean accepted</th></tr></thead><tbody><tr><td>none</td><td>114.4</td><td>114.7</td><td>115.0</td><td>115.1</td><td>None</td><td>None</td></tr><tr><td>ngram-simple</td><td>115.6</td><td>114.6</td><td>112.1</td><td>114.8</td><td>None</td><td>None</td></tr><tr><td>ngram-map-k</td><td>115.1</td><td>115.1</td><td>115.6</td><td>392.0</td><td>1.0</td><td>44.4</td></tr><tr><td>ngram-mod</td><td>115.0</td><td>114.7</td><td>115.5</td><td>551.5</td><td>1.0</td><td>59.375</td></tr></tbody></table></div>
+<p class="note">単位はtok/s。repeatは同一文を100回出力させる定型反復タスク。1回測定、温度0。</p>
+<h3>解釈</h3>
+<p>ngram-modは反復タスクで約4.8倍、ngram-map-kは約3.4倍でした。ngram-simpleは効果がありませんでした。散文・コードではどの方式もベースラインと同等で、ドラフト候補が立たないためです。定型出力だけを根拠に既定有効化せず、Tool Callingやコード編集を含むAgentタスクで総処理時間を測ります。</p>
+<h2>採用判断</h2>
+<p>現時点は暫定。ngram-modは候補として保持し、通常運用の既定にはしません。次にAgentタスクとTool Callingで、出力の反復性と総処理時間を測ります。</p>
+<h3>未測定</h3>
+<p>MTP、DFlash2、複数並列時の挙動、長コンテキスト、品質への影響は未測定です。</p>
+</main></body></html>
