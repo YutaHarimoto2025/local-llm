@@ -154,8 +154,6 @@ DFlash2 の速度向上は定型出力に偏ります。1〜400の数列を512�
 定型出力は95〜111 tok/s、散文は88〜97 tok/s でした。ベンチマークでは出力の性質を
 揃えないと YASAKANI を過大評価します。
 
-Prefix Cache は現行設定では再利用を確認できていません。同一16Kプロンプトの TTFT は
-3.10秒で2回目も変わりませんでした（LM Studio は2.52秒→0.08秒）。
 | 253,287 | 1,465 | 104.4 | 7391 |
 | 506,540 | 1,123 | 83.8 | 7391 |
 
@@ -163,6 +161,27 @@ Prefix Cache は現行設定では再利用を確認できていません。同�
 VRAMはGPU1使用15,187 MiB / 空き664 MiB、ホストRAMは約36 GiB使用でした。
 Prefillは入力長とともに単調に低下し、Decodeは84–194 tok/sの範囲でした。
 先頭・末尾のneedleは未確認です。
+
+### Prefix Cache
+
+従来の16K測定では、同じプロンプトを送っても YASAKANI の TTFT は初回・再送ともに3.10秒でした。
+Qwen4 の実装は、エンジンに残っている状態と次の入力を照合し、完全一致や末尾への追記を再利用します。
+入力が途中で分岐した場合もネイティブの切り戻しを試み、失敗すれば全入力を計算し直します。
+再利用の確認には、レスポンスの `usage.prompt_tokens_details.cached_tokens` と
+`timings.prompt_n` を使用します。
+
+`--prefix-cache-mb` はホスト RAM 上の会話メタデータ索引の上限です。
+索引のヒット数と、実際に再利用したトークン数は別の指標です。
+`--conv-cache-mib` は [YASAKANI の FAQ](https://github.com/yasakani-dev/yasakani/blob/e900f938f14ed6f05bd0f1eaee261067ce31b26a/docs/FAQ.md)
+で Qwen3.8 専用とされています。Qwen4 の実装は
+[qwen4_native.py](https://github.com/yasakani-dev/yasakani/blob/e900f938f14ed6f05bd0f1eaee261067ce31b26a/python/yasakani/qwen4_native.py#L1146)
+を参照してください。
+
+共通の4K予備測定（各3試行）では、初回・同一入力の再送ともに TTFT の中央値は1.335秒で、
+再送時の再利用は0トークンでした。直前の発言と回答を履歴に含めた2ターン目では
+4,110〜4,112トークンを再利用し、TTFT の中央値は0.023秒でした。
+測定条件と他バックエンドの結果は
+[@docs/report/20261207-three-backend-baseline-smoke.html](../report/20261207-three-backend-baseline-smoke.html) に掲載しています。
 
 ### モデルと取得元
 
