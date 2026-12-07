@@ -53,7 +53,7 @@ LM Studio のライブ設定（ ~/.lmstudio/settings.json  とモデル別設定
 
 -  lms  と標準的な Linux コマンドを優先し、不要な wrapper script を追加しない。
 - モデル本体（GGUF）は Git 管理しない。ローカル実行用の資産として扱う。
-- 思考エフォートは  off  と  high  のみ。 low / xhigh  は LM Studio が無視する。
+- 思考エフォートは LM Studio と feat.hari で off / high、YASAKANI で off / low / high を指定できます。
 - GPU 計算を優先する。 ResourceBusy / Preempted  は再試行せず、呼び出し元で処理する。
 - 変更後は  local-llm benchmark --quick  で品質と速度の退行を確認する。
 - テストは  PYTHONPATH=src python3 -m pytest -q tests  で実行する。

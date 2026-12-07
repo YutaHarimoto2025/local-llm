@@ -11,15 +11,17 @@ rejected because they are not comparable with a full 50-question run.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import statistics
 from collections import defaultdict
+from itertools import combinations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "benchmarks" / "quality" / "cases.json"
 BACKEND_ORDER = {"lmstudio": 0, "original": 1, "yasakani": 2}
-EFFORT_ORDER = {"off": 0, "high": 1}
+EFFORT_ORDER = {"off": 0, "low": 1, "high": 2}
 
 
 def _load(paths: list[Path]) -> list[dict]:
@@ -28,6 +30,8 @@ def _load(paths: list[Path]) -> list[dict]:
         payload = json.loads(path.read_text())
         if payload.get("case_set", {}).get("suite") != "quality":
             continue
+        if payload["case_set"].get("quick_ids"):
+            raise SystemExit(f"quick run is not a full quality result: {path}")
         payloads.append(payload)
     if not payloads:
         raise SystemExit("no quality benchmark payloads found")
@@ -45,7 +49,6 @@ def _rows(payloads: list[dict]) -> list[dict]:
                 **row,
                 "backend": meta.get("backend", meta.get("model", "unknown")),
                 "model": meta.get("model", "unknown"),
-                "source": meta.get("backend", "unknown"),
             })
     return rows
 
@@ -58,15 +61,21 @@ def _aggregate(rows: list[dict], keys: tuple[str, ...]) -> dict[tuple, dict]:
     for key, group in groups.items():
         correct = sum(bool(row["ok"]) for row in group)
         seconds = sum(float(row["seconds"]) for row in group)
-        reasoning = sum(int(row.get("reasoning_tokens") or 0) for row in group)
+        reasoning = [row["reasoning_tokens"] for row in group if row.get("reasoning_tokens") is not None]
+        answer = [row["output_tokens"] - row["reasoning_tokens"] for row in group
+                  if row.get("output_tokens") is not None and row.get("reasoning_tokens") is not None
+                  and row["output_tokens"] >= row["reasoning_tokens"]]
+        correct_seconds = [row["seconds"] for row in group if row["ok"]]
         result[key] = {
             "n": len(group),
             "correct": correct,
             "accuracy": round(correct / len(group), 3),
             "mean_seconds": round(statistics.mean(row["seconds"] for row in group), 2),
-            "mean_reasoning_tokens": round(reasoning / len(group), 1),
+            "total_seconds": round(seconds, 2),
+            "mean_correct_seconds": round(statistics.mean(correct_seconds), 2) if correct else "—",
+            "mean_reasoning_tokens": round(statistics.mean(reasoning), 1) if reasoning else "—",
+            "mean_answer_tokens": round(statistics.mean(answer), 1) if answer else "—",
             "seconds_per_correct": round(seconds / correct, 2) if correct else None,
-            "reasoning_tokens_per_correct": round(reasoning / correct, 1) if correct else None,
             "loop_rate": round(sum(bool(row.get("loop")) for row in group) / len(group), 3),
             "timeout_rate": round(sum(bool(row.get("timed_out")) for row in group) / len(group), 3),
         }
@@ -107,12 +116,17 @@ def build_spec(paths: list[Path], *, date: str, slug: str) -> dict:
                      key=lambda key: (BACKEND_ORDER.get(key[0], 99), key[1],
                                       EFFORT_ORDER.get(key[2], 99)))
     labels = [_label(key) for key in configs]
-    by_key = {(config, row["case"]): row for row in rows for config in [_config_key(row)]}
-    order = [case for case in _case_order() if any((config, case) in by_key for config in configs)]
-    order += sorted({row["case"] for row in rows} - set(order))
+    by_key = {(_config_key(row), row["case"]): row for row in rows}
+    observed = {row["case"] for row in rows}
+    known_order = _case_order()
+    if (CASES.exists() and case_set.get("sha256") == hashlib.sha256(CASES.read_bytes()).hexdigest()
+            and observed != set(known_order)):
+        raise SystemExit("result case IDs do not match the recorded final set")
+    order = [case for case in known_order if case in observed]
+    order += sorted(observed - set(order))
     expected = len(configs) * len(order)
-    if len(rows) != expected:
-        raise SystemExit(f"incomplete matrix: {len(rows)} rows, expected {expected}")
+    if len(order) != case_set["n"] or len(by_key) != expected or len(rows) != expected:
+        raise SystemExit("expected exactly one result for each of the 50 cases per configuration")
 
     meta = {row["case"]: (row.get("domain", ""), row.get("difficulty", "")) for row in rows}
     failures = {config: {row["case"] for row in rows
@@ -126,13 +140,14 @@ def build_spec(paths: list[Path], *, date: str, slug: str) -> dict:
 
     def overall_rows() -> list[list]:
         return [[_label(key), value["n"], value["accuracy"],
-                 value["mean_seconds"], value["mean_reasoning_tokens"],
-                 value["seconds_per_correct"], value["reasoning_tokens_per_correct"],
+                 value["mean_seconds"], value["total_seconds"], value["mean_correct_seconds"],
+                 value["mean_reasoning_tokens"], value["mean_answer_tokens"],
+                 value["seconds_per_correct"] if value["seconds_per_correct"] is not None else "—",
                  value["loop_rate"], value["timeout_rate"]]
                 for key, value in sorted(overall.items(),
                                          key=lambda item: configs.index(item[0]))]
 
-    def breakdown_rows(data: dict, axis: str) -> list[list]:
+    def breakdown_rows(data: dict) -> list[list]:
         return [[_label(key[:-1]), key[-1], value["n"], value["accuracy"],
                  value["mean_seconds"], value["mean_reasoning_tokens"]]
                 for key, value in sorted(data.items(),
@@ -160,8 +175,8 @@ def build_spec(paths: list[Path], *, date: str, slug: str) -> dict:
         classes = [""]
         for config in configs:
             item = by_key[(config, case)]
-            reasoning = int(item.get("reasoning_tokens") or 0)
-            row.append(f"{float(item['seconds']):.1f}s / {reasoning}t")
+            reasoning = item.get("reasoning_tokens")
+            row.append(f"{float(item['seconds']):.1f}s / {reasoning if reasoning is not None else '—'}")
             classes.append("good" if item["ok"] else "bad")
         metric_rows.append(row)
         metric_classes.append(classes)
@@ -178,19 +193,15 @@ def build_spec(paths: list[Path], *, date: str, slug: str) -> dict:
         pairwise_rows.append(row)
 
     complementarity_rows = []
-    for backend in sorted({key[0] for key in configs},
-                          key=lambda name: BACKEND_ORDER.get(name, 99)):
-        off = next((key for key in configs if key[0] == backend and key[2] == "off"), None)
-        high = next((key for key in configs if key[0] == backend and key[2] == "high"), None)
-        if not off or not high:
+    for left, right in combinations(configs, 2):
+        if left[:2] != right[:2]:
             continue
-        off_fail, high_fail = failures[off], failures[high]
-        both = off_fail & high_fail
-        union = off_fail | high_fail
-        jaccard = _jaccard(off_fail, high_fail)
+        left_fail, right_fail = failures[left], failures[right]
+        jaccard = _jaccard(left_fail, right_fail)
         complementarity_rows.append([
-            backend, len(off_fail - high_fail), len(high_fail - off_fail), len(both),
-            len(union), f"{jaccard:.2f}", f"{1 - jaccard:.2f}",
+            _label(left), _label(right), len(left_fail - right_fail), len(right_fail - left_fail),
+            len(left_fail & right_fail), len(left_fail | right_fail), f"{jaccard:.2f}",
+            f"{1 - jaccard:.2f}",
         ])
 
     common_rows = [
@@ -199,8 +210,8 @@ def build_spec(paths: list[Path], *, date: str, slug: str) -> dict:
         for case in order if failure_count[case] >= 2
     ]
 
-    headers = ["backend / model / effort", "n", "accuracy", "mean s",
-               "reasoning tok", "s per correct", "reasoning tok per correct",
+    headers = ["backend / effort", "n", "accuracy", "mean s", "total s", "mean correct s",
+               "reasoning tok", "answer tok", "s per correct",
                "loop rate", "timeout rate"]
     return {
         "slug": slug,
@@ -209,7 +220,7 @@ def build_spec(paths: list[Path], *, date: str, slug: str) -> dict:
         "lead": (
             f"固定した最終50問（v{case_set.get('version') or 'unknown'}）による品質評価です。"
             f"対象は {len(configs)} 構成、総試行 {len(rows)} 回です。"
-            "正答率は客観採点のみで、タイムアウト・ループ・不正解を速度平均から除外しています。"
+            "全試行の所要時間と、正答した試行の平均所要時間を別々に集計しました。"
         ),
         "sections": [
             {"heading": "測定条件", "level": 2,
@@ -222,15 +233,17 @@ def build_spec(paths: list[Path], *, date: str, slug: str) -> dict:
              )},
             {"heading": "構成別の総合結果", "level": 3,
              "table": {"headers": headers, "rows": overall_rows()},
-             "note": "s per correct と reasoning tok per correct は正解1問あたりの実効コストです。"},
+             "note": "s per correct は誤答やタイムアウトを含む総秒数 ÷ 正答数です。"
+                     "トークン数は取得できた試行の平均です。回答トークン数は生成トークン総数から"
+                     "思考トークン数を引いた値です。— は算出できなかった項目です。"},
             {"heading": "難易度別", "level": 3,
-             "table": {"headers": ["backend / model / effort", "difficulty", "n", "accuracy",
+             "table": {"headers": ["backend / effort", "difficulty", "n", "accuracy",
                                    "mean s", "reasoning tok"],
-                       "rows": breakdown_rows(difficulty, "difficulty")}},
+                       "rows": breakdown_rows(difficulty)}},
             {"heading": "分野別", "level": 3,
-             "table": {"headers": ["backend / model / effort", "domain", "n", "accuracy",
+             "table": {"headers": ["backend / effort", "domain", "n", "accuracy",
                                    "mean s", "reasoning tok"],
-                       "rows": breakdown_rows(domain, "domain")}},
+                       "rows": breakdown_rows(domain)}},
             {"heading": "ケース別正誤ヒートマップ", "level": 2,
              "table": {"headers": ["case", "domain", "difficulty", *labels, "fails"],
                        "rows": heatmap_rows, "classes": heatmap_classes},
@@ -239,15 +252,16 @@ def build_spec(paths: list[Path], *, date: str, slug: str) -> dict:
              "table": {"headers": ["case", *labels], "rows": metric_rows,
                        "classes": metric_classes},
              "note": "各セルは 秒 / 思考トークン数。思考トークンはバックエンドが返す値、"
-                     "または /tokenize で計測した値です。off は 0 になります。"},
+                     "または /tokenize で計測した値です。— は未取得です。"},
             {"heading": "構成間の誤答一致", "level": 2,
              "table": {"headers": ["config", *labels], "rows": pairwise_rows},
              "note": "各セルは 共通誤答数 / Jaccard係数。Jaccard は 0 に近いほど誤答集合が異なります。"},
-            {"heading": "off/high の相補性", "level": 2,
-             "table": {"headers": ["backend", "offのみ誤答", "highのみ誤答", "両方誤答",
+            {"heading": "エフォート間の相補性", "level": 2,
+             "table": {"headers": ["構成 A", "構成 B", "A のみ誤答", "B のみ誤答", "両方誤答",
                                    "誤答和集合", "Jaccard", "相補性 (1-Jaccard)"],
                        "rows": complementarity_rows},
-             "note": "相補性が 1 に近いほど、off と high が異なる問題を落としています。"},
+             "note": "相補性が 1 に近いほど、同じモデルでもエフォートによって誤答する問題が異なります。"
+                     "どちらも誤答がなければ Jaccard 係数を 1 とします。"},
             {"heading": "共通誤答（2構成以上）", "level": 2,
              "table": {"headers": ["case", "domain", "difficulty", "fails", "configs"],
                        "rows": common_rows},

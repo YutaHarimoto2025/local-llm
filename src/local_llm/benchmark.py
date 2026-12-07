@@ -22,7 +22,7 @@ from typing import Any, Sequence
 
 from .client import LocalLLMClient
 from .config import SAMPLING, load_settings
-from .errors import UnsupportedFeature
+from .errors import Preempted, ResourceBusy, UnsupportedFeature
 from .instructions import InstructionSet
 from .models import AskResult
 from .reasoning.detector import DetectorConfig, analyze_trace
@@ -206,6 +206,7 @@ def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, 
     image = case.get("image")
     difficulty = str(case.get("difficulty", ""))
     timeout = case.get("timeout_s") or (300.0 if difficulty == "hard" else 180.0)
+    started = time.monotonic()
     try:
         result: AskResult = client.ask(
             case["prompt"],
@@ -216,14 +217,14 @@ def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, 
             }.get(difficulty, 4096)),
             timeout=timeout,
         )
-    except UnsupportedFeature:
+    except (Preempted, ResourceBusy, UnsupportedFeature):
         raise
     except Exception as exc:  # noqa: BLE001 - one failed case must not abort the suite
         timed_out = "timed out" in str(exc).lower() or isinstance(exc, TimeoutError)
         return CaseResult(
             suite=suite, case=case["id"], effort=effort, run=run, ok=False,
             format_ok=False, repetition=0.0, hit_max=False, has_answer=False,
-            seconds=round(timeout, 2), detail=f"{type(exc).__name__}: {exc}",
+            seconds=round(time.monotonic() - started, 2), detail=f"{type(exc).__name__}: {exc}",
             domain=str(case.get("domain", "")), difficulty=difficulty,
             split=str(case.get("split", "")), timed_out=timed_out,
         )
@@ -259,8 +260,8 @@ def _judge(client: LocalLLMClient, case: dict[str, Any], effort: str, run: int, 
         format_ok = bool(_answers(text)) or text.rstrip().endswith("ANSWER:")
     repetition = _repetition(combined)
     reasoning_tokens = result.usage.reasoning_tokens
-    if reasoning_tokens is None and result.reasoning:
-        reasoning_tokens = _reasoning_token_count(client, result.reasoning)
+    if reasoning_tokens is None:
+        reasoning_tokens = _reasoning_token_count(client, result.reasoning) if result.reasoning else 0
     return CaseResult(
         suite=suite,
         case=case["id"],

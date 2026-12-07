@@ -29,8 +29,9 @@ def test_build_spec_has_heatmap_and_complementarity(tmp_path) -> None:
     ids = [case["id"] for case in cases]
     files = []
     for backend, effort, wrong in (
-        ("lmstudio", "off", {ids[0], ids[1]}),
-        ("lmstudio", "high", {ids[1], ids[2]}),
+        ("yasakani", "off", {ids[0], ids[1]}),
+        ("yasakani", "low", {ids[0]}),
+        ("yasakani", "high", {ids[1], ids[2]}),
         ("original", "off", {ids[3]}),
     ):
         rows = []
@@ -49,11 +50,15 @@ def test_build_spec_has_heatmap_and_complementarity(tmp_path) -> None:
     spec = quality_report.build_spec(files, date="2026-12-07", slug="test")
     headings = [section["heading"] for section in spec["sections"]]
     assert "ケース別正誤ヒートマップ" in headings
-    assert "off/high の相補性" in headings
+    assert "エフォート間の相補性" in headings
     heatmap = next(s for s in spec["sections"] if s["heading"] == "ケース別正誤ヒートマップ")
     assert len(heatmap["table"]["rows"]) == 50
-    complement = next(s for s in spec["sections"] if s["heading"] == "off/high の相補性")
-    lmstudio = next(row for row in complement["table"]["rows"] if row[0] == "lmstudio")
-    assert lmstudio[1] == 1  # off only
-    assert lmstudio[2] == 1  # high only
-    assert lmstudio[3] == 1  # both
+    complement = next(s for s in spec["sections"] if s["heading"] == "エフォート間の相補性")
+    pairs = {tuple(row[:2]): row[2:] for row in complement["table"]["rows"]}
+    assert len(pairs) == 3
+    assert pairs["yasakani/off", "yasakani/high"][:3] == [1, 1, 1]
+    assert pairs["yasakani/off", "yasakani/low"][:3] == [1, 0, 1]
+    overall = next(s for s in spec["sections"] if s["heading"] == "構成別の総合結果")
+    off = next(row for row in overall["table"]["rows"] if row[0] == "yasakani/off")
+    assert off[4:6] == [62.25, 1.25]
+    assert off[7:9] == ["—", 1.3]

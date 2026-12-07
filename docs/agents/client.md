@@ -20,7 +20,8 @@ OpenCode 以外の Agent と人間が、LM Studio の Qwen4 を直接利用す�
 
     cat notes.txt | local-llm ask --effort off "3行で要約して"
 
--  --effort  は  off  と  high  のみ。 low / xhigh  は LM Studio が無視します。
+- LM Studio と feat.hari のエフォートは off / high、YASAKANI のエフォートは off / low / high です。
+  YASAKANI の low と high には同じサンプリング設定を使います。
 -  --json  で回答と統計（トークン数、TTFT、速度）を分離します。
 -  --backend  で  configs/local-llm.toml  のバックエンドを選びます。既定は  lmstudio  です。
 -  --instructions  は  none / anti-loop / japanese / both  を選び、  configs/prompts/  の指示をシステムプロンプトへ追記します。既存の  --system  は置換しません。

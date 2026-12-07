@@ -37,5 +37,5 @@ model = "qwen4-yasakani"                # the server's model id (folder name)
 job = "qwen4-yasakani"
 max_parallel = 1            # Qwen4 has no multi-stream engine
 context_length = 524288     # plan on the 5060 Ti with Speed-Light 12GB
-efforts = ["off", "high"]
+efforts = ["off", "low", "high"]
 needs_load = true           # the manager starts the server while the lease is held

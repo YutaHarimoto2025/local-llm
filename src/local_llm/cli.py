@@ -257,7 +257,7 @@ def build_parser() -> argparse.ArgumentParser:
     ])
     bench.add_argument("--trace", help="saved reasoning trace JSON (reasoning-detector)")
     bench.add_argument("--backend", default="lmstudio")
-    bench.add_argument("--effort", choices=["off", "high"])
+    bench.add_argument("--effort", choices=EFFORTS)
     bench.add_argument("--sweep", choices=["sampling", "instructions"])
     bench.add_argument("--sampling-configs", help="comma-separated subset of B0,P2,R2,T1,...")
     bench.add_argument("--instructions", choices=["none", "anti-loop", "japanese", "both"], default="none")

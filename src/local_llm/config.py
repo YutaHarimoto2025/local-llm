@@ -34,7 +34,9 @@ SAMPLING: dict[str, dict[str, float]] = {
     },
 }
 
-EFFORTS = ("off", "high")
+# Keep sampling fixed across the two thinking efforts.
+SAMPLING["low"] = dict(SAMPLING["high"])
+EFFORTS = ("off", "low", "high")
 
 
 @dataclass(frozen=True)

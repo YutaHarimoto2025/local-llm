@@ -28,9 +28,11 @@ v1.1 は v1.0 の text-buffer で、コンストラクタ TextBuffer(initial_tex
 
 v1.0 と v1.1 の両方の結果を benchmarks/results/archive/ に保持します。
 
-2026-12-07 の予備評価を経て確定しました。LM Studio、YASAKANI、未改修 feat.hari の
-off / high で正答率は 0.82〜0.90、全構成で不正解の問題はありません。結果は
-docs/report/20261207-quality-baseline.html に記録しています。以後の設定調整は dev セットだけを使います。
+2026-12-07 の予備評価を経て確定しました。v1.1 の予備評価は、LM Studio、YASAKANI、未改修 feat.hari の
+off / high で text-buffer を再測定し、ほかの49問は v1.0 の測定結果を引き継いでいます。
+正答率は 0.82〜0.90 で、全構成が不正解だった問題はありませんでした。
+結果は [@docs/report/20261207-quality-baseline-v1.1.html](../../docs/report/20261207-quality-baseline-v1.1.html) に記録しています。
+以後の設定調整は dev セットだけを使います。
 
 ## 採点
 
@@ -64,11 +66,14 @@ reasoning_tokens、output_tokens が入ります。
 複数の結果 JSON から、構成別・難易度別・分野別の表を持つ spec を生成します。
 
     python3 scripts/quality_report.py /tmp/opencode/quality-spec.json \
-      benchmarks/results/bench-*.json
+      benchmarks/results/bench-*.json --date 2026-12-07 --slug quality-comparison
     python3 scripts/generate_benchmark_report.py /tmp/opencode/quality-spec.json
     python3 scripts/generate_benchmark_report.py --index
 
-Quick 実行の行は集計対象外です。同じ最終セットを実行した結果だけを比較してください。
+同じバージョンと SHA-256 の最終セットについて、構成ごとに50問すべてを1回実行した結果を指定します。
+Quick 実行や複数回の試行を含むファイルは受け付けません。
+生成されるHTMLには、50問の正誤ヒートマップ、ケース別の推論時間と思考トークン、
+構成間の共通誤答数・Jaccard係数、off/highの相補性が入ります。
 
 ## 検証
 
