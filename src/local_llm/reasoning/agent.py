@@ -153,20 +153,24 @@ def _session_trace(session_id: str) -> tuple[str, str, dict[str, int]]:
                 con.close()
             except sqlite3.Error:
                 pass
-        tokens = {"input": 0, "output": 0, "reasoning": 0, "cache_read": 0}
+        tokens: dict[str, int] = {}
         for (raw,) in usage_rows:
             data = json.loads(raw)
             usage = data.get("tokens") or {}
-            tokens["input"] += int(usage.get("input") or 0)
-            tokens["output"] += int(usage.get("output") or 0)
-            tokens["reasoning"] += int(usage.get("reasoning") or 0)
-            tokens["cache_read"] += int((usage.get("cache") or {}).get("read") or 0)
+            for key, count in (
+                ("input", usage.get("input")),
+                ("output", usage.get("output")),
+                ("reasoning", usage.get("reasoning")),
+                ("cache_read", (usage.get("cache") or {}).get("read")),
+            ):
+                if count is not None:
+                    tokens[key] = tokens.get(key, 0) + int(count)
         return "\n\n".join(reasoning), "\n\n".join(answer), {
             **tokens,
             "assistant_messages": len(usage_rows),
             "tool_calls": sum(kind == "tool" for kind, _ in rows),
         }
-    return "", "", {"input": 0, "output": 0, "reasoning": 0, "cache_read": 0}
+    return "", "", {}
 
 
 def run_agent_case(
@@ -184,11 +188,11 @@ def run_agent_case(
     binary = shutil.which("opencode")
     if binary is None:
         raise RuntimeError("opencode binary not found")
-    if task == "vram_config":
-        (VRAM_SANDBOX / "configs" / "model.toml").write_text(INITIAL)
     with tempfile.TemporaryDirectory(prefix="local-llm-agent-") as directory:
         root = Path(directory) / "sandbox"
         shutil.copytree(spec["sandbox"], root)
+        if task == "vram_config":
+            (root / "configs" / "model.toml").write_text(INITIAL)
         prompt = spec["prompt"].format(root=root)
         command = [
             binary, "run", "--standalone", "--auto",
@@ -209,8 +213,7 @@ def run_agent_case(
         checks: dict[str, bool] = spec["validate"](root)
         match = SESSION.search(stdout)
         session_id = match.group(1) if match else ""
-        reasoning, answer, tokens = _session_trace(session_id) if session_id else (
-            "", "", {"input": 0, "output": 0, "reasoning": 0, "cache_read": 0})
+        reasoning, answer, tokens = _session_trace(session_id) if session_id else ("", "", {})
         report = analyze_reasoning(
             reasoning,
             answer=answer,

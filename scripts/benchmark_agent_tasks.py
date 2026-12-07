@@ -11,6 +11,12 @@ from pathlib import Path
 from local_llm.config import load_settings
 from local_llm.reasoning.agent import TASKS, run_agent_case
 
+
+def _mean(values: list[int | float | None], digits: int) -> float | None:
+    observed = [value for value in values if value is not None]
+    return round(statistics.mean(observed), digits) if observed else None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--backends", default="lmstudio,original,yasakani")
@@ -54,10 +60,9 @@ def main() -> int:
     payload["summary"] = {
         key: {
             "success_rate": round(sum(bool(r["ok"]) for r in rows) / len(rows), 3),
-            "mean_seconds": round(statistics.mean(seconds), 1) if (
-                seconds := [r["seconds"] for r in rows if r.get("seconds") is not None]) else None,
-            "mean_output_tokens": round(statistics.mean(r["tokens"].get("output", 0) for r in rows), 0),
-            "mean_reasoning_tokens": round(statistics.mean(r["tokens"].get("reasoning", 0) for r in rows), 0),
+            "mean_seconds": _mean([row.get("seconds") for row in rows], 1),
+            "mean_output_tokens": _mean([row["tokens"].get("output") for row in rows], 0),
+            "mean_reasoning_tokens": _mean([row["tokens"].get("reasoning") for row in rows], 0),
             "loop_tasks": sum(bool(r.get("report", {}).get("loop_types")) for r in rows),
         }
         for key, rows in groups.items()
