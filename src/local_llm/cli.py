@@ -198,6 +198,8 @@ def cmd_status(args: argparse.Namespace) -> int:
     gpu_data = payload["gpu"]
     if "error" in gpu_data:
         print(f"GPU manager: {gpu_data['error']}")
+    elif gpu_data.get("gpu_error"):
+        print(f"GPU manager: GPU inventory unavailable: {gpu_data['gpu_error']}")
     else:
         for info in gpu_data.get("gpus", []):
             print(f"GPU{info['index']} used={info['used_mb']} free={info['free_mb']} pending={info['pending_mb']}")

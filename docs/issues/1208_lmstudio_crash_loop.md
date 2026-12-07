@@ -32,7 +32,19 @@ lms ps は起動副作用があるため、監視経路から呼ばない。
     ~/Applications/LM-Studio-0.4.30-2-x64.AppImage --no-sandbox &
     systemctl --user start gpu-rm
 
+## 回帰試験
+
+- REST API が None / タイムアウト / 接続拒否 / 不正応答のとき、loaded_models() が
+  lms ps を呼ばず空集合を返す。
+- GPU RM の監視だけでは load() を呼ばない。
+- REST API が停止していても orphaned() の /proc 走査で孤立プロセスを検出する。
+- 起動失敗時はプロファイル数だけ試して停止し、無制限に再試行しない。
+
 ## 確認
 
 修正後は負荷平均が 15 前後から 3.6 へ低下し、新しい coredump は発生していない。
-LM Studio 起動後の推論リクエストも成功した。
+LM Studio 起動後の推論リクエストも成功した。修正済み GPU RM の起動から
+4時間以上新しい coredump は出ていない。
+
+OS 再起動をまたぐ試験は、ユーザーの作業を中断するため未実施です。
+次回再起動後に  coredumpctl --since="$(uptime -s)"  と  gpu-rm  の journal を確認します。

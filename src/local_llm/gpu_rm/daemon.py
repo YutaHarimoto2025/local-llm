@@ -14,7 +14,7 @@ from typing import Any
 
 from .adapters import ExternalAdapter, LmStudioAdapter, OriginalAdapter, YasakaniAdapter
 from .config import load_config
-from .gpus import NvidiaSmiProvider
+from .gpus import GpuUnavailable, NvidiaSmiProvider
 from .manager import Manager
 
 
@@ -117,6 +117,9 @@ def _supervise(manager: Manager, interval: float) -> None:
             manager.dispatch_once()
             manager.poll_external()
             manager.tick_idle()
+        except GpuUnavailable:
+            # The provider rate-limits and logs its own failures.
+            pass
         except Exception:
             traceback.print_exc()
         time.sleep(interval)

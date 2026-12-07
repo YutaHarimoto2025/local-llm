@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable
 
 from .config import Config, load_config
-from .gpus import GpuProvider, GpuSnapshot
+from .gpus import GpuProvider, GpuSnapshot, GpuUnavailable
 from .profiles import feasible
 
 _log = logging.getLogger(__name__)
@@ -104,6 +104,7 @@ class Manager:
         self._blocked: set[str] = set()  # jobs whose unload failed
         self._load_locks: dict[str, threading.Lock] = {}  # single-flight loads
         self._profiles: dict[str, str] = {}  # last selected profile per job
+        self._gpu_error: str | None = None
 
     # --- configuration ------------------------------------------------
     @property
@@ -150,10 +151,14 @@ class Manager:
     def status(self) -> dict[str, Any]:
         with self._lock:
             self._maybe_reload()
-            snap = self._snapshot()
+            try:
+                snap = self._snapshot()
+            except GpuUnavailable as exc:
+                self._gpu_error = str(exc)
+                snap = self._last_snapshot
             pending = self._pending()
             busy = self._busy_jobs()
-            return {
+            result = {
                 "gpus": [
                     {
                         "index": i,
@@ -180,6 +185,9 @@ class Manager:
                 "blocked": sorted(self._blocked),
                 "config_path": str(self._config.path),
             }
+            if self._gpu_error:
+                result["gpu_error"] = self._gpu_error
+            return result
 
     # --- requests -----------------------------------------------------
     def _resolve(
@@ -294,7 +302,8 @@ class Manager:
         with lock:
             loaded = adapter.loaded()
             if lease.model and lease.model in loaded:
-                lease.profile = "existing"
+                effective = getattr(adapter, "effective", None)
+                lease.profile = (effective(lease) if effective else None) or "existing"
                 self._record_profile(lease)
                 return
             snapshot = self._snapshot()
@@ -327,8 +336,9 @@ class Manager:
                         pass
                     self._wait_free(before)
                     continue
-                lease.profile = profile.name
-                _log.warning("%s loaded for %s", profile.name, lease.job)
+                effective = getattr(adapter, "effective", None)
+                lease.profile = (effective(lease) if effective else None) or profile.name
+                _log.warning("%s loaded for %s (effective=%s)", profile.name, lease.job, lease.profile)
                 self._record_profile(lease)
                 return
             raise RuntimeError(f"all load profiles failed for {lease.job}: {last_error}")
@@ -344,7 +354,11 @@ class Manager:
     def _wait_free(self, before: dict[int, int], timeout: float = 20.0) -> None:
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
-            snapshot = self._snapshot()
+            try:
+                snapshot = self._snapshot()
+            except GpuUnavailable:
+                time.sleep(0.5)
+                continue
             if all(snapshot[gpu].free_mb >= before.get(gpu, 0) - 256 for gpu in before):
                 return
             time.sleep(0.5)
@@ -355,7 +369,13 @@ class Manager:
         with self._lock:
             self._maybe_reload()
             self._activate_reservations()
-            free = self._free(self._snapshot())
+            try:
+                snapshot = self._snapshot()
+            except GpuUnavailable as exc:
+                self._gpu_error = str(exc)
+                return
+            self._gpu_error = None
+            free = self._free(snapshot)
             ordered = sorted(
                 [w for w in self._waiters if not w.cancelled and w.lease is None],
                 key=lambda w: (-w.priority, w.seq),

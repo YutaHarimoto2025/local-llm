@@ -368,7 +368,7 @@ class OriginalAdapter:
     )
     # GPU0 is shared with the desktop, so the 384K profile only fits with
     # almost no spare memory. The manager falls back to 320K if it does not.
-    HEADROOM_MB = {0: 0, 1: 0}
+    HEADROOM_MB = {0: 128, 1: 64}
     LOAD_TIMEOUT_S = 300.0
     STOP_TIMEOUT_S = 60.0
 
@@ -429,6 +429,12 @@ class OriginalAdapter:
         context = ((props.get("default_generation_settings") or {}).get("n_ctx"))
         if not isinstance(context, int):
             return None
+        slots = props.get("total_slots")
+        if isinstance(slots, int):
+            for profile in self.PROFILES:
+                if profile.context == context and profile.parallel == slots:
+                    return profile.name
+            return f"{context // 1024}K/{slots}"
         for profile in self.PROFILES:
             if profile.context == context:
                 return profile.name

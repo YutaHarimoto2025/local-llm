@@ -48,6 +48,8 @@ def cmd_status(args: argparse.Namespace) -> int:
     if args.json:
         print(json.dumps(data, indent=2, ensure_ascii=False))
         return 0
+    if data.get("gpu_error"):
+        print(f"GPU inventory unavailable: {data['gpu_error']}")
     for gpu in data.get("gpus", []):
         print(
             f"GPU{gpu['index']} total={gpu['total_mb']} used={gpu['used_mb']} "
