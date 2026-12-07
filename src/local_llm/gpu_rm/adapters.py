@@ -244,29 +244,13 @@ class LmStudioAdapter:
     def loaded_models(self) -> set[str]:
         """Models the REST API reports as loaded.
 
-        The API is authoritative: `lms ps` can stay empty while a JIT backend
-        still holds the VRAM.  `lms ps` itself can hang when LM Studio is
-        unhealthy, so it is a bounded fallback only.
+        Do not fall back to `lms ps`: the CLI starts LM Studio when it is not
+        running.  Calling it from the manager supervisor created a crash loop
+        when LM Studio was unhealthy.  Orphaned backends are detected by
+        `orphaned()`, which scans processes without starting a new instance.
         """
         loaded = self._api_loaded()
-        if loaded is not None:
-            return loaded
-        if not self._lms:
-            return set()
-        try:
-            proc = subprocess.run(
-                [self._lms, "ps"], capture_output=True, text=True, timeout=10
-            )
-        except (OSError, subprocess.SubprocessError):
-            return set()
-        if proc.returncode != 0:
-            return set()
-        models: set[str] = set()
-        for line in proc.stdout.splitlines():
-            parts = line.split()
-            if len(parts) >= 3 and parts[2].isupper() and parts[0] != "IDENTIFIER":
-                models.add(parts[0])
-        return models
+        return loaded if loaded is not None else set()
 
     def suspend(self, lease: "Lease") -> None:
         before = _vram_free_mb()

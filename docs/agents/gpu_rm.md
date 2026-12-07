@@ -64,6 +64,11 @@ feat.hari は 384K/4、384K/3、384K/2、320K/4、288K/4、256K/4 を持ちま�
 
 ## 既知の注意点
 
+- REST API が応答しないときに  lms ps  へフォールバックしてはいけません。
+   lms ps  は未起動の LM Studio を起動するため、GPU RM の監視ループから呼ぶと
+  クラッシュループになります。詳細と復旧手順は
+  [@docs/issues/1208_lmstudio_crash_loop.md](../issues/1208_lmstudio_crash_loop.md) を参照します。
+
 - LM Studio が再起動した際、旧プロセスの llama-server が VRAM を保持したまま残ることがあります。
   その状態では  lms ps  が空でも  ResourceBusy  になります。
   詳細と対処は [@docs/issues/1206_lmstudio_orphan_llama_server.md](../issues/1206_lmstudio_orphan_llama_server.md)。
