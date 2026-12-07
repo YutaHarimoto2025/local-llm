@@ -12,6 +12,7 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+VERSION = "1.1"
 
 
 def _case(id: str, domain: str, difficulty: str, prompt: str, answer, **extra):
@@ -607,7 +608,8 @@ assert edit_distance("same", "same") == 0"""))
               "asyncio.run(main())"))
     cases.append(_case(
         "text-buffer", "coding", "hard",
-        "Implement a TextBuffer class with insert(pos, text), delete(pos, length), "
+        "Implement a TextBuffer class. The constructor TextBuffer(initial_text='') "
+        "stores the initial text. Provide insert(pos, text), delete(pos, length), "
         "undo(), redo(), and get(). insert and delete raise ValueError for invalid "
         "ranges. undo() restores the previous state; redo() reapplies an undone "
         "edit; a new edit clears the redo history; undo/redo on an empty history "
@@ -835,13 +837,24 @@ def dev_cases():
 
 
 def main() -> None:
+    import hashlib
+
     final = final_cases()
     dev = dev_cases()
     assert len(final) == 50, len(final)
-    (ROOT / "cases.json").write_text(json.dumps(final, ensure_ascii=False, indent=1) + "\n")
+    payload = json.dumps(final, ensure_ascii=False, indent=1) + "\n"
+    (ROOT / "cases.json").write_text(payload)
     (ROOT / "dev").mkdir(exist_ok=True)
     (ROOT / "dev" / "cases.json").write_text(json.dumps(dev, ensure_ascii=False, indent=1) + "\n")
-    print(f"wrote {len(final)} final, {len(dev)} dev")
+    manifest = {
+        "version": VERSION,
+        "sha256": hashlib.sha256(payload.encode()).hexdigest(),
+        "n": len(final),
+        "frozen": "2026-12-07",
+        "note": "v1.1: text-buffer のコンストラクタ仕様を問題文に明記",
+    }
+    (ROOT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
+    print(f"wrote {len(final)} final, {len(dev)} dev (version {VERSION}, {manifest['sha256'][:12]})")
 
 
 if __name__ == "__main__":

@@ -15,15 +15,21 @@
 | 計算量理論・暗号 | 3 | 0 | 1 | 2 |
 | **合計** | **50** | **5** | **25** | **20** |
 
+バージョン: v1.1（2026-12-07）
+
 最終セットの SHA-256:
 
-    31bbc76f2d6bbb99da0b2c0dfff9f0d2fc7f085c9178f568661b07bbeee4df37  cases.json
+    5247f819f90034e361737f7c3f135f13245697cc39c0b270b2cd7f80294bbc3f  cases.json
 
 変更した場合はこの値を更新し、変更理由を記録します。Easy 5問は既存の回帰問題から選んだものです。
 既存の benchmarks/math/cases.json と benchmarks/coding/cases.json は削除せず、従来の回帰テストとして残します。
 
+v1.1 は v1.0 の text-buffer で、コンストラクタ TextBuffer(initial_text='') の仕様が問題文に抜けていた不整合を修正した版です。問題数と難易度構成は変えていません。
+
+v1.0 と v1.1 の両方の結果を benchmarks/results/archive/ に保持します。
+
 2026-12-07 の予備評価を経て確定しました。LM Studio、YASAKANI、未改修 feat.hari の
-off / high で正答率は 0.84〜0.88、全構成で不正解の問題はありません。結果は
+off / high で正答率は 0.82〜0.90、全構成で不正解の問題はありません。結果は
 docs/report/20261207-quality-baseline.html に記録しています。以後の設定調整は dev セットだけを使います。
 
 ## 採点

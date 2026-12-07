@@ -36,11 +36,24 @@ def esc(value: object) -> str:
 
 def render_table(table: dict) -> str:
     head = "".join(f"<th>{esc(h)}</th>" for h in table["headers"])
-    rows = "".join(
-        "<tr>" + "".join(f"<td>{esc(cell)}</td>" for cell in row) + "</tr>"
-        for row in table["rows"]
+    classes = table.get("classes") or []
+    body = []
+    for index, row in enumerate(table["rows"]):
+        cells = []
+        for column, cell in enumerate(row):
+            class_name = ""
+            if index < len(classes) and column < len(classes[index]):
+                class_name = classes[index][column] or ""
+            attribute = f' class="{esc(class_name)}"' if class_name else ""
+            cells.append(f"<td{attribute}>{esc(cell)}</td>")
+        body.append("<tr>" + "".join(cells) + "</tr>")
+    return (
+        '<div class="table-wrap"><table><thead><tr>'
+        + head
+        + "</tr></thead><tbody>"
+        + "".join(body)
+        + "</tbody></table></div>"
     )
-    return f"<table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>"
 
 
 def render_body(spec: dict) -> str:

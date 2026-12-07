@@ -546,6 +546,7 @@ def _save(payload: dict[str, Any], out_dir: Path) -> tuple[Path, Path]:
     case_set = payload.get("case_set") or {}
     if case_set:
         lines += [f"- case set: {case_set['path']} ({case_set['n']} cases)",
+                  f"- version: {case_set.get('version') or 'unknown'}",
                   f"- sha256: {case_set['sha256']}"]
     lines.append("")
     summary = payload.get("summary") or {}
@@ -851,8 +852,16 @@ def run_benchmark(
     }
     if suite in SUITE_CASES:
         path = BENCH / SUITE_CASES[suite]
+        manifest_path = path.parent / "manifest.json"
+        manifest = {}
+        if manifest_path.exists():
+            try:
+                manifest = json.loads(manifest_path.read_text())
+            except (OSError, ValueError):
+                manifest = {}
         payload["case_set"] = {
             "suite": suite,
+            "version": manifest.get("version"),
             "path": str(path.relative_to(REPO)),
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             "n": len(_load_cases(suite)),

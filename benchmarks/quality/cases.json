@@ -331,7 +331,7 @@
   "split": "final",
   "kind": "code",
   "answer": null,
-  "prompt": "Implement a TextBuffer class with insert(pos, text), delete(pos, length), undo(), redo(), and get(). insert and delete raise ValueError for invalid ranges. undo() restores the previous state; redo() reapplies an undone edit; a new edit clears the redo history; undo/redo on an empty history do nothing. Output only code, no markdown fences.",
+  "prompt": "Implement a TextBuffer class. The constructor TextBuffer(initial_text='') stores the initial text. Provide insert(pos, text), delete(pos, length), undo(), redo(), and get(). insert and delete raise ValueError for invalid ranges. undo() restores the previous state; redo() reapplies an undone edit; a new edit clears the redo history; undo/redo on an empty history do nothing. Output only code, no markdown fences.",
   "entry": "TextBuffer",
   "tests": "b = TextBuffer('abc')\nassert b.get() == 'abc'\nb.insert(1, 'XY')\nassert b.get() == 'aXYbc'\nb.delete(1, 2)\nassert b.get() == 'abc'\nb.undo()\nassert b.get() == 'aXYbc'\nb.undo()\nassert b.get() == 'abc'\nb.redo()\nassert b.get() == 'aXYbc'\nb.insert(0, 'Z')\nassert b.get() == 'ZaXYbc'\nb.redo()\nassert b.get() == 'ZaXYbc'\ntry:\n    b.insert(99, 'x')\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('range')"
  },

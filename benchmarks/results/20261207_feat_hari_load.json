@@ -16,17 +16,72 @@
   "ubatch": 256
  },
  "vram_mib": {
-  "384K/4": {"gpu0_used": 14322, "gpu1_used": 15513, "gpu0_model": 10609, "gpu1_model": 15497},
-  "288K/4": {"gpu0_used": 15560, "gpu1_used": 14805, "note": "with 1600 MiB external allocation on GPU0"},
-  "256K/4": {"gpu0_used": 14971, "gpu1_used": 15069, "note": "with 700 MiB external allocation on GPU0"}
+  "384K/4": {
+   "gpu0_used": 14322,
+   "gpu1_used": 15513,
+   "gpu0_model": 10609,
+   "gpu1_model": 15497
+  },
+  "288K/4": {
+   "gpu0_used": 15560,
+   "gpu1_used": 14805,
+   "note": "with 1600 MiB external allocation on GPU0"
+  },
+  "256K/4": {
+   "gpu0_used": 14971,
+   "gpu1_used": 15069,
+   "note": "with 700 MiB external allocation on GPU0"
+  }
  },
  "profiles": [
-  {"name": "384K/4", "context": 393216, "parallel": 4, "gpu0_need": 10700, "gpu1_need": 15520, "measured": true},
-  {"name": "384K/3", "context": 393216, "parallel": 3, "gpu0_need": 10750, "gpu1_need": 15530, "measured": false},
-  {"name": "384K/2", "context": 393216, "parallel": 2, "gpu0_need": 10800, "gpu1_need": 15540, "measured": false},
-  {"name": "320K/4", "context": 327680, "parallel": 4, "gpu0_need": 10500, "gpu1_need": 15350, "measured": false},
-  {"name": "288K/4", "context": 294912, "parallel": 4, "gpu0_need": 10400, "gpu1_need": 15240, "measured": true},
-  {"name": "256K/4", "context": 262144, "parallel": 4, "gpu0_need": 10350, "gpu1_need": 15100, "measured": true}
+  {
+   "name": "384K/4",
+   "context": 393216,
+   "parallel": 4,
+   "gpu0_need": 10700,
+   "gpu1_need": 15520,
+   "measured": true
+  },
+  {
+   "name": "384K/3",
+   "context": 393216,
+   "parallel": 3,
+   "gpu0_need": 10750,
+   "gpu1_need": 15530,
+   "measured": false
+  },
+  {
+   "name": "384K/2",
+   "context": 393216,
+   "parallel": 2,
+   "gpu0_need": 10800,
+   "gpu1_need": 15540,
+   "measured": false
+  },
+  {
+   "name": "320K/4",
+   "context": 327680,
+   "parallel": 4,
+   "gpu0_need": 10500,
+   "gpu1_need": 15350,
+   "measured": false
+  },
+  {
+   "name": "288K/4",
+   "context": 294912,
+   "parallel": 4,
+   "gpu0_need": 10400,
+   "gpu1_need": 15240,
+   "measured": true
+  },
+  {
+   "name": "256K/4",
+   "context": 262144,
+   "parallel": 4,
+   "gpu0_need": 10350,
+   "gpu1_need": 15100,
+   "measured": true
+  }
  ],
  "features": {
   "text": true,
@@ -39,11 +94,40 @@
   "switch_three_backends": true,
   "adaptive_fallback": true
  },
- "prefix_cache": {"prompt_tokens": 7731, "first_wall_s": 2.28, "second_wall_s": 0.17, "cache_n": 7727},
- "parallel_4": {"requests": 4, "wall_s": 2.92, "completion_tokens": 512, "aggregate_tps": 175.6},
- "quality": {
-  "off": {"accuracy": 0.84, "easy": 0.80, "medium": 0.80, "hard": 0.90, "mean_seconds": 8.72},
-  "high": {"accuracy": 0.86, "easy": 1.00, "medium": 0.88, "hard": 0.80, "mean_seconds": 13.86}
+ "prefix_cache": {
+  "prompt_tokens": 7731,
+  "first_wall_s": 2.28,
+  "second_wall_s": 0.17,
+  "cache_n": 7727
  },
- "unmeasured": ["MTP", "speculative decoding", "Phase-aware sampling", "384K/3", "384K/2", "512K"]
+ "parallel_4": {
+  "requests": 4,
+  "wall_s": 2.92,
+  "completion_tokens": 512,
+  "aggregate_tps": 175.6
+ },
+ "quality": {
+  "off": {
+   "accuracy": 0.86,
+   "easy": 0.8,
+   "medium": 0.8,
+   "hard": 0.95,
+   "mean_seconds": 8.72
+  },
+  "high": {
+   "accuracy": 0.88,
+   "easy": 1.0,
+   "medium": 0.88,
+   "hard": 0.85,
+   "mean_seconds": 13.86
+  }
+ },
+ "unmeasured": [
+  "MTP",
+  "speculative decoding",
+  "Phase-aware sampling",
+  "384K/3",
+  "384K/2",
+  "512K"
+ ]
 }

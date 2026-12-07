@@ -14,18 +14,20 @@ LM Studio、YASAKANI、未改修 feat.hari の off / high で50問を実行し�
 
 | 構成 | 正答率 | Easy | Medium | Hard |
 |---|---:|---:|---:|---:|
-| LM Studio off | 0.88 | 1.00 | 0.88 | 0.85 |
+| LM Studio off | 0.90 | 1.00 | 0.88 | 0.90 |
 | LM Studio high | 0.86 | 1.00 | 0.88 | 0.80 |
-| feat.hari off | 0.84 | 0.80 | 0.80 | 0.90 |
-| feat.hari high | 0.86 | 1.00 | 0.88 | 0.80 |
-| YASAKANI off | 0.84 | 1.00 | 0.88 | 0.75 |
+| feat.hari off | 0.86 | 0.80 | 0.80 | 0.95 |
+| feat.hari high | 0.88 | 1.00 | 0.88 | 0.85 |
+| YASAKANI off | 0.82 | 1.00 | 0.88 | 0.70 |
 | YASAKANI high | 0.84 | 1.00 | 0.84 | 0.80 |
 
 全構成で不正解だった問題はなかった。5問（fibonacci-mod、tsp-7、tsp-10、
 edit-distance、rsa-encrypt）は8192トークンでも最終回答に到達しなかったため、
 同じ内容をコード実装と自動テストで採点する形式に変更した。
 rigid-body-alpha は許容誤差を0.001に広げた。
-最終セットの SHA-256 は 31bbc76f2d6bbb99da0b2c0dfff9f0d2fc7f085c9178f568661b07bbeee4df37。
+text-buffer の問題文にコンストラクタ TextBuffer(initial_text='') を明記し、v1.1 として全6構成で再測定した。
+最終セット v1.1 の SHA-256 は 5247f819f90034e361737f7c3f135f13245697cc39c0b270b2cd7f80294bbc3f。
+v1.0 の結果は benchmarks/results/archive/20261207_quality_v1.0/ に保持する。
 
 ## 必要な確認
 

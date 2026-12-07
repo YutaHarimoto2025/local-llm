@@ -83,14 +83,14 @@ GPU0 の余裕は約1.6 GiB、GPU1 は約0.3 GiB です。デスクトップ使�
 ## 品質ベースライン
 
 50問の固定セット、off / high の結果です。詳細は
-docs/report/20261207-quality-baseline.html。
+docs/report/20261207-quality-baseline-v1.1.html。
 
 | Effort | 正答率 | Easy | Medium | Hard | 平均秒 |
 |---|---:|---:|---:|---:|---:|
-| off | 0.84 | 0.80 | 0.80 | 0.90 | 8.7 |
-| high | 0.86 | 1.00 | 0.88 | 0.80 | 13.9 |
+| off | 0.86 | 0.80 | 0.80 | 0.95 | 8.7 |
+| high | 0.88 | 1.00 | 0.88 | 0.85 | 13.7 |
 
-LM Studio は off 0.88 / high 0.86、YASAKANI は off 0.84 / high 0.84 でした。
+LM Studio は off 0.90 / high 0.86、YASAKANI は off 0.82 / high 0.84 でした。
 現段階では品質差は小さく、feat.hari の優位は主に速度と構成の自由度です。
 
 ## 運用手順
