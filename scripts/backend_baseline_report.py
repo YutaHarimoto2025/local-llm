@@ -10,6 +10,8 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
+from quality_report import build_spec as build_quality_spec
+
 _REPORT_DIR = Path(__file__).resolve().parents[1] / "docs" / "report"
 _LABELS = {"lmstudio": "LM Studio", "yasakani": "YASAKANI", "original": "未改修 feat.hari"}
 _COLORS = ("#79c0ff", "#ffa657", "#7ee787", "#d2a8ff")
@@ -170,15 +172,41 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("spec", type=Path)
     parser.add_argument("results", type=Path, nargs="+")
+    parser.add_argument("--quality", type=Path, nargs="+",
+                        help="full quality result files from the same campaign")
+    parser.add_argument("--agent", type=Path, help="Agent task results from the same campaign")
     parser.add_argument("--date", required=True)
     parser.add_argument("--slug", required=True)
     args = parser.parse_args()
+    sections = [section for path in args.results for section in _sections(path)]
+    if args.quality:
+        quality = build_quality_spec(args.quality, date=args.date, slug=args.slug)
+        sections.append({"heading": "品質50問", "body": f"<p>{quality['lead']}</p>"})
+        sections.extend(quality["sections"])
+    if args.agent:
+        agent = json.loads(args.agent.read_text())
+        sections.append({
+            "heading": "Agent タスク",
+            "table": {
+                "headers": ["構成", "タスク", "結果", "処理秒", "LLM 応答数", "ツール呼び出し数",
+                            "キャッシュ済み入力トークン", "思考トークン"],
+                "rows": [
+                    [f"{row['backend']}/{row['variant']}", row["task"], "成功" if row["ok"] else "失敗",
+                     row["seconds"] if row.get("seconds") is not None else "取得不可",
+                     row["tokens"].get("assistant_messages", "取得不可"),
+                     row["tokens"].get("tool_calls", "取得不可"),
+                     row["tokens"].get("cache_read", "取得不可"),
+                     row["tokens"].get("reasoning", "取得不可")]
+                    for row in agent["results"]
+                ],
+            },
+        })
     spec = {
         "slug": args.slug, "date": args.date,
         "title": "LM Studio・YASAKANI・feat.hari の共通性能測定",
         "lead": "同じ入力を送った各バックエンドの実測値です。"
                 "YASAKANI は量子化が異なるため、エンジンによる差と量子化による差は分離できません。",
-        "sections": [section for path in args.results for section in _sections(path)],
+        "sections": sections,
     }
     with args.spec.open("x") as output:
         json.dump(spec, output, ensure_ascii=False, indent=2)
