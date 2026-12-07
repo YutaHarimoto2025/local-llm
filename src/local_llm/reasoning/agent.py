@@ -161,7 +161,11 @@ def _session_trace(session_id: str) -> tuple[str, str, dict[str, int]]:
             tokens["output"] += int(usage.get("output") or 0)
             tokens["reasoning"] += int(usage.get("reasoning") or 0)
             tokens["cache_read"] += int((usage.get("cache") or {}).get("read") or 0)
-        return "\n\n".join(reasoning), "\n\n".join(answer), tokens
+        return "\n\n".join(reasoning), "\n\n".join(answer), {
+            **tokens,
+            "assistant_messages": len(usage_rows),
+            "tool_calls": sum(kind == "tool" for kind, _ in rows),
+        }
     return "", "", {"input": 0, "output": 0, "reasoning": 0, "cache_read": 0}
 
 

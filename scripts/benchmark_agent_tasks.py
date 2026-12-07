@@ -5,36 +5,32 @@ from __future__ import annotations
 import argparse
 import json
 import statistics
+from datetime import datetime
 from pathlib import Path
 
 from local_llm.config import load_settings
 from local_llm.reasoning.agent import TASKS, run_agent_case
 
-ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "benchmarks" / "results" / "20261206_agent_tasks.json"
-VARIANTS = {
-    "lmstudio": ["off", "high"],
-    "yasakani": ["off", "low", "high", "xhigh"],
-}
-
-
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--backends", default="lmstudio,yasakani")
+    parser.add_argument("--backends", default="lmstudio,original,yasakani")
     parser.add_argument("--tasks", default=",".join(TASKS))
     parser.add_argument("--variants", default="")
     parser.add_argument("--timeout", type=float, default=300.0)
-    parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
     settings = load_settings()
-    payload: dict = {"meta": {"date": "2026-12-06", "tasks": args.tasks.split(","),
+    payload: dict = {"meta": {"timestamp": datetime.now().astimezone().isoformat(timespec="seconds"),
+                              "tasks": args.tasks.split(","),
                               "timeout_s": args.timeout, "runs_per_task": 1}, "results": []}
+    with args.out.open("x") as output:
+        json.dump(payload, output, ensure_ascii=False, indent=2)
     for backend in args.backends.split(","):
         spec = settings.backends[backend]
-        variants = args.variants.split(",") if args.variants else VARIANTS[backend]
+        variants = args.variants.split(",") if args.variants else spec.efforts
         for variant in variants:
-            if backend == "lmstudio" and variant not in spec.efforts:
+            if variant not in spec.efforts:
                 continue
             for task in args.tasks.split(","):
                 try:
@@ -58,7 +54,8 @@ def main() -> int:
     payload["summary"] = {
         key: {
             "success_rate": round(sum(bool(r["ok"]) for r in rows) / len(rows), 3),
-            "mean_seconds": round(statistics.mean(r["seconds"] for r in rows if r.get("seconds")), 1),
+            "mean_seconds": round(statistics.mean(seconds), 1) if (
+                seconds := [r["seconds"] for r in rows if r.get("seconds") is not None]) else None,
             "mean_output_tokens": round(statistics.mean(r["tokens"].get("output", 0) for r in rows), 0),
             "mean_reasoning_tokens": round(statistics.mean(r["tokens"].get("reasoning", 0) for r in rows), 0),
             "loop_tasks": sum(bool(r.get("report", {}).get("loop_types")) for r in rows),
