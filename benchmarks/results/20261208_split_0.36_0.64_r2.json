@@ -1,0 +1,14 @@
+{
+ "split": "0.36,0.64",
+ "context": 393216,
+ "parallel": 4,
+ "ok": true,
+ "load_plus_warmup_s": 8.64,
+ "vram": [
+  "0, 13709 MiB, 2204 MiB",
+  "1, 15513 MiB, 338 MiB"
+ ],
+ "prompt_tokens": 2462,
+ "decode_tps": 110.4,
+ "prefill_tps": 2954.6
+}
