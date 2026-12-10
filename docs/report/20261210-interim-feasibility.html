@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-date" content="2026-12-10">
+<title>性能改善の実現性評価（中間）</title>
+<style>
+:root{--bg:#232323;--text:#ededed;--table:#303030;--head:#3d3d3d;--link:#9eceff;--good:#85d6bf;--warn:#e0b685;--bad:#ef9696;--muted:#a6abb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .8rem;border-left:4px solid var(--link);padding-left:.6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.7rem 0}
+a{color:var(--link)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:var(--table);font-size:.92rem}
+.table-wrap{overflow-x:auto;margin:.8rem 0}
+.table-wrap table{margin:0;min-width:100%}
+th,td{border:1px solid #4a4a4a;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code,pre{background:#1b1b1b;color:#e6e6e6;border-radius:4px}
+code{padding:.1rem .3rem}
+pre{padding:.8rem 1rem;overflow:auto}
+.note{color:var(--muted);font-size:.88rem}
+.good{color:var(--good)}
+.warn{color:var(--warn)}
+.bad{color:var(--bad)}
+.lead{border-left:4px solid var(--good);background:#293a36;padding:.8rem 1rem;margin:1.2rem 0}
+.crumbs{font-size:.85rem;margin-bottom:1.4rem}
+</style>
+</head>
+<body><main>
+<nav class="crumbs"><a href="index.html">レポート一覧</a></nav>
+<h1>性能改善の実現性評価（中間）</h1>
+<p class="note">2026-12-10</p>
+<div class="lead">メモリ圧迫の原因を切り分け、LM Studio予約値を実測に合わせた。GPU分散は38:62を維持。Phase-aware Samplingは上流に分離温度がなく追加パッチが必要。MTP・448K/512K・DFlash2・Prefix Cacheは制約と次段階の検証項目を整理した。</div>
+<h2>メモリとVRAMの状態</h2>
+<p>スワップは8GB中7.9GB使用だが、PSIは0、vmstatのsi/soもほぼ0で、現在進行中のスワップスラッシングではない。MemAvailableは約24GB。GPU0の空き約10.0GBは、デスクトップとChrome/VS CodeのGPU使用によるもので、モデル常駐ではない。LM Studio 256K/4の実測はGPU0 11,414 MiB、GPU1 14,956 MiBで、現行の空きでは収まらない。</p>
+<h2>GPU分散比率</h2>
+<div class="table-wrap"><table><thead><tr><th>split</th><th>GPU0空き</th><th>GPU1空き</th><th>Decode</th><th>判定</th></tr></thead><tbody><tr><td>0.36/0.64</td><td>2,210 MiB</td><td>338 MiB</td><td>106.6 tok/s</td><td>同等</td></tr><tr><td>0.37/0.63</td><td>2,206 MiB</td><td>338 MiB</td><td>109.6 tok/s</td><td>同等</td></tr><tr><td>0.38/0.62</td><td>2,205 MiB</td><td>338 MiB</td><td>109.4 tok/s</td><td>維持</td></tr><tr><td>0.39/0.61</td><td>885 MiB</td><td>172 MiB</td><td>108.8 tok/s</td><td>不採用</td></tr><tr><td>0.40/0.60</td><td>950 MiB</td><td>172 MiB</td><td>112.1 tok/s</td><td>不採用</td></tr><tr><td>0.41/0.59</td><td>526 MiB</td><td>640 MiB</td><td>111.2 tok/s</td><td>不採用</td></tr></tbody></table></div>
+<p class="note">384K/4、上流5c28615、Vision CPU配置。0.36〜0.38は3回測定の平均。0.39以降は短いプロンプトの参考値。</p>
+<h2>改善候補の状況</h2>
+<div class="table-wrap"><table><thead><tr><th>改善施策</th><th>実装状況</th><th>速度改善</th><th>品質への影響</th><th>VRAM増減</th><th>Contextへの影響</th><th>採用見込み</th></tr></thead><tbody><tr><td>GPU分散 0.38/0.62</td><td>調査済み</td><td>同等</td><td>なし</td><td>同等</td><td>384K/4維持</td><td>現行維持</td></tr><tr><td>LM Studio 256K予約</td><td>実測に合わせ修正</td><td>なし</td><td>なし</td><td>予約 +300/+50 MiB</td><td>変わらず</td><td>追加検証（VRAM不足）</td></tr><tr><td>ngram-mod</td><td>評価済み</td><td>同一プロンプトのみ</td><td>なし</td><td>+15 MiB</td><td>なし</td><td>不採用</td></tr><tr><td>Phase-aware Sampling</td><td>上流に分離温度なし</td><td>未測定</td><td>未測定</td><td>—</td><td>—</td><td>追加実装が必要</td></tr><tr><td>エフォート low/medium</td><td>既存データ整理</td><td>low/highで差</td><td>YASAKANI highはlowに劣後</td><td>—</td><td>—</td><td>追加検証</td></tr><tr><td>MTP</td><td>nextnヘッド確認</td><td>未測定</td><td>未測定</td><td>未測定</td><td>384KでKV制約</td><td>技術的制約により評価不能</td></tr><tr><td>448K/512K</td><td>448K/1のみロード成功</td><td>未測定</td><td>未測定</td><td>GPU1 103 MiB空き</td><td>448K/4・512Kは不可</td><td>追加検証</td></tr><tr><td>DFlash2</td><td>互換GGUFなし</td><td>未測定</td><td>未測定</td><td>—</td><td>—</td><td>技術的制約により評価不能</td></tr><tr><td>Prefix Cache</td><td>上流機能を調査</td><td>未測定</td><td>—</td><td>—</td><td>—</td><td>追加検証</td></tr></tbody></table></div>
+<h2>Phase-aware Samplingの実現性</h2>
+<p>5c28615は reasoning_effort、reasoning_budget_tokens、reasoning_control、思考終了APIを持つが、思考と回答でTemperatureを分ける機能は確認できない。実装するには common/sampling.cpp のサンプラーチェーンにフェーズ別Temperatureを追加し、server-requestへ設定を渡す必要がある。GPU検証前の設計段階で止めており、未実装。</p>
+<h2>エフォートの暫定評価</h2>
+<div class="table-wrap"><table><thead><tr><th>構成</th><th>正答率</th><th>平均秒</th><th>Hard</th><th>暫定判断</th></tr></thead><tbody><tr><td>feat.hari off</td><td>0.88</td><td>7.46</td><td>0.90</td><td>維持</td></tr><tr><td>feat.hari high</td><td>0.92</td><td>11.86</td><td>0.95</td><td>維持（品質優先）</td></tr><tr><td>YASAKANI off</td><td>0.82</td><td>4.36</td><td>0.70</td><td>維持</td></tr><tr><td>YASAKANI low</td><td>0.86</td><td>5.12</td><td>0.80</td><td>維持</td></tr><tr><td>YASAKANI high</td><td>0.86</td><td>6.82</td><td>0.85</td><td>lowに劣後、削除候補</td></tr></tbody></table></div>
+<p class="note">既存の7構成品質評価。1回の測定のため、YASAKANI highの削除は追加反復後に確定する。</p>
+<h2>MTP・コンテキスト・DFlash2</h2>
+<p>GGUFにnextnヘッドは存在するが、384K/4でのKV確保とGated DeltaNetの状態復元が未検証。448K/1は旧測定でロード成功したがGPU1空き103 MiBで実用余裕がなく、448K/4・512K/1・512K/4は失敗。DFlash2はYASAKANIの.yskn形式のみで、llama.cppが要求する互換GGUFドラフトがローカルにない。</p>
+<h2>次段階</h2>
+<p>Phase-aware Samplingはサンプラーチェーンの最小パッチ設計と単体テストを先に進める。MTPは32K/1で動作確認後、384Kへ拡張する。448K/512KはGPU0の空きを確保した状態で、ロード中・推論中ピークVRAMを取得して再評価する。Prefix Cacheは上流のスロット・チェックポイント設定だけで改善できるかA/Bする。</p>
+</main></body></html>
