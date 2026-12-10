@@ -10,7 +10,7 @@ Qwen4 と GPU 計算が同じ 2 枚の GPU を取り合わないように、VRAM
 | ジョブ | priority | preemptible | 予約 | 用途 |
 |---|---|---|---|---|
 | gpu-compute | 100 | false | 要求時に指定 | GA、cuRobo、Isaac Sim などの GPU 計算 |
-| qwen4 | 20 | true | 11,200 / 14,950 MiB | LM Studio の共有ローカル LLM |
+| qwen4 | 20 | true | 11,500 / 15,000 MiB | LM Studio の共有ローカル LLM |
 | qwen4-original | 20 | true | 10,350 / 15,100 MiB | feat.hari の llama.cpp |
 | qwen4-yasakani | 20 | true | 15,150 MiB | YASAKANI 0.6.6（5060 Ti 単体） |
 
@@ -44,6 +44,9 @@ VRAM が足りない場合に備え、ロード構成を共通層で選択しま
   5秒間隔で再試行します。同じ例外のログは1回に抑え、復旧後は自動で通常動作へ戻ります。
 - feat.hari の安全余裕は GPU0 128 MiB、GPU1 64 MiB です。デスクトップの変動で
   384K/4 が収まらない場合は下位プロファイルへ落ちます。
+- LM Studio 256K/4 の実測は GPU0 11,414 MiB、GPU1 14,956 MiB です。予約値は
+  11,500 / 15,000 に修正しました。それでも現在のデスクトップ空きでは収まらないため、
+  LM Studio を使うにはGPU0の空きを増やす必要があります。
 
 LM Studio の候補は 384K/4、384K/2、320K/4、288K/4、256K/4 です。
 384K/3 は実測で VRAM が増えたため除外しています。YASAKANI は 512K/1 の 1 候補です。

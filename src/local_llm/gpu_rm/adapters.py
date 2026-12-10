@@ -151,9 +151,9 @@ class LmStudioAdapter:
                     {"prefill_tps": 3510, "decode_tps": 73.6}),
         LoadProfile("320K/4", 327680, 4, {0: 11650, 1: 15530},
                     {"prefill_tps": 3512, "decode_tps": 73.8}),
-        LoadProfile("288K/4", 294912, 4, {0: 11400, 1: 15240},
+        LoadProfile("288K/4", 294912, 4, {0: 11550, 1: 15200},
                     {"prefill_tps": 3507, "decode_tps": 73.6}),
-        LoadProfile("256K/4", 262144, 4, {0: 11200, 1: 14950},
+        LoadProfile("256K/4", 262144, 4, {0: 11500, 1: 15000},
                     {"prefill_tps": 3541, "decode_tps": 73.4}),
     )
     HEADROOM_MB = {0: 512, 1: 256}

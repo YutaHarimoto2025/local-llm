@@ -29,7 +29,7 @@ group = "qwen4"
 ttl = 0                    # LM Studio has its own idle TTL
 gpus = [0, 1]
 gpu_count = 2
-vram_mb = [11200, 14950]   # reserve the smallest LM Studio profile; load picks what fits
+vram_mb = [11500, 15000]   # measured 256K/4 model VRAM (GPU0 11,414 / GPU1 14,956)
 
 # feat.hari: pinned upstream llama.cpp, CUDA 13.2, both GPUs.
 [jobs.qwen4-original]
